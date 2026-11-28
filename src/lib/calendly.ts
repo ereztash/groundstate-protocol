@@ -23,7 +23,7 @@ export function calendlyPageSettings() {
 }
 
 export const CALENDLY_PAGE_SETTINGS = {
-  backgroundColor: "F7F4EE",
+  backgroundColor: "F6F6F9",
   textColor: "1C1C2E",
   primaryColor: "1C1C2E",
   // The page's own Hebrew card names the meeting (2.10); Calendly's header said

@@ -81,42 +81,44 @@
 @layer base {
   /* COR-SYS palette, «הנקודה» (2026-09-30). The source of truth is the
      cor-brand book (brand.json); change it there first. Two grounds and one
-     signal: warm paper (COR) for the documents, charcoal (SYS) for the bands
+     signal: cool paper (COR) for the documents, charcoal (SYS) for the bands
      that diagnose, teal for structure, and copper for the decision and nothing
      else. No blue, no pure black or white.
-     Contrast, measured: charcoal on paper 13.8:1, muted on paper 5.9:1,
-     teal on paper 5.1:1 (desk 4.6:1), copper-ink on paper 5.3:1 (desk 4.7:1),
-     charcoal on the copper button 4.8:1. Copper itself (#B87333) is 3.1:1 on
-     paper and 3.5:1 on the sheet, so it is used for marks and for figures of
+     The paper turned from warm cream to a cool grey drawn from the charcoal
+     on 2026-11-28 (brand decision colour-2026-11): the cream was the AI tool
+     default. Contrast, measured: charcoal on paper 14.0:1, muted on paper
+     7.8:1, teal on paper 5.1:1 (desk 4.6:1), copper-ink on paper 5.4:1 (desk
+     4.8:1), charcoal on the copper button 4.8:1. Copper itself (#B87333) is
+     3.2:1 on paper and 3.5:1 on the sheet, so it is used for marks and for figures of
      24px and up, never for body text. */
   :root {
-    /* Paper #EFE9DD */
-    --background: 40 36% 90%;
+    /* Paper #EBEAF0 */
+    --background: 250 18% 93%;
     /* Charcoal #1C1C2E */
     --foreground: 240 24% 15%;
 
-    /* Sheet #F7F4EE: the stock a finished document is printed on. */
-    --card: 40 36% 95%;
+    /* Sheet #F6F6F9: the stock a finished document is printed on. */
+    --card: 240 20% 97%;
     --card-foreground: 240 24% 15%;
 
-    --popover: 40 36% 95%;
+    --popover: 240 20% 97%;
     --popover-foreground: 240 24% 15%;
 
     /* Teal #2A6B6B: structure, links, labels. Never emphasis. */
     --primary: 180 44% 29%;
-    --primary-foreground: 40 36% 95%;
+    --primary-foreground: 240 20% 97%;
 
-    /* Desk #E5DDCD */
-    --secondary: 40 32% 85%;
+    /* Desk #DFDEE7 */
+    --secondary: 245 16% 89%;
     --secondary-foreground: 240 24% 15%;
 
-    --muted: 40 32% 85%;
+    --muted: 245 16% 89%;
     /* #45455A: APCA Lc 79 on paper, 85 on the sheet (was #56566A, Lc 72). */
     --muted-foreground: 240 13% 31%;
 
     /* Copper as text: #8A5123, legible at any size on paper and desk. */
     --accent: 27 60% 34%;
-    --accent-foreground: 40 36% 95%;
+    --accent-foreground: 240 20% 97%;
 
     /* Copper #B87333, the signal: the point, the price, the marks. */
     --signal: 29 57% 46%;
@@ -126,41 +128,41 @@
        respondents called it "orange-brown". Copper stays for the point and
        the price only. */
     --cta: 240 24% 15%;
-    --cta-foreground: 40 36% 95%;
+    --cta-foreground: 240 20% 97%;
 
     /* Tourniquet #8B2500: loss and urgency only. */
     --destructive: 16 100% 27%;
-    --destructive-foreground: 40 36% 95%;
+    --destructive-foreground: 240 20% 97%;
 
-    /* Rule #D6CDBC */
-    --border: 39 24% 79%;
-    --input: 39 22% 70%;
+    /* Rule #CFCED9 */
+    --border: 243 13% 83%;
+    --input: 242 11% 75%;
     --ring: 180 44% 29%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 40 36% 90%;
+    --sidebar-background: 250 18% 93%;
     --sidebar-foreground: 240 24% 15%;
     --sidebar-primary: 180 44% 29%;
-    --sidebar-primary-foreground: 40 36% 95%;
-    --sidebar-accent: 40 32% 85%;
+    --sidebar-primary-foreground: 240 20% 97%;
+    --sidebar-accent: 245 16% 89%;
     --sidebar-accent-foreground: 240 24% 15%;
-    --sidebar-border: 39 24% 79%;
+    --sidebar-border: 243 13% 83%;
     --sidebar-ring: 180 44% 29%;
 
     --crisis: 16 100% 27%;
-    --crisis-foreground: 40 36% 95%;
+    --crisis-foreground: 240 20% 97%;
     --glow: 29 57% 46%;
 
     /* Older components' action token, kept on the button's ink. */
     --cor-opportunity: 240 24% 15%;
-    --cor-opportunity-foreground: 40 36% 95%;
+    --cor-opportunity-foreground: 240 20% 97%;
     --cor-success: 180 44% 29%;
-    --cor-success-foreground: 40 36% 95%;
+    --cor-success-foreground: 240 20% 97%;
     --cor-warning: 27 60% 34%;
-    --cor-warning-foreground: 40 36% 95%;
+    --cor-warning-foreground: 240 20% 97%;
     --cor-insight: 180 44% 29%;
-    --cor-insight-foreground: 40 36% 95%;
+    --cor-insight-foreground: 240 20% 97%;
 
     --dur-fast: 150ms;
     --dur-normal: 220ms;
@@ -212,7 +214,7 @@
     --border: 240 17% 27%;
     --input: 240 17% 30%;
     /* On charcoal the ink button inverts: sheet fill, charcoal text. */
-    --cta: 40 36% 95%;
+    --cta: 240 20% 97%;
     --cta-foreground: 240 24% 15%;
     --ring: 173 30% 77%;
 
@@ -222,7 +224,7 @@
        warning, the sheet-on-charcoal inversion for the action colour. */
     --crisis: 16 70% 60%;
     --crisis-foreground: 240 24% 15%;
-    --cor-opportunity: 40 36% 95%;
+    --cor-opportunity: 240 20% 97%;
     --cor-opportunity-foreground: 240 24% 15%;
     --cor-success: 173 30% 77%;
     --cor-success-foreground: 240 24% 15%;
@@ -772,14 +774,14 @@
    A clinical-white ring outlines it there and all but disappears on paper. */
 .cor-wa-float {
   box-shadow:
-    0 0 0 2px hsl(40 36% 95% / 0.9),
+    0 0 0 2px hsl(240 20% 97% / 0.9),
     inset 0 -2px 0 hsl(0 0% 0% / 0.25),
     0 12px 24px -12px hsl(240 24% 15% / 0.55);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 /* /protocol's charcoal bands: the booking button as in .dark (28.11). */
 .cor-ink {
-  --cta: 40 36% 95%;
+  --cta: 240 20% 97%;
   --cta-foreground: 240 24% 15%;
 }
 .cor-wa-float:hover {
@@ -1035,8 +1037,8 @@
    (stamp, seal, signature line), and the text. Sections alternate surface
    so the page has rhythm instead of one repeated card grid. */
 
-/* The desk: where the four documents and the proposal lie. #E5DDCD.
-   Measured on it: charcoal 12.4:1, muted 5.3:1, teal 4.6:1, copper-ink 4.7:1. */
+/* The desk: where the four documents and the proposal lie. #DFDEE7.
+   Measured on it: charcoal 12.5:1, muted 7.0:1, teal 4.6:1, copper-ink 4.8:1. */
 /* In the reader's dark mode the desk is the charcoal itself, and the sheets
    lie on it in raised charcoal (#25253A). The palette has no darker step; a
    new one would be a colour the brand book does not carry. */
@@ -1044,8 +1046,8 @@
   background-color: hsl(var(--background));
 }
 .ld-desk {
-  background-color: hsl(40 32% 85%);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: hsl(245 16% 89%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .06 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* A white "document" band for the section that is itself a record. */

@@ -16,7 +16,7 @@ export type Theme = "light" | "dark";
 export const THEME_KEY = "cor-theme";
 
 const THEME_COLOR: Record<Theme, string> = {
-  light: "#EFE9DD",
+  light: "#EBEAF0",
   dark: "#1C1C2E",
 };
 
