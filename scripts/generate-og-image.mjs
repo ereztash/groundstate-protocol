@@ -24,8 +24,8 @@ const card = `<!doctype html>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1200px; height:630px; }
-  body { background:#EFE9DD; color:#1C1C2E; font-family:'Heebo',sans-serif; position:relative; overflow:hidden; }
-  .sheet { position:absolute; inset:48px 56px; background:#F7F4EE; border:1px solid #D6CDBC; border-radius:2px; box-shadow:0 22px 44px -28px rgba(28,28,46,.38); }
+  body { background:#EBEAF0; color:#1C1C2E; font-family:'Heebo',sans-serif; position:relative; overflow:hidden; }
+  .sheet { position:absolute; inset:48px 56px; background:#F6F6F9; border:1px solid #CFCED9; border-radius:2px; box-shadow:0 22px 44px -28px rgba(28,28,46,.38); }
   .copy { position:absolute; right:110px; top:110px; width:860px; }
   .over { font-size:24px; font-weight:700; letter-spacing:0.06em; color:#2A6B6B; }
   h1 { margin-top:24px; font-family:'Frank Ruhl Libre',serif; font-weight:900; font-size:72px; line-height:1.12; letter-spacing:-0.01em; }
