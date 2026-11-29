@@ -49,7 +49,7 @@ class ErrorBoundary extends Component<Props, State> {
             href={CALENDLY_URL}
             target="_blank"
             rel="noreferrer"
-            className="cta-action inline-flex h-11 items-center justify-center rounded-md px-6 text-sm"
+            className="ld-cta"
           >
             לתיאום שיחת התאמה
           </a>

@@ -254,7 +254,7 @@ const CaseIntake = () => {
               type="button"
               onClick={copy}
               disabled={!valid}
-              className="cta-action inline-flex h-11 items-center rounded-md px-5 text-sm disabled:opacity-50"
+              className="ld-cta ld-cta--sm"
             >
               {copied ? "הועתק" : "העתק רשומה"}
             </button>

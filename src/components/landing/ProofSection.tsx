@@ -16,7 +16,7 @@ import SectionHead from "./SectionHead";
 function QuoteCard({ t }: { t: Testimonial }) {
   const body = t.pullQuote ? (
     <>
-      <p className="font-heading text-xl font-bold leading-snug text-foreground">
+      <p className="font-heading text-xl font-bold leading-relaxed text-foreground">
         ״{t.pullQuote}״
       </p>
       <FullQuote quote={t.quote} more="להמלצה המלאה" less="לסגור" />

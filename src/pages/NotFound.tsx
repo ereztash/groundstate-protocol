@@ -21,7 +21,7 @@ const NotFound = () => {
           </p>
           <Link
             to="/"
-            className="cta-warm mt-8 inline-flex h-11 items-center justify-center rounded-md px-5 text-sm"
+            className="ld-cta mt-8"
           >
             חזרה לעמוד הבית
           </Link>

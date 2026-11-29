@@ -383,87 +383,9 @@
     pointer-events: none;
   }
 
-  .cta-warm {
-    background: hsl(var(--cta));
-    color: hsl(var(--cta-foreground));
-    font-weight: 600;
-    box-shadow: 0 6px 16px -8px hsl(var(--cta) / 0.45);
-    transition: background var(--dur-fast) var(--ease-out),
-                transform var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .cta-warm:hover {
-    background: hsl(var(--cta) / 0.92);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 22px -10px hsl(var(--cta) / 0.55);
-  }
-  .cta-warm:active {
-    transform: translateY(0);
-    box-shadow: 0 4px 10px -6px hsl(var(--cta) / 0.4);
-  }
-
-  /* Primary high-visibility CTA used in Hero. Larger shadow + glow for presence. */
-  .cta-warm-lg {
-    background: hsl(var(--cta));
-    color: hsl(var(--cta-foreground));
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.18),
-      0 10px 30px -10px hsl(var(--cta) / 0.55),
-      0 0 0 4px hsl(var(--cta) / 0.08);
-    transition: background var(--dur-fast) var(--ease-out),
-                transform var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .cta-warm-lg:hover {
-    background: hsl(var(--cta) / 0.94);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.2),
-      0 16px 36px -12px hsl(var(--cta) / 0.65),
-      0 0 0 6px hsl(var(--cta) / 0.1);
-  }
-  .cta-warm-lg:active {
-    transform: translateY(0);
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.15),
-      0 6px 14px -8px hsl(var(--cta) / 0.45);
-  }
-
-  /* Primary action button used on form submit, sticky mobile, full package. */
-  .cta-action {
-    background: hsl(var(--cta));
-    color: hsl(var(--cta-foreground));
-    font-weight: 700;
-    letter-spacing: 0.005em;
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.18),
-      0 8px 24px -10px hsl(var(--cta) / 0.5);
-    transition: background var(--dur-fast) var(--ease-out),
-                transform var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .cta-action:hover {
-    background: hsl(var(--cta) / 0.94);
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.2),
-      0 14px 30px -10px hsl(var(--cta) / 0.6);
-  }
-  .cta-action:active {
-    transform: translateY(0);
-    box-shadow:
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.15),
-      0 4px 10px -6px hsl(var(--cta) / 0.4);
-  }
-  .cta-action:disabled,
-  .cta-action[disabled] {
-    opacity: 0.55;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: 0 4px 12px -8px hsl(var(--cta) / 0.3);
-  }
+  /* The three older dark buttons (cta-warm, cta-warm-lg, cta-action) were folded
+     into .ld-cta on 29.11: one shape, one height, one focus ring for every
+     primary action. designRules.test.ts keeps them from coming back. */
 
   /* Outlined secondary action used in Header / InlineCTA / Sequence cards. */
   .cta-line {
@@ -894,6 +816,18 @@
 }
 .dark .ld-cta:focus-visible {
   outline-color: hsl(var(--foreground));
+}
+.ld-cta:disabled,
+.ld-cta[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+/* Compact size for tight spots (consent banner, internal tools). */
+.ld-cta--sm {
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
 }
 
 /* Secondary action: teal text with a ruled underline. */

@@ -54,9 +54,10 @@ const ARBITRARY_SIZE = /^-?[a-z-]+-\[[\d.]+(px|rem|em)\]$/;
 const RADIUS = /^rounded(-(none|sm|md|lg|xl|2xl|3xl|full))?$/;
 
 /** Baselines measured on main, 29.11. Lower them as the debt shrinks; never raise them. */
-// 322, not 319: three pr-3 became ps-3 in the same commit, so they moved from the left/right ban into this count.
-const OFF_GRID_BASELINE = 322;
+// 319: 322 after three pr-3 became ps-3, then three off-grid px-5 left with the old button classes.
+const OFF_GRID_BASELINE = 319;
 const ARBITRARY_BASELINE = 35;
+const TIGHT_P_BASELINE = 9;
 const RADII_IN_USE = ["rounded", "rounded-sm", "rounded-md", "rounded-lg", "rounded-xl", "rounded-2xl", "rounded-full"];
 
 describe("design rules (the operator's blind spot, 29.11)", () => {
@@ -92,6 +93,28 @@ describe("design rules (the operator's blind spot, 29.11)", () => {
     const off = collect((base) => ARBITRARY_SIZE.test(base));
     expect(off.length, `${off.length} arbitrary sizes (baseline ${ARBITRARY_BASELINE}):\n${off.join("\n")}`).toBeLessThanOrEqual(
       ARBITRARY_BASELINE,
+    );
+  });
+
+  it("has one dark button: every primary action is ld-cta", () => {
+    // Folded on 29.11. The home page showed two dark buttons that differed by a
+    // pixel of corner and ten of height, and four classes made the same thing.
+    const off = collect((base) => /^cta-(warm|warm-lg|action)$/.test(base));
+    expect(off, `use ld-cta (or ld-cta ld-cta--sm):\n${off.join("\n")}`).toEqual([]);
+  });
+
+  it("does not add a paragraph with tight line height", () => {
+    // Hebrew body text needs at least 1.5. A tight <p> is allowed only as a
+    // one-line lead; the count of those can shrink, not grow. 29.11: the
+    // testimonial pull quotes and the guarantee went from snug to relaxed.
+    const off: string[] = [];
+    for (const { file, text } of code) {
+      for (const m of text.matchAll(/<p\b[^>]*>/g)) {
+        if (/\bleading-(snug|tight|none)\b/.test(m[0])) off.push(`${file}  ${m[0].replace(/\s+/g, " ").slice(0, 90)}`);
+      }
+    }
+    expect(off.length, `${off.length} tight paragraphs (baseline ${TIGHT_P_BASELINE}):\n${off.join("\n")}`).toBeLessThanOrEqual(
+      TIGHT_P_BASELINE,
     );
   });
 
