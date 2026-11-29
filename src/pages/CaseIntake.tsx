@@ -254,7 +254,7 @@ const CaseIntake = () => {
               type="button"
               onClick={copy}
               disabled={!valid}
-              className="cta-action inline-flex h-11 items-center rounded-md px-5 text-sm disabled:opacity-50"
+              className="ld-cta ld-cta--sm"
             >
               {copied ? "הועתק" : "העתק רשומה"}
             </button>
@@ -274,7 +274,7 @@ const CaseIntake = () => {
             </span>
           </div>
 
-          <pre className="mt-5 overflow-x-auto rounded-lg border border-border bg-card p-4 text-left text-xs leading-relaxed">
+          <pre dir="ltr" className="mt-5 overflow-x-auto rounded-lg border border-border bg-card p-4 text-start text-xs leading-relaxed">
             <code dir="ltr">{json}</code>
           </pre>
         </div>

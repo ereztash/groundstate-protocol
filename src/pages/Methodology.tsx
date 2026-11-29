@@ -132,7 +132,7 @@ const Methodology = () => {
               <div className="mt-8">
                 <Link
                   to="/#book"
-                  className="cta-warm-lg inline-flex h-12 items-center justify-center rounded-md px-6 text-sm"
+                  className="ld-cta"
                 >
                   לתיאום שיחת התאמה, 30 דקות, ללא תשלום
                 </Link>
@@ -269,7 +269,7 @@ const Methodology = () => {
             <div className="mt-8">
               <Link
                 to="/#book"
-                className="cta-warm-lg inline-flex h-12 items-center justify-center rounded-md px-6 text-sm"
+                className="ld-cta"
               >
                 לתיאום שיחת התאמה, 30 דקות, ללא תשלום
               </Link>

@@ -95,9 +95,9 @@ const BookSection = () => {
       type="button"
       aria-pressed={mode === value}
       onClick={() => choose(value)}
-      className={`flex-1 rounded-sm px-4 py-3 text-sm font-bold transition-[color] duration-[220ms] ${
+      className={`flex-1 rounded-sm px-4 py-3 text-sm font-bold transition-[color] duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         mode === value
-          ? "bg-foreground text-background"
+          ? "bg-primary/10 text-primary"
           : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground"
       }`}
     >

@@ -69,7 +69,7 @@ const GuaranteeBlock = ({
       <p className="text-xs font-bold text-primary">
         התחייבות להחזר
       </p>
-      <p className="mt-2 text-lg font-bold leading-snug text-foreground sm:text-xl">
+      <p className="mt-2 text-lg font-bold leading-relaxed text-foreground sm:text-xl">
         {headline}
       </p>
 

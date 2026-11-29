@@ -109,7 +109,7 @@ const ConsentBanner = () => {
           <button
             type="button"
             onClick={() => decide(true)}
-            className="cta-action inline-flex h-10 items-center justify-center rounded-md px-5 text-sm"
+            className="ld-cta ld-cta--sm"
           >
             {accept}
           </button>

@@ -138,7 +138,7 @@ const InsightArticle = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackCtaClick(`whatsapp_door_${article.slug}`)}
-              className="cta-warm-lg mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-md px-6 text-sm"
+              className="ld-cta mt-6"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               לכתוב בוואטסאפ
@@ -191,7 +191,7 @@ const InsightArticle = () => {
           </p>
           <Link
             to="/#book"
-            className="cta-warm-lg mt-6 inline-flex h-12 items-center justify-center rounded-md px-6 text-sm"
+            className="ld-cta mt-6"
           >
             לתיאום שיחת התאמה, 30 דקות, ללא תשלום
           </Link>

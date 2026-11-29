@@ -304,7 +304,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                 and the Apps Script then silently drops the submission. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+              className="pointer-events-none absolute -start-[9999px] h-px w-px overflow-hidden opacity-0"
             >
               <label>
                 אל תמלאו שדה זה
@@ -417,7 +417,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                     <button
                       type="submit"
                       disabled={stepOne.formState.isSubmitting}
-                      className="cta-action inline-flex h-14 w-full items-center justify-center rounded-md text-base font-semibold"
+                      className="ld-cta w-full"
                     >
                       {/* Was "המשך". A label that names the mechanism rather
                           than what the reader gets from pressing it. */}
@@ -544,7 +544,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                       type="submit"
                       disabled={isSending}
                       aria-busy={isSending}
-                      className="cta-action inline-flex h-14 w-full items-center justify-center rounded-md text-base font-semibold"
+                      className="ld-cta w-full"
                     >
                       {/* Was "שלח, אחזור אליך תוך 24 שעות" — the label named a
                           wait that does not happen. The next screen is the
