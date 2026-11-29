@@ -373,7 +373,7 @@
   .pull-quote::before {
     content: '\201D';
     position: absolute;
-    right: -0.05em;
+    inset-inline-start: -0.05em;
     top: -0.45em;
     font-family: 'Frank Ruhl Libre', 'Heebo', serif;
     font-size: 3.75rem;

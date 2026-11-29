@@ -72,7 +72,7 @@ const StageStepper = ({
               aria-controls={`stage-panel-${s.number}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex flex-1 items-center gap-3 rounded-lg border px-4 py-3 text-right transition-colors sm:flex-initial ${
+              className={`group flex flex-1 items-center gap-3 rounded-lg border px-4 py-3 text-start transition-colors sm:flex-initial ${
                 selected
                   ? "border-accent/50 bg-accent/[0.06]"
                   : "border-border hover:border-primary/40"
@@ -111,7 +111,7 @@ const StageStepper = ({
           <p className="mt-5 cor-body-lg text-foreground">{s.description}</p>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            <div className="border-r-2 border-border pr-3">
+            <div className="border-s-2 border-border ps-3">
               <p className="text-xs font-semibold tracking-wide text-muted-foreground">
                 מה מביאים
               </p>
@@ -119,7 +119,7 @@ const StageStepper = ({
                 {inputs[s.number]}
               </p>
             </div>
-            <div className="border-r-2 border-border pr-3">
+            <div className="border-s-2 border-border ps-3">
               <p className="text-xs font-semibold tracking-wide text-muted-foreground">
                 תוצר ביד
               </p>
@@ -127,7 +127,7 @@ const StageStepper = ({
                 {s.deliverable}
               </p>
             </div>
-            <div className="border-r-2 border-accent/40 pr-3">
+            <div className="border-s-2 border-accent/40 ps-3">
               <p className="text-xs font-semibold tracking-wide text-accent">
                 מתי עוברים הלאה
               </p>

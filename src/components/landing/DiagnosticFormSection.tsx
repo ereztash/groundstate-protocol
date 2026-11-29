@@ -304,7 +304,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                 and the Apps Script then silently drops the submission. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+              className="pointer-events-none absolute -start-[9999px] h-px w-px overflow-hidden opacity-0"
             >
               <label>
                 אל תמלאו שדה זה

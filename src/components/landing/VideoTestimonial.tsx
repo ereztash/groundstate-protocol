@@ -83,7 +83,7 @@ const VideoTestimonial = () => {
       </div>
 
       <figcaption className="space-y-4">
-        <blockquote className="pull-quote pr-8 md:pr-10">
+        <blockquote className="pull-quote ps-8 md:ps-10">
           <p>
             {videoTestimonial.quote}
           </p>

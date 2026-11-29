@@ -274,7 +274,7 @@ const CaseIntake = () => {
             </span>
           </div>
 
-          <pre className="mt-5 overflow-x-auto rounded-lg border border-border bg-card p-4 text-left text-xs leading-relaxed">
+          <pre dir="ltr" className="mt-5 overflow-x-auto rounded-lg border border-border bg-card p-4 text-start text-xs leading-relaxed">
             <code dir="ltr">{json}</code>
           </pre>
         </div>
