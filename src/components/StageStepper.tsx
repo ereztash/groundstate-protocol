@@ -79,8 +79,8 @@ const StageStepper = ({
               }`}
             >
               <span
-                className={`text-2xl font-light tabular-nums ${
-                  selected ? "text-accent" : "text-primary"
+                className={`text-lg font-light tabular-nums ${
+                  selected ? "text-accent" : "text-muted-foreground/60"
                 }`}
               >
                 {s.number}
@@ -139,7 +139,7 @@ const StageStepper = ({
 
           {/* Compact input → mechanism → output chain, so the transformation
               is scannable without reading all three fields above. */}
-          <p className="mt-6 border-t border-border pt-4 text-center font-mono text-xs leading-relaxed text-primary sm:text-sm">
+          <p className="mt-6 border-t border-border pt-4 text-start text-xs leading-relaxed text-primary sm:text-sm">
             {transformations[s.number]}
           </p>
         </div>

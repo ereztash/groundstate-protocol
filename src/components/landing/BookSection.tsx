@@ -156,7 +156,7 @@ const BookSection = () => {
             <p className="text-xs font-bold text-primary">
               שאלה אחת להביא לשיחה
             </p>
-            <p className="mt-2 text-lg font-bold leading-snug text-foreground">
+            <p className="mt-2 text-lg font-bold leading-normal text-foreground">
               אם מישהו אחר נותן בדיוק את אותו שירות, למה שיבחרו בכם?
             </p>
           </div>
@@ -202,7 +202,7 @@ const BookSection = () => {
                     decoding="async"
                     className="h-12 w-12 shrink-0 rounded-full border border-border object-cover"
                   />
-                  <div className="leading-snug">
+                  <div className="leading-normal">
                     <p className="font-bold text-foreground">שיחת התאמה עם ארז טל-שיר</p>
                     <p className="text-sm text-muted-foreground">
                       30 דקות, ללא עלות. בוחרים יום ושעה, והאישור מגיע במייל.

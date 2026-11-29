@@ -354,10 +354,10 @@ const Marked = ({ text }: { text: string }) => (
 /** A client's own words about the work, linked to the profile they were posted on. */
 const Voice = ({ voice, className }: { voice: ClientExcerpt; className?: string }) => (
   <figure className={className}>
-    <blockquote className="text-lg font-medium leading-snug text-foreground">
+    <blockquote className="text-lg font-medium leading-relaxed text-foreground">
       ״{voice.text}״
     </blockquote>
-    <figcaption className="mt-3 text-sm leading-snug text-muted-foreground">
+    <figcaption className="mt-3 text-sm leading-normal text-muted-foreground">
       <a
         href={voice.linkedin}
         target="_blank"
@@ -858,7 +858,7 @@ const Bidul = () => {
                   decoding="async"
                   className="h-12 w-12 shrink-0 rounded-full border border-border object-cover"
                 />
-                <p className="text-sm leading-snug">
+                <p className="text-sm leading-normal">
                   <span className="block font-bold text-foreground">ארז טל-שיר</span>
                   <span className="text-muted-foreground">
                     עובד סוציאלי טכנולוגי, יועץ עסקי לעצמאים

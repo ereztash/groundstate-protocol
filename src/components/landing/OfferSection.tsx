@@ -6,6 +6,7 @@ import { useDiagnosticForm } from "./DiagnosticFormProvider";
 import SpotsLeft from "./SpotsLeft";
 import SectionHead from "./SectionHead";
 import { CorSeal } from "@/components/brand/CorMark";
+import { ArrowLeft } from "lucide-react";
 
 /**
  * What the reader leaves with, and what it costs. One offer.
@@ -72,8 +73,9 @@ const OfferSection = () => {
             positioned, and without a positioned ancestor inside the scroller
             they escape its clipping and widen the whole document (measured:
             975px on a 390px phone, which zoomed the page out). */}
-        <p className="mt-10 text-sm text-muted-foreground md:hidden" aria-hidden="true">
-          ארבעה מסמכים, החליקו ביניהם ←
+        <p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground md:hidden" aria-hidden="true">
+          ארבעה מסמכים, החליקו ביניהם
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </p>
         <ol tabIndex={0} aria-label="ארבעת השבועות" className="relative -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:block md:overflow-visible md:px-0 md:pb-0 ld-weeks [&::-webkit-scrollbar]:hidden">
           {stages.map((s, i) => (

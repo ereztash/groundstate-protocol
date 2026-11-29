@@ -696,10 +696,12 @@
    A clinical-white ring outlines it there and all but disappears on paper. */
 .cor-wa-float {
   box-shadow:
-    0 0 0 2px hsl(240 20% 97% / 0.9),
-    inset 0 -2px 0 hsl(0 0% 0% / 0.25),
-    0 12px 24px -12px hsl(240 24% 15% / 0.55);
-  transition: transform var(--dur-fast) var(--ease-out);
+    0 1px 2px hsl(240 24% 15% / 0.06),
+    0 6px 16px -8px hsl(240 24% 15% / 0.22);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
 }
 /* /protocol's charcoal bands: the booking button as in .dark (28.11). */
 .cor-ink {
@@ -708,6 +710,8 @@
 }
 .cor-wa-float:hover {
   transform: translateY(-1px);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.4);
 }
 .cor-wa-float:focus-visible {
   outline: 3px solid hsl(var(--primary));
@@ -1089,12 +1093,16 @@
 .ld-line {
   display: flex;
   align-items: baseline;
+  /* A wrapped item ends on its last line, so the leader and "included" sit
+     there, the way a printed price list reads. */
+  align-items: last baseline;
   gap: 0.5rem;
 }
+/* The leader's bottom edge is its baseline, so the dots sit on the text's
+   baseline. Until 29.11 a translateY lifted them to mid-letter. */
 .ld-line__leader {
   flex: 1;
   border-bottom: 1px dotted hsl(var(--foreground) / 0.3);
-  transform: translateY(-0.3em);
 }
 .ld-sign {
   border-top: 1px solid hsl(var(--foreground) / 0.5);

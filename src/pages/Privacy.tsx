@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { ArrowRight } from "lucide-react";
 
 /**
  * Rewritten 2026-09-29 against what the form actually sends
@@ -39,9 +40,10 @@ const Privacy = () => {
       >
         <Link
           to="/"
-          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          → חזרה לעמוד הבית
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+          חזרה לעמוד הבית
         </Link>
 
         <h1 className="cor-title mt-6 text-foreground">מדיניות פרטיות</h1>
