@@ -130,8 +130,12 @@ const Hero = () => {
               </dd>
             </div>
             <div className="flex items-baseline gap-2">
-              <dt className="text-muted-foreground">פגישות</dt>
-              <dd className="font-bold text-foreground">4, אחת בשבוע</dd>
+              {/* Hebrew says the number first: "4 פגישות", not "פגישות 4" (29.11).
+                  The label stays for screen readers only. */}
+              <dt className="sr-only">פגישות</dt>
+              <dd className="text-muted-foreground">
+                <span className="font-bold text-foreground">4 פגישות</span>, אחת בשבוע
+              </dd>
             </div>
           </dl>
         </div>
