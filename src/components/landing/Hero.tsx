@@ -68,7 +68,7 @@ const Hero = () => {
             <a
               href="#offer-90"
               onClick={() => trackCtaClick("hero_offer90")}
-              className="mb-6 block border-s-4 border-primary bg-primary/5 px-4 py-3 text-sm leading-snug text-foreground sm:text-base"
+              className="mb-6 block border-s-4 border-primary bg-primary/5 px-4 py-3 text-sm leading-normal text-foreground sm:text-base"
             >
               <span className="font-bold">{promo90.occasion}:</span>{" "}
               {promo90.name}, <Price>{promo90.priceLabel}</Price>{" "}
@@ -130,8 +130,12 @@ const Hero = () => {
               </dd>
             </div>
             <div className="flex items-baseline gap-2">
-              <dt className="text-muted-foreground">פגישות</dt>
-              <dd className="font-bold text-foreground">4, אחת בשבוע</dd>
+              {/* Hebrew says the number first: "4 פגישות", not "פגישות 4" (29.11).
+                  The label stays for screen readers only. */}
+              <dt className="sr-only">פגישות</dt>
+              <dd className="text-muted-foreground">
+                <span className="font-bold text-foreground">4 פגישות</span>, אחת בשבוע
+              </dd>
             </div>
           </dl>
         </div>
@@ -156,7 +160,7 @@ const Hero = () => {
               <span className="absolute inset-x-0 bottom-0 bg-foreground/70 py-0.5 text-center text-[11px] font-bold text-background">0:37</span>
             </a>
             <div>
-            <blockquote className="text-lg font-medium leading-snug text-foreground">
+            <blockquote className="text-lg font-medium leading-relaxed text-foreground">
               ״{videoTestimonial.pullQuote}״
             </blockquote>
             <figcaption className="mt-2 text-sm text-muted-foreground">
@@ -184,7 +188,7 @@ const Hero = () => {
               decoding="async"
               className="h-16 w-16 shrink-0 rounded-full border border-border object-cover"
             />
-            <div className="text-sm leading-snug">
+            <div className="text-sm leading-normal">
               <p className="font-bold text-foreground">ארז טל-שיר</p>
               <p className="text-muted-foreground">
                 עובד סוציאלי טכנולוגי, יועץ עסקי לעצמאים

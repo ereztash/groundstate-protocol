@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { insights, formatDate } from "@/lib/insights";
 import { insightSections } from "@/data/insightSections";
+import { ArrowLeft } from "lucide-react";
 
 /**
  * /insights — the article library, in four open sections by the reader's
@@ -92,7 +93,7 @@ const InsightsIndex = () => {
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                         לקריאה
-                        <span aria-hidden="true">←</span>
+                        <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                       </span>
                     </Link>
                   </RevealItem>
@@ -101,9 +102,9 @@ const InsightsIndex = () => {
 
               <p className="mt-6 text-sm text-foreground">
                 {s.more.question}{" "}
-                <Link to={s.more.to} className="ld-link whitespace-nowrap">
+                <Link to={s.more.to} className="ld-link group inline-flex items-center gap-2 whitespace-nowrap">
                   {s.more.label}
-                  <span aria-hidden="true"> ←</span>
+                  <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                 </Link>
               </p>
             </section>

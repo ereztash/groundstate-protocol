@@ -63,7 +63,7 @@ export const offer = {
   label: "What you leave with",
   title: "Four meetings, one a week.",
   intro: "At the end of every week you leave with a finished document, and the wording in it is yours. I'm careful not to put words in your mouth.",
-  swipe: "Four documents, swipe between them →",
+  swipe: "Four documents, swipe between them",
   week: "Week",
   sampleNote: "Example, not a client",
   stages: [

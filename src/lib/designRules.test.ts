@@ -55,9 +55,10 @@ const RADIUS = /^rounded(-(none|sm|md|lg|xl|2xl|3xl|full))?$/;
 
 /** Baselines measured on main, 29.11. Lower them as the debt shrinks; never raise them. */
 // 319: 322 after three pr-3 became ps-3, then three off-grid px-5 left with the old button classes.
+// 4 tight paragraphs or quotes: 9 on 29.11, then the quotes and role lines went to 1.5 and up. The four left are one-line display leads.
 const OFF_GRID_BASELINE = 319;
 const ARBITRARY_BASELINE = 35;
-const TIGHT_P_BASELINE = 9;
+const TIGHT_P_BASELINE = 4;
 const RADII_IN_USE = ["rounded", "rounded-sm", "rounded-md", "rounded-lg", "rounded-xl", "rounded-2xl", "rounded-full"];
 
 describe("design rules (the operator's blind spot, 29.11)", () => {
@@ -104,18 +105,29 @@ describe("design rules (the operator's blind spot, 29.11)", () => {
   });
 
   it("does not add a paragraph with tight line height", () => {
-    // Hebrew body text needs at least 1.5. A tight <p> is allowed only as a
-    // one-line lead; the count of those can shrink, not grow. 29.11: the
-    // testimonial pull quotes and the guarantee went from snug to relaxed.
+    // Hebrew body text needs at least 1.5. A tight <p> or quote is allowed only
+    // as a one-line lead; the count of those can shrink, not grow. 29.11: the
+    // testimonial quotes and the guarantee went from snug to relaxed.
     const off: string[] = [];
     for (const { file, text } of code) {
-      for (const m of text.matchAll(/<p\b[^>]*>/g)) {
+      for (const m of text.matchAll(/<(p|blockquote)\b[^>]*>/g)) {
         if (/\bleading-(snug|tight|none)\b/.test(m[0])) off.push(`${file}  ${m[0].replace(/\s+/g, " ").slice(0, 90)}`);
       }
     }
     expect(off.length, `${off.length} tight paragraphs (baseline ${TIGHT_P_BASELINE}):\n${off.join("\n")}`).toBeLessThanOrEqual(
       TIGHT_P_BASELINE,
     );
+  });
+
+  it("uses icons, not text arrows, in the interface", () => {
+    // 29.11: "←" typed into a link renders in the text font, sits off the
+    // baseline and cannot move on hover. Use lucide-react's ArrowLeft (forward
+    // in Hebrew) or ArrowRight (back), with aria-hidden.
+    const off: string[] = [];
+    for (const { file, text } of code) {
+      for (const line of text.split("\n")) if (/[←→⟵⟶]/.test(line)) off.push(`${file}  ${line.trim().slice(0, 80)}`);
+    }
+    expect(off, `replace with <ArrowLeft /> or <ArrowRight />:\n${off.join("\n")}`).toEqual([]);
   });
 
   it("does not add a new corner radius", () => {

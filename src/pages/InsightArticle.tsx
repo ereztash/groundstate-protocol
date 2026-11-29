@@ -9,6 +9,7 @@ import { getInsight, insights, formatDate } from "@/lib/insights";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { ArrowLeft } from "lucide-react";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 
@@ -166,7 +167,7 @@ const InsightArticle = () => {
                       </span>
                       <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
                         לקריאה
-                        <span aria-hidden="true">←</span>
+                        <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                       </span>
                     </Link>
                   </li>

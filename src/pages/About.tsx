@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { ArrowLeft } from "lucide-react";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 
@@ -200,7 +201,9 @@ const About = () => {
               >
                 <div
                   data-dim={reduced || active === i ? undefined : ""}
-                  className={`about-step max-w-xl rounded-2xl border border-border/60 bg-background/70 p-7 text-center shadow-sm backdrop-blur-md transition-all duration-500 md:p-9 ${
+                  className={`about-step max-w-xl rounded-2xl border border-border/60 bg-background/70 p-7 shadow-sm backdrop-blur-md transition-all duration-500 md:p-9 ${
+                    step.title ? "text-center" : "text-start"
+                  } ${
                     reduced || active === i ? "translate-y-0" : "translate-y-1"
                   }`}
                 >
@@ -213,7 +216,9 @@ const About = () => {
                   )}
                   <p
                     className={`${
-                      step.title ? "mt-4 cor-body-lg text-foreground" : "cor-title text-foreground"
+                      step.title
+                        ? "mt-4 cor-body-lg text-foreground"
+                        : "text-lg font-medium leading-relaxed text-foreground sm:text-xl sm:leading-relaxed"
                     }`}
                   >
                     {step.body}
@@ -221,10 +226,10 @@ const About = () => {
                   {step.link && (
                     <Link
                       to={step.link.to}
-                      className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary"
+                      className="group mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary"
                     >
                       {step.link.label}
-                      <span aria-hidden="true">←</span>
+                      <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -235,7 +240,7 @@ const About = () => {
 
         {/* Single CTA — the whole site funnels to the fit call. */}
         <section dir="rtl" className="mx-auto max-w-3xl px-6 pb-20">
-          <div className="rounded-xl border border-accent/25 bg-card/60 p-6 text-center md:p-8">
+          <div className="rounded-xl border border-accent/25 bg-card/60 p-6 text-start md:p-8">
             <p className="cor-heading text-foreground">
               רוצים לבדוק מאיפה נכון להתחיל?
             </p>

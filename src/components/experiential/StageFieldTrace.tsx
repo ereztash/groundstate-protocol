@@ -245,7 +245,7 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
               <h3 className="cor-heading mt-2 text-foreground">
                 {n.stage.buyerTitle}
               </h3>
-              <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                 {transformations[n.stage.number]}
               </p>
             </li>

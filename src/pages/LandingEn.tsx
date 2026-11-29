@@ -8,7 +8,7 @@ import FullQuote from "@/components/landing/FullQuote";
 import StickyMobileCTA from "@/components/landing/StickyMobileCTA";
 import { CorSeal } from "@/components/brand/CorMark";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
 import { useHomeLanguage } from "@/hooks/useHomeLanguage";
@@ -112,7 +112,7 @@ function Hero() {
           </div>
 
           <figure className="border-t border-border pt-5">
-            <blockquote className="text-lg font-medium leading-snug text-foreground">
+            <blockquote className="text-lg font-medium leading-relaxed text-foreground">
               &ldquo;{hero.quote}&rdquo;
             </blockquote>
             <figcaption className="mt-2 text-sm text-muted-foreground">
@@ -139,7 +139,7 @@ function Hero() {
               decoding="async"
               className="h-16 w-16 shrink-0 rounded-full border border-border object-cover"
             />
-            <div className="text-sm leading-snug">
+            <div className="text-sm leading-normal">
               <p className="font-bold text-foreground">{hero.name}</p>
               <p className="text-muted-foreground">{hero.role}</p>
               <a
@@ -194,7 +194,10 @@ function Offer() {
           <p className="cor-body-lg mt-5 text-foreground">{offer.intro}</p>
         </div>
 
-        <p className="mt-10 text-sm text-muted-foreground md:hidden" aria-hidden="true">{offer.swipe}</p>
+        <p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground md:hidden" aria-hidden="true">
+          {offer.swipe}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </p>
         <ol tabIndex={0} aria-label="The four weeks" className="relative -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
           {offer.stages.map((s, i) => (
             <li key={s.name} className="ld-plain flex w-[84%] shrink-0 snap-center flex-col p-6 sm:w-[70%] sm:p-7 md:w-auto">
@@ -245,7 +248,7 @@ function Offer() {
 
           <div className="mt-10 border-t border-foreground/15 pt-8">
             <p className="text-xs font-bold tracking-[0.08em] text-primary">{offer.clauseLabel}</p>
-            <p className="mt-2 text-lg font-bold leading-snug text-foreground sm:text-xl">{offer.clause}</p>
+            <p className="mt-2 text-lg font-bold leading-relaxed text-foreground sm:text-xl sm:leading-relaxed">{offer.clause}</p>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <div className="border-s-2 border-primary/40 ps-4">
                 <p className="text-xs font-bold tracking-[0.08em] text-primary">{offer.countsLabel}</p>
@@ -320,7 +323,7 @@ function Proof() {
                 <blockquote>
                   {t.pullQuote ? (
                     <>
-                      <p className="font-heading text-xl font-bold leading-snug text-foreground">&ldquo;{t.pullQuote}&rdquo;</p>
+                      <p className="font-heading text-xl font-bold leading-relaxed text-foreground">&ldquo;{t.pullQuote}&rdquo;</p>
                       <FullQuote quote={t.quote} more={proof.more} less={proof.less} />
                     </>
                   ) : (
@@ -331,7 +334,7 @@ function Proof() {
                   {c.photo ? (
                     <img src={pub(c.photo)} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-full border border-border object-cover" />
                   ) : null}
-                  <div className="text-sm leading-snug">
+                  <div className="text-sm leading-normal">
                     <a href={c.linkedin} {...ext} className="font-bold text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-primary">
                       {t.name}
                       <span className="sr-only">{proof.opensLinkedIn}</span>
@@ -495,7 +498,7 @@ function Book() {
             </ol>
             <div className="mt-8 ld-plain p-5">
               <p className="text-xs font-bold tracking-[0.08em] text-primary">{book.questionLabel}</p>
-              <p className="mt-2 text-lg font-bold leading-snug text-foreground">{book.question}</p>
+              <p className="mt-2 text-lg font-bold leading-normal text-foreground">{book.question}</p>
             </div>
             <p className="mt-8 text-sm text-muted-foreground">{offer.spots}</p>
           </div>
