@@ -107,6 +107,17 @@ function cell(value) {
 }
 
 /**
+ * A value for the leads sheet. The endpoint is public, so a field that starts
+ * with = + - @ would be written as a formula, and a formula can fetch an outside
+ * address with other rows in it. A leading apostrophe keeps it plain text, and
+ * Sheets does not store the apostrophe, so reads and phones like +972 stay as is.
+ */
+function sheetCell(value) {
+  var v = cell(value);
+  return typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+/**
  * Reads the remaining-spots number from the "Config" tab, cell B1.
  * Clamped to [0, MONTHLY_CAP]. Returns MONTHLY_CAP if the tab/cell is absent.
  */
@@ -411,7 +422,7 @@ function doPost(e) {
     };
 
     var sheet = getLeadsSheet();
-    sheet.appendRow(HEADERS.map(function (key) { return cell(row[key]); }));
+    sheet.appendRow(HEADERS.map(function (key) { return sheetCell(row[key]); }));
 
     notify(row);
     confirmToLead(row);
