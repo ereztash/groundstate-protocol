@@ -56,10 +56,16 @@ export function initAnalytics(): void {
   });
 }
 
+/**
+ * The steps that are an inquiry (a booking, a form sent) are also counted for
+ * every visitor, without a cookie: lib/visitEvents.ts keeps those names and
+ * drops the rest, and nothing from the form or the booking goes with them.
+ */
 export function trackEvent(
   name: string,
   params: Record<string, unknown> = {}
 ): void {
+  void import("./counter").then((m) => m.countStep(name));
   if (!hasGtag()) return;
   window.gtag!("event", name, params);
 }

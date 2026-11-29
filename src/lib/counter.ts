@@ -14,6 +14,8 @@
  * prerender build is never counted.
  */
 
+import { ownVisits, start, step } from "./visitEvents";
+
 // The site code is public by design (it is in every page's script tag), so it
 // has a fallback here, as clarity.ts does. The env var can still override it.
 const CODE =
@@ -80,8 +82,9 @@ let previous: string | null = null;
  * every page of the visit.
  */
 export function countPage(): void {
-  if (typeof window === "undefined" || !CODE) return;
-  if ((window as { __PRERENDER__?: boolean }).__PRERENDER__) return;
+  if (!live()) return;
+  ownVisits(); // a browser marked as ours (#not-me) is settled before its first page counts
+  watch();
   const path = window.location.pathname;
   const referrer = previous;
   previous = window.location.href;
@@ -95,4 +98,25 @@ export function countPage(): void {
     window.goatcounter?.count?.(referrer === null ? { path } : { path, referrer });
   };
   void load().then(send);
+}
+
+function live(): boolean {
+  if (typeof window === "undefined" || !CODE) return false;
+  return !(window as { __PRERENDER__?: boolean }).__PRERENDER__;
+}
+
+/** Hands an analytics event to the visit's events, which count only the inquiry steps. */
+export function countStep(name: string): void {
+  if (!live()) return;
+  watch();
+  step(name, window.location.pathname);
+}
+
+let watching = false;
+
+/** The visit's events (lib/visitEvents.ts) start with the first count, sent through the loaded script. */
+function watch(): void {
+  if (watching) return;
+  watching = true;
+  start((vars) => void load().then(() => window.goatcounter?.count?.(vars)));
 }
