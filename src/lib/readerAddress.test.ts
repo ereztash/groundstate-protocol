@@ -64,6 +64,11 @@ const SELF = "readerAddress.test.ts";
  * only importer is /guarantee-review, which is compiled out of production, and
  * e2e/case-intake.spec.ts asserts they never reach the bundle.
  *
+ * `from-best-client-to-one-offer.md` is a case page published by name with
+ * the client's written approval (29.11). Its quotes are hers, word for word,
+ * and so is Erez's question to her in the session ("מה הלקוח הכי טוב שהיה לך"):
+ * they address her, not the reader, and the approval was given on that wording.
+ *
  * `CaseIntake.tsx` and `GuaranteeReview.tsx` are the two dev-only tools,
  * addressed to the operator rather than to a visitor, and compiled out of
  * production for the same reason.
@@ -71,6 +76,7 @@ const SELF = "readerAddress.test.ts";
 const EXEMPT = [
   "src/lib/clients.ts",
   "content/insights/why-prompt-engineering-fails.md",
+  "content/insights/from-best-client-to-one-offer.md",
   "src/data/guaranteeVariants.ts",
   "src/data/guaranteeReviewNotes.ts",
   "src/pages/CaseIntake.tsx",

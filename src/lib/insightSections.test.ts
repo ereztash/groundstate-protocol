@@ -22,13 +22,14 @@ describe("/insights sections", () => {
     expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach"]);
   });
 
-  it("list the eight articles, each once, in the order chosen", () => {
+  it("list the nine articles, each once, in the order chosen", () => {
     expect(inSection("bidul")).toEqual([
       "what-is-business-differentiation",
       "why-you-cannot-diagnose-yourself",
       "impostor-syndrome-for-freelancers",
     ]);
-    expect(inSection("offer")).toEqual(["unique-value-proposition"]);
+    // The case page of 29.11 shows the offer question on one real client.
+    expect(inSection("offer")).toEqual(["unique-value-proposition", "from-best-client-to-one-offer"]);
     expect(inSection("pricing")).toEqual([
       "how-to-price-a-service",
       "how-to-raise-prices-for-regular-clients",
