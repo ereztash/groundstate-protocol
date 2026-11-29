@@ -5,7 +5,6 @@ import Landing from "./pages/Landing";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ConsentBanner from "./components/ConsentBanner";
 import WhatsAppFloat from "./components/WhatsAppFloat";
-import { countPage } from "./lib/counter";
 
 // Landing is the entry route on every visit, so it stays eager — lazy()
 // would add a Suspense flash on the first paint. Privacy and NotFound are
@@ -61,12 +60,14 @@ const ScrollToTop = () => {
 
 /**
  * One count per page, for every visitor, with no cookie (lib/counter.ts). The
- * hash is left out: /#book is the same page as /.
+ * hash is left out: /#book is the same page as /. The counter and the visit's
+ * events are their own chunk, loaded after the page, so the first paint carries
+ * none of it (29.11: the initial payload sat at its ceiling).
  */
 const CountPage = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    countPage();
+    void import("./lib/counter").then((m) => m.countPage());
   }, [pathname]);
   return null;
 };

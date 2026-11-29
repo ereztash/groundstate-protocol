@@ -1,0 +1,151 @@
+/*
+ * What a visit did, counted for every visitor the same way, without a cookie.
+ * Started by lib/counter.ts, in the counter's own chunk, which loads after the
+ * page (the initial payload sat at its ceiling on 29.11).
+ *
+ * Why (29.11.2026): the time on a page, the scroll depth and the clicks came
+ * only from Clarity, which loads after "אישור" and keeps three days. On the
+ * phone the banner comes up only after a scroll, so the people it measured were
+ * the ones who had already scrolled. Its first reading on the home page, phone,
+ * 27-29.11: 12 visits, average scroll 47%, and the calendar sits near 80% down.
+ * Whether most phone visitors never reach the calendar is the question these
+ * events answer, for everyone.
+ *
+ * Each event is a fixed name and the page it happened on, "name:/path", once
+ * per page in a visit. GoatCounter keeps no identity, so "how many visitors
+ * did X" is the number it reports for that event, read beside the page's own
+ * count. The referrer is left to the script, which sends the page's
+ * document.referrer: in this single-page app that stays the outside site the
+ * visit came from, so an event can be read by source.
+ */
+
+type Send = (vars: Record<string, unknown>) => void;
+
+const STAY = [15, 60] as const; // seconds the page was on screen
+const DEPTH = [50, 90] as const; // percent of the page passed
+const CLICKS: ReadonlyArray<[RegExp, string]> = [
+  [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\/\d/i, "whatsapp"], // a chat with Erez
+  [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, "whatsapp-share"], // sent on to someone else
+  [/^https?:\/\/calendly\.com\//i, "calendar"],
+  [/^tel:/i, "phone"],
+  [/^mailto:/i, "mail"],
+];
+
+let send: Send = () => {};
+const sent = new Set<string>();
+
+/** The analytics events that are an inquiry, by the name they are counted under. */
+const STEPS: Record<string, string> = {
+  booking_scheduled: "booked",
+  form_submit: "form-sent",
+};
+
+/** Counts an analytics event when it is an inquiry step; any other name is dropped. */
+export function step(name: string, page: string): void {
+  if (Object.prototype.hasOwnProperty.call(STEPS, name)) countEvent(STEPS[name], page);
+}
+
+/** Counts one event on a page (the one on screen by default), once per page in a visit. */
+export function countEvent(name: string, page: string = window.location.pathname): void {
+  const path = `${name}:${page}`;
+  if (sent.has(path)) return;
+  sent.add(path);
+  send({ event: true, path, title: name });
+}
+
+let watching = false;
+let onScreen = 0;
+let onScreenPath = "";
+let frame = false;
+
+function seconds(): void {
+  if (document.visibilityState !== "visible") return;
+  const path = window.location.pathname;
+  if (path !== onScreenPath) {
+    onScreenPath = path;
+    onScreen = 0;
+  }
+  onScreen += 1;
+  for (const s of STAY) if (onScreen >= s) countEvent(`time-${s}s`);
+}
+
+function scrolled(): void {
+  frame = false;
+  const height = document.documentElement.scrollHeight;
+  if (height > 0) {
+    const passed = ((window.scrollY + window.innerHeight) / height) * 100;
+    for (const d of DEPTH) if (passed >= d) countEvent(`scroll-${d}`);
+  }
+  // The booking block is the step the home page leads to; reaching it is read
+  // apart from depth, because its place on the page changes with the copy.
+  const book = document.getElementById("book");
+  if (book && book.getBoundingClientRect().top < window.innerHeight * 0.75) countEvent("book-seen");
+}
+
+function clicked(e: Event): void {
+  const a = (e.target as Element | null)?.closest?.("a[href]");
+  const href = a?.getAttribute("href") ?? "";
+  for (const [rx, name] of CLICKS) {
+    if (rx.test(href)) {
+      countEvent(name);
+      return;
+    }
+  }
+}
+
+function onScroll(): void {
+  if (frame) return;
+  frame = true;
+  window.requestAnimationFrame(scrolled);
+}
+
+let ticking: number | undefined;
+
+/** Starts watching the visit; `how` sends one count through the loaded script. */
+export function start(how: Send): void {
+  send = how;
+  if (watching) return;
+  watching = true;
+  ticking = window.setInterval(seconds, 1000);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("click", clicked, true);
+  document.addEventListener("auxclick", clicked, true);
+}
+
+/** Stops the watching and forgets what was counted. For tests and hot reload. */
+export function stop(): void {
+  if (!watching) return;
+  watching = false;
+  window.clearInterval(ticking);
+  window.removeEventListener("scroll", onScroll);
+  document.removeEventListener("click", clicked, true);
+  document.removeEventListener("auxclick", clicked, true);
+  sent.clear();
+  onScreen = 0;
+  onScreenPath = "";
+  frame = false;
+}
+
+/*
+ * Our own visits stay out of the count. Opening the site once with #not-me at
+ * the end of the address, on each phone and computer we use, marks that
+ * browser; #count-me undoes it. The script's own switch (#toggle-goatcounter)
+ * flips on every visit, so a link opened twice would count again; this one only
+ * sets. The mark is the script's own ("skipgc"), so it skips events as well.
+ */
+export function ownVisits(): void {
+  const hash = window.location.hash;
+  if (hash !== "#not-me" && hash !== "#count-me") return;
+  try {
+    if (hash === "#not-me") window.localStorage.setItem("skipgc", "t");
+    else window.localStorage.removeItem("skipgc");
+  } catch {
+    return;
+  }
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  window.alert(
+    hash === "#not-me"
+      ? "מעכשיו הביקורים מהדפדפן הזה לא נספרים באתר."
+      : "מעכשיו הביקורים מהדפדפן הזה נספרים שוב."
+  );
+}
