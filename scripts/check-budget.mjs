@@ -45,8 +45,14 @@ export const BUDGETS = {
    * Everything dist/index.html references: the cost of a first landing view.
    * Ratcheted down from 152 on 2026-09-29, when the landing rebuild took the
    * payload from 148.1 to 106.9 kB. The gain is only kept if the gate holds it.
+   * Raised from 116 to 116.5 on 2026-11-30, on purpose: the booking calendar
+   * became a facade (BookSection), so its button and the code that opens it
+   * ship in the first view, about 0.3 kB, after the icon and the loading box
+   * were trimmed. In return Calendly's iframe, hundreds of kB from a third
+   * party and its English cookie banner, loads only for a visitor who asks
+   * for it, where before it loaded for everyone who scrolled near the block.
    */
-  initial: { limit: 116, target: 108 },
+  initial: { limit: 116.5, target: 108 },
   /** Any single lazy chunk. The largest is the diagnostic form at ~29 kB. */
   lazyChunk: { limit: 46, target: 42 },
   /**
