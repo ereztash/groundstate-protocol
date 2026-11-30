@@ -53,6 +53,7 @@ const InsightArticle = () => {
     // Only emit datePublished when we actually have one — an empty string is
     // invalid structured data. (Undated articles simply omit it.)
     ...(article.date ? { datePublished: article.date } : {}),
+    ...(article.updated ? { dateModified: article.updated } : {}),
     inLanguage: "he",
     author: { "@type": "Person", name: "ארז טל-שיר" },
     publisher: { "@type": "Person", name: "ארז טל-שיר" },
@@ -105,6 +106,14 @@ const InsightArticle = () => {
               <>
                 <span aria-hidden="true"> · </span>
                 <time dateTime={article.date}>{formatDate(article.date)}</time>
+              </>
+            )}
+            {article.updated && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>
+                  עודכן ב-<time dateTime={article.updated}>{formatDate(article.updated)}</time>
+                </span>
               </>
             )}
           </p>

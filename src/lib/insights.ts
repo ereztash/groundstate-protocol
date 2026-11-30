@@ -14,6 +14,13 @@ export type Insight = {
   /** ISO date (YYYY-MM-DD). */
   date: string;
   /**
+   * ISO date of the last real content change ("updated: 2026-12-01"). Emitted
+   * as dateModified and shown beside the date; unset means never revised.
+   * 1.12: the pricing page was deepened into a full guide for AI answers, and
+   * the site layers audit of 17.11 had found no article carrying dateModified.
+   */
+  updated?: string;
+  /**
    * The /insights section that lists the article ("section: pricing") and its
    * place there ("order: 2"). The sections are src/data/insightSections.ts.
    * No section: the page stays live at its address and is not listed.
@@ -80,6 +87,7 @@ export const insights: Insight[] = Object.entries(raws)
       description: data.description || "",
       subtitle: data.subtitle,
       date: data.date || "",
+      updated: data.updated || undefined,
       section: data.section || undefined,
       order: data.order ? Number(data.order) : undefined,
       body,
