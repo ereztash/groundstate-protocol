@@ -83,12 +83,16 @@ const Hero = () => {
             <span className="cor-point">.</span>
           </h1>
 
+          {/* Said as the signed guarantee says it, decision makers in the
+              audience defined in the sprint (Erez, 30.11). It read "people you
+              know personally", which the guarantee and the FAQ do not promise,
+              and in a walk-through panel most readers stopped on the gap. */}
           <p
             id="hero-subtitle"
             className="cor-body-lg mt-6 max-w-xl font-medium text-foreground"
           >
             בארבע פגישות בחודש אנחנו בונים מוצר אחד עם מחיר, ואתם שולחים אותו
-            ל-{outreachCount} אנשים שאתם מכירים אישית.
+            ל-{outreachCount} מקבלי החלטות מהקהל שנגדיר יחד.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">

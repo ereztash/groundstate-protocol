@@ -29,8 +29,10 @@ const FOR = [
   "אתם מוכנים לפגישה בשבוע ולמשימה קצרה בין הפגישות, במשך חודש.",
 ];
 
+// "You serve mainly corporations, not the self-employed" was cut on 30.11
+// (Erez): it turned away a profile that bought, a business selling to
+// companies, and the fit call already screens with its two questions.
 const NOT_FOR = [
-  "אתם נותנים שירות בעיקר לתאגידים, לא לעצמאים.",
   "יש לכם כבר 30+ לקוחות פעילים ואתם רוצים לסנן.",
   "אתם רגילים לעבוד לפי תחושה, ועבודה לפי מבנה תעצבן אתכם.",
   "אתם מחפשים בעיקר מישהו שיחזיק לכם את היד, ואני פחות מתחבר לזה.",
