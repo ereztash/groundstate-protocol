@@ -113,12 +113,18 @@ const BookSection = () => {
   const [switched, setSwitched] = useState(false);
   const [showCalendly, setShowCalendly] = useState(false);
   const opened = useRef(false);
+  // The tab the visitor is on, read by openCalendly without re-creating it.
+  const shown = useRef<Mode>("calendar");
   const focusOnOpen = useRef(false);
   const frame = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLDivElement>(null);
 
+  // Opens, and counts, only when the calendar is what the block shows. A
+  // visitor who chose the callback form and then taps a CTA keeps the form,
+  // and no calendar open is counted, since none was displayed (30.11, from
+  // the review of this change).
   const openCalendly = useCallback((trigger: "button" | "cta" | "link") => {
-    if (opened.current) return;
+    if (opened.current || shown.current !== "calendar") return;
     opened.current = true;
     setShowCalendly(true);
     trackEvent("calendar_open", { trigger });
@@ -172,6 +178,7 @@ const BookSection = () => {
   }, []);
 
   const choose = (next: Mode) => {
+    shown.current = next;
     setMode(next);
     setSwitched(true);
     trackEvent("book_mode", { mode: next });

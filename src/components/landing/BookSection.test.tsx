@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
 import BookSection from "./BookSection";
-import { DiagnosticFormProvider } from "./DiagnosticFormProvider";
+import { DiagnosticFormProvider, useDiagnosticForm } from "./DiagnosticFormProvider";
 import { trackEvent } from "@/lib/analytics";
 import type { LeadSource } from "@/lib/web3forms";
 
@@ -11,6 +11,10 @@ import type { LeadSource } from "@/lib/web3forms";
 
 vi.mock("./BookingSection", () => ({
   default: () => <div data-testid="booking-section" />,
+}));
+
+vi.mock("./DiagnosticFormSection", () => ({
+  default: () => <div data-testid="form-section" />,
 }));
 
 vi.mock("@/lib/analytics", async (orig) => ({
@@ -62,6 +66,36 @@ describe("booking calendar facade", () => {
     renderBook("hero");
     expect(await screen.findByTestId("booking-section")).toBeTruthy();
     expect(trackEvent).toHaveBeenCalledWith("calendar_open", { trigger: "cta" });
+  });
+
+  it("keeps the form, and counts no calendar, for a visitor on the form tab who taps a CTA", async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    const Cta = () => {
+      const { requestForm } = useDiagnosticForm();
+      return (
+        <button type="button" onClick={() => requestForm("hero")}>
+          cta
+        </button>
+      );
+    };
+    render(
+      <DiagnosticFormProvider>
+        <Cta />
+        <BookSection />
+      </DiagnosticFormProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "שארז יחזור אליי" }));
+    fireEvent.click(screen.getByRole("button", { name: "cta" }));
+    expect(await screen.findByTestId("form-section")).toBeTruthy();
+    expect(screen.queryByTestId("booking-section")).toBeNull();
+    expect(vi.mocked(trackEvent).mock.calls.filter(([n]) => n === "calendar_open")).toEqual([]);
+    // Back on the calendar tab, the button is there and opens it, counted once.
+    fireEvent.click(screen.getByRole("button", { name: "לבחור מועד ביומן" }));
+    fireEvent.click(button());
+    expect(await screen.findByTestId("booking-section")).toBeTruthy();
+    expect(vi.mocked(trackEvent).mock.calls.filter(([n]) => n === "calendar_open")).toEqual([
+      ["calendar_open", { trigger: "button" }],
+    ]);
   });
 
   it("opens straight away for a link to #book", async () => {
