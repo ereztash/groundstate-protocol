@@ -144,6 +144,32 @@ describe("cookieless events", () => {
     expect(events(count)).toEqual(["booked:/", "form-sent:/"]);
   });
 
+  it("counts the calendar opened on the page under the calendar's name, once", async () => {
+    const { count, countStep } = await started();
+    countStep("calendar_open");
+    countStep("calendar_open");
+    await flush();
+    expect(events(count)).toEqual(["calendar:/"]);
+  });
+
+  it("counts a click to the five questions, and not to other pages", async () => {
+    const { count } = await started();
+    const links = ["/bidul", "/bidul-old", "/protocol"].map((href) => {
+      const a = document.createElement("a");
+      a.setAttribute("href", href);
+      a.addEventListener("click", (e) => e.preventDefault());
+      document.body.appendChild(a);
+      return a;
+    });
+    try {
+      links.forEach((a) => a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+      await flush();
+      expect(events(count)).toEqual(["bidul:/"]);
+    } finally {
+      links.forEach((a) => a.remove());
+    }
+  });
+
   it("counts only the seconds the page is on screen", async () => {
     vi.useFakeTimers();
     const vis = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");

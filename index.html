@@ -73,6 +73,13 @@
     <link rel="preload" href="/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The booking calendar loads only when the visitor opens it (BookSection,
+         30.11). Looking up Calendly's address asks only the visitor's own
+         resolver, so it is done here; the connection itself is opened as the
+         booking block comes near, because an unused one closes after about
+         ten seconds and would tell Calendly about every visit to every page. -->
+    <link rel="dns-prefetch" href="https://calendly.com" />
+    <link rel="dns-prefetch" href="https://assets.calendly.com" />
     <meta property="og:title" content="COR-SYS, 30 יום מהמסר אל הלקוחות">
     <meta name="twitter:title" content="COR-SYS, 30 יום מהמסר אל הלקוחות">
     <meta property="og:description" content="לעצמאים שיש להם ידע ולא יודעים איך להעביר אותו. 30 יום, 4 פגישות, מסר ברור, ו-5 פניות לאנשים אמיתיים.">

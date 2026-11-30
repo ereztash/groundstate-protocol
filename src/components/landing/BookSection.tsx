@@ -1,4 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { Calendar } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
@@ -23,9 +25,14 @@ const DiagnosticFormSection = lazy(() => import("./DiagnosticFormSection"));
  * is ready picks a slot and leaves with a date. The form stays, one tap away,
  * for the reader who would rather be called.
  *
- * The Calendly embed is a third-party iframe of several hundred kB, so it is
- * mounted only as the section approaches the viewport. Until then, and for
- * anyone without JS, the placeholder carries a plain link to the same calendar.
+ * The Calendly embed is a third-party iframe of several hundred kB, so since
+ * 30.11 it sits behind a facade: a button in the page's own type, and nothing
+ * from Calendly loads until the visitor asks for it, by that button or by a
+ * CTA that names the call. Until then it mounted as the block came within
+ * 800px, so everyone who scrolled that far loaded it and met Calendly's
+ * English cookie banner, wanted or not. The button is a real link to the
+ * calendar, so before the page's code runs, or without JS, it still opens it,
+ * in a new window.
  *
  * Under the two tabs, WhatsApp with the number written out (2026-10-01): the
  * channel Israeli readers reach for first, and a visible number is itself a
@@ -40,18 +47,61 @@ const STATIONS = [
 
 type Mode = "calendar" | "form";
 
-function CalendarPlaceholder() {
+const WARM = ["https://calendly.com", "https://assets.calendly.com"];
+let warmed = false;
+
+/**
+ * As the block comes near: a connection to Calendly and the page's own embed
+ * code, fetched ahead so the click waits less. Only a connection is opened; no
+ * request goes to Calendly and none of its code runs. Whether the browser
+ * reuses that connection inside Calendly's frame depends on how it partitions
+ * connections between sites, so the gain is cheap and not yet measured.
+ */
+function warmCalendly() {
+  if (warmed || typeof document === "undefined") return;
+  warmed = true;
+  for (const href of WARM) {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  void import("./BookingSection");
+}
+
+/** What stands where the calendar will be, until the visitor opens it. */
+function CalendarFacade({ onOpen }: { onOpen: (e: MouseEvent<HTMLAnchorElement>) => void }) {
   return (
-    <div className="flex h-[700px] flex-col items-center justify-center gap-4 rounded-sm border border-dashed border-border px-6 text-center">
-      <p className="text-muted-foreground">היומן נטען.</p>
+    <div className="ld-plain flex flex-col gap-6 p-6 sm:p-8">
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Calendar className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <p className="leading-relaxed text-foreground">היומן נפתח כאן, בלי לצאת מהדף.</p>
+      </div>
       <a
         href={CALENDLY_URL}
         target="_blank"
         rel="noreferrer"
-        className="ld-link"
+        onClick={onOpen}
+        className="ld-cta w-full"
       >
-        לפתוח את היומן בחלון חדש
+        <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
+        לבחירת מועד ביומן
       </a>
+    </div>
+  );
+}
+
+/**
+ * Shown in the calendar's place for the moment between the click and the
+ * embed, which is fetched ahead as the block comes near. The link for a
+ * calendar that will not load is the embed's own, under it.
+ */
+function CalendarPlaceholder() {
+  return (
+    <div className="flex h-[700px] items-center justify-center rounded-sm border border-dashed border-border">
+      <p className="text-muted-foreground">היומן נטען.</p>
     </div>
   );
 }
@@ -61,20 +111,57 @@ const BookSection = () => {
   const [mode, setMode] = useState<Mode>("calendar");
   // Set on the first switch only, so the block does not animate on page load.
   const [switched, setSwitched] = useState(false);
-  const [near, setNear] = useState(false);
+  const [showCalendly, setShowCalendly] = useState(false);
+  const opened = useRef(false);
+  const focusOnOpen = useRef(false);
+  const frame = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLDivElement>(null);
+
+  const openCalendly = useCallback((trigger: "button" | "cta" | "link") => {
+    if (opened.current) return;
+    opened.current = true;
+    setShowCalendly(true);
+    trackEvent("calendar_open", { trigger });
+  }, []);
+
+  // A CTA that names the call ("לתיאום שיחת התאמה") is already the click: it
+  // sets the source and scrolls here, so the calendar opens without a second
+  // tap. So does a link that lands on #book, from another page or a message.
+  useEffect(() => {
+    if (source) openCalendly("cta");
+  }, [source, openCalendly]);
+
+  useEffect(() => {
+    const fromLink = () => {
+      if (/^#(book|diagnostic-form)$/.test(window.location.hash)) openCalendly("link");
+    };
+    fromLink();
+    window.addEventListener("hashchange", fromLink);
+    return () => window.removeEventListener("hashchange", fromLink);
+  }, [openCalendly]);
+
+  // Opened by its own button, the button is gone, so focus moves to the
+  // calendar instead of falling back to the top of the page.
+  useEffect(() => {
+    if (showCalendly && focusOnOpen.current) frame.current?.focus({ preventScroll: true });
+  }, [showCalendly]);
+
+  const onFacade = (e: MouseEvent<HTMLAnchorElement>) => {
+    // A new-window click (ctrl, cmd, shift, middle button) keeps the
+    // browser's own behaviour: the calendar in a new window.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    focusOnOpen.current = true;
+    openCalendly("button");
+  };
 
   useEffect(() => {
     const el = anchor.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setNear(true);
-      return;
-    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setNear(true);
+          warmCalendly();
           io.disconnect();
         }
       },
@@ -215,16 +302,18 @@ const BookSection = () => {
               )}
 
               {mode === "calendar" ? (
-                near ? (
-                  <Suspense fallback={<CalendarPlaceholder />}>
-                    <BookingSection
-                      visible
-                      surface="book_section"
-                      source={source}
-                    />
-                  </Suspense>
+                showCalendly ? (
+                  <div ref={frame} tabIndex={-1} className="ld-in outline-none">
+                    <Suspense fallback={<CalendarPlaceholder />}>
+                      <BookingSection
+                        visible
+                        surface="book_section"
+                        source={source}
+                      />
+                    </Suspense>
+                  </div>
                 ) : (
-                  <CalendarPlaceholder />
+                  <CalendarFacade onOpen={onFacade} />
                 )
               ) : (
                 <Suspense

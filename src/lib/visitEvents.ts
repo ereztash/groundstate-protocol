@@ -27,6 +27,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\/\d/i, "whatsapp"], // a chat with Erez
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, "whatsapp-share"], // sent on to someone else
   [/^https?:\/\/calendly\.com\//i, "calendar"],
+  [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
   [/^tel:/i, "phone"],
   [/^mailto:/i, "mail"],
 ];
@@ -34,13 +35,19 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
 let send: Send = () => {};
 const sent = new Set<string>();
 
-/** The analytics events that are an inquiry, by the name they are counted under. */
+/**
+ * The analytics events counted for everyone, by the name they are counted
+ * under: the two inquiry steps, and the calendar opened on the page (30.11).
+ * That one goes under the same name as a click on a calendar link, since the
+ * calendar's button is such a link, so a visitor who opens it counts once.
+ */
 const STEPS: Record<string, string> = {
   booking_scheduled: "booked",
   form_submit: "form-sent",
+  calendar_open: "calendar",
 };
 
-/** Counts an analytics event when it is an inquiry step; any other name is dropped. */
+/** Counts an analytics event when it is one of those; any other name is dropped. */
 export function step(name: string, page: string): void {
   if (Object.prototype.hasOwnProperty.call(STEPS, name)) countEvent(STEPS[name], page);
 }

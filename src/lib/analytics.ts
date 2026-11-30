@@ -57,7 +57,8 @@ export function initAnalytics(): void {
 }
 
 /**
- * The steps that are an inquiry (a booking, a form sent) are also counted for
+ * The steps toward an inquiry (a booking, a form sent, the calendar opened)
+ * are also counted for
  * every visitor, without a cookie: lib/visitEvents.ts keeps those names and
  * drops the rest, and nothing from the form or the booking goes with them.
  */
