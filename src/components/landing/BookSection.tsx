@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { Calendar } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
@@ -34,9 +34,13 @@ const DiagnosticFormSection = lazy(() => import("./DiagnosticFormSection"));
  * calendar, so before the page's code runs, or without JS, it still opens it,
  * in a new window.
  *
- * Under the two tabs, WhatsApp with the number written out (2026-10-01): the
- * channel Israeli readers reach for first, and a visible number is itself a
- * sign that someone answers it.
+ * WhatsApp with the number written out (2026-10-01): the channel Israeli
+ * readers reach for first, and a visible number is itself a sign that someone
+ * answers it. Until 1.12 it was a grey line under the two tabs; in the five
+ * days before, 6 visitors reached this block and none wrote or booked. Picking
+ * a slot with a stranger is the bigger step, so WhatsApp now comes first, as a
+ * card whose first message is already written (whatsappUrl). The calendar keeps
+ * the page's one dark button. Locked prediction ACQ-N44, read on 29.12.
  */
 const STATIONS = [
   "מתחילים במה שתקוע, ובמה שכבר ניסיתם.",
@@ -259,6 +263,34 @@ const BookSection = () => {
           </div>
 
           <div ref={anchor} className="order-1 lg:order-2">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCtaClick("whatsapp_book")}
+              className="ld-plain group mb-2 flex items-center gap-4 p-4 transition-colors hover:border-primary/60"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <WhatsAppIcon className="h-6 w-6" />
+              </span>
+              <span className="min-w-0 flex-1 leading-relaxed">
+                <span className="block font-bold text-foreground">לכתוב לי בוואטסאפ</span>
+                <span className="block text-sm text-muted-foreground">
+                  ההודעה הראשונה כבר כתובה, ואפשר לשנות אותה לפני ששולחים.
+                </span>
+              </span>
+              <ArrowLeft
+                className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+              <span className="sr-only"> (נפתח בוואטסאפ)</span>
+            </a>
+            <p className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <span dir="ltr" className="whitespace-nowrap text-foreground">{WHATSAPP_DISPLAY}</span>
+              <CopyNumber value={WHATSAPP_DISPLAY} />
+              <span className="w-full">אני זמין בימים א׳ עד ה׳, בין 9:00 ל-19:00.</span>
+            </p>
+            <p className="mb-2 text-sm text-muted-foreground">או לקבוע ישר:</p>
             <div
               role="group"
               aria-label="איך לקבוע"
@@ -267,22 +299,6 @@ const BookSection = () => {
               {tab("calendar", "לבחור מועד ביומן")}
               {tab("form", "שארז יחזור אליי")}
             </div>
-            <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-              <WhatsAppIcon className="h-4 w-4 shrink-0 text-foreground" />
-              מעדיפים לכתוב?
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackCtaClick("whatsapp_book")}
-                className="ld-link"
-              >
-                וואטסאפ <span dir="ltr" className="whitespace-nowrap">{WHATSAPP_DISPLAY}</span>
-                <span className="sr-only"> (נפתח בוואטסאפ)</span>
-              </a>
-              <CopyNumber value={WHATSAPP_DISPLAY} />
-              <span className="w-full">אני זמין בימים א׳ עד ה׳, בין 9:00 ל-19:00.</span>
-            </p>
 
             <div key={mode} className={switched ? "ld-in" : undefined}>
               {mode === "calendar" && (
