@@ -11,6 +11,12 @@
  * Whether most phone visitors never reach the calendar is the question these
  * events answer, for everyone.
  *
+ * Two more (1.12.2026): 82 of 99 visits to the home page left before 15
+ * seconds, and Clarity cannot say why, because a first visit is recorded only
+ * after the banner, which comes up only after a scroll. time-5s and scrolled
+ * split those visits into the ones gone before the page could be read and the
+ * ones that read the first screen and left without moving on.
+ *
  * Each event is a fixed name and the page it happened on, "name:/path", once
  * per page in a visit. GoatCounter keeps no identity, so "how many visitors
  * did X" is the number it reports for that event, read beside the page's own
@@ -21,7 +27,7 @@
 
 type Send = (vars: Record<string, unknown>) => void;
 
-const STAY = [15, 60] as const; // seconds the page was on screen
+const STAY = [5, 15, 60] as const; // seconds the page was on screen
 const DEPTH = [50, 90] as const; // percent of the page passed
 const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\/\d/i, "whatsapp"], // a chat with Erez
@@ -78,6 +84,9 @@ function seconds(): void {
 
 function scrolled(): void {
   frame = false;
+  // Moved on from the first screen: a quarter of a screen down, so a nudge of
+  // the finger while reading the headline is not counted as a scroll.
+  if (window.scrollY >= window.innerHeight / 4) countEvent("scrolled");
   const height = document.documentElement.scrollHeight;
   if (height > 0) {
     const passed = ((window.scrollY + window.innerHeight) / height) * 100;
