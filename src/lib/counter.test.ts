@@ -178,17 +178,19 @@ describe("cookieless events", () => {
       await vi.advanceTimersByTimeAsync(20_000);
       expect(events(count)).toEqual([]);
       vis.mockReturnValue("visible");
-      await vi.advanceTimersByTimeAsync(15_000);
-      expect(events(count)).toEqual(["time-15s:/"]);
+      await vi.advanceTimersByTimeAsync(5_000);
+      expect(events(count)).toEqual(["time-5s:/"]);
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(events(count)).toEqual(["time-5s:/", "time-15s:/"]);
       await vi.advanceTimersByTimeAsync(45_000);
-      expect(events(count)).toEqual(["time-15s:/", "time-60s:/"]);
+      expect(events(count)).toEqual(["time-5s:/", "time-15s:/", "time-60s:/"]);
     } finally {
       vis.mockRestore();
       vi.useRealTimers();
     }
   });
 
-  it("counts the depth passed and the booking block coming into view", async () => {
+  it("counts the first move past the first screen, the depth passed and the booking block coming into view", async () => {
     const { count } = await started();
     const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
       cb(0);
@@ -206,11 +208,15 @@ describe("cookieless events", () => {
       window.dispatchEvent(new Event("scroll"));
       await flush();
       expect(events(count)).toEqual(["scroll-50:/"]);
+      window.scrollY = 200; // a nudge, less than a quarter of the screen
+      window.dispatchEvent(new Event("scroll"));
+      await flush();
+      expect(events(count)).toEqual(["scroll-50:/"]);
       window.scrollY = 900;
       top = 500;
       window.dispatchEvent(new Event("scroll"));
       await flush();
-      expect(events(count)).toEqual(["scroll-50:/", "scroll-90:/", "book-seen:/"]);
+      expect(events(count)).toEqual(["scroll-50:/", "scrolled:/", "scroll-90:/", "book-seen:/"]);
     } finally {
       book.remove();
       raf.mockRestore();
