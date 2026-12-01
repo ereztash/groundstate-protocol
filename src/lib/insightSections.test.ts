@@ -22,14 +22,19 @@ describe("/insights sections", () => {
     expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach"]);
   });
 
-  it("list the nine articles, each once, in the order chosen", () => {
+  it("list the ten articles, each once, in the order chosen", () => {
     expect(inSection("bidul")).toEqual([
       "what-is-business-differentiation",
       "why-you-cannot-diagnose-yourself",
       "impostor-syndrome-for-freelancers",
     ]);
     // The case page of 29.11 shows the offer question on one real client.
-    expect(inSection("offer")).toEqual(["unique-value-proposition", "from-best-client-to-one-offer"]);
+    // 1.12: the page for freelancers who build AI and automation, whose title is the phrase they type.
+    expect(inSection("offer")).toEqual([
+      "unique-value-proposition",
+      "from-best-client-to-one-offer",
+      "business-consulting-for-ai-automation-builders",
+    ]);
     expect(inSection("pricing")).toEqual([
       "how-to-price-a-service",
       "how-to-raise-prices-for-regular-clients",
