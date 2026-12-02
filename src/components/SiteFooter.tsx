@@ -14,8 +14,9 @@ import { LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/co
  * Landing-section links are deep links (/#…) so they work from any page
  * (Landing scrolls to the hash on mount).
  *
- * `lang="en"` is the English home page's footer: its links say which pages
- * are in Hebrew, since only the home page has an English version.
+ * `lang="en"` is the footer of the English pages: its links say which pages
+ * are in Hebrew, since only the home page and some articles have an English
+ * version (2.12).
  */
 
 type FooterLink = { to: string; label: string; lang?: string };
@@ -33,6 +34,7 @@ const LINKS: Record<Lang, FooterLink[]> = {
     { to: "/en", label: "English", lang: "en" },
   ],
   en: [
+    { to: "/en/insights", label: "Articles" },
     { to: "/en#price", label: "Pricing" },
     { to: "/en#faq", label: "Questions" },
     { to: "/privacy", label: "Privacy (in Hebrew)" },

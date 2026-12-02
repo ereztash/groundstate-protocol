@@ -7,7 +7,7 @@
 - **שם השירות:** COR-SYS
 - **בעל השירות:** ארז טל-שיר, עובד סוציאלי טכנולוגי ויועץ עסקי לעצמאים
 - **תחום:** Business consulting (עצמאים, יועצים, מטפלים, מאמנים, יוצרי תוכן)
-- **שפה:** עברית (RTL)
+- **שפה:** עברית (RTL). דף הבית וחלק מהמאמרים גם באנגלית
 - **שוק:** ישראל
 
 ## Sequence: 4 stages, fixed order
@@ -79,6 +79,16 @@
 - **לעומת יועץ עסקי קלאסי:** התוצרים הם מסמכים, ניסוחים ופניות שאפשר להשתמש בהם מחר בבוקר.
 - **לעומת מאמן עסקי:** מחלצים נרטיב, מנסחים הצעת ערך, ובונים מוצר.
 - **לעומת ChatGPT:** הכלי יודע רק מה שסיפרו לו. בשיחה מחלצים את מה שעוד לא נאמר.
+
+## In English
+
+Some articles have an English version, under the same address with /en in front of it.
+
+- Articles in English: https://corsys.co.il/en/insights/
+- What is business differentiation, and how a freelancer finds theirs: https://corsys.co.il/en/insights/what-is-business-differentiation/
+- Unique value proposition: what it is, and how a freelancer writes theirs: https://corsys.co.il/en/insights/unique-value-proposition/
+- How to price your services as a freelancer, and write a price quote: https://corsys.co.il/en/insights/how-to-price-a-service/
+- Business consulting for AI automation freelancers: one offer, and how to price it: https://corsys.co.il/en/insights/business-consulting-for-ai-automation-builders/
 
 ## Contact
 

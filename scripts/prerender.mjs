@@ -34,7 +34,27 @@ const insightRoutes = existsSync(INSIGHTS_DIR)
       .map((f) => `/insights/${f.replace(/\.md$/, "")}`)
   : [];
 
-const ROUTES = ["/", "/en", "/protocol", "/insights", ...insightRoutes, "/about", "/bidul", "/privacy", "/accessibility"];
+// English versions (2.12) live under the Hebrew slugs in content/en/insights.
+const INSIGHTS_EN_DIR = join(ROOT, "content", "en", "insights");
+const insightEnRoutes = existsSync(INSIGHTS_EN_DIR)
+  ? readdirSync(INSIGHTS_EN_DIR)
+      .filter((f) => f.endsWith(".md"))
+      .map((f) => `/en/insights/${f.replace(/\.md$/, "")}`)
+  : [];
+
+const ROUTES = [
+  "/",
+  "/en",
+  "/en/insights",
+  ...insightEnRoutes,
+  "/protocol",
+  "/insights",
+  ...insightRoutes,
+  "/about",
+  "/bidul",
+  "/privacy",
+  "/accessibility",
+];
 
 // The deploy base (must match the base vite built with). "/" (root) → no prefix;
 // "/groundstate-protocol/" (Pages project site) → "/groundstate-protocol".

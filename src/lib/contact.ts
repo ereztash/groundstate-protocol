@@ -33,10 +33,19 @@ const WHATSAPP_OPENER_90 = "היי ארז, הגעתי מהאתר ואשמח לש
  */
 const WHATSAPP_OPENER_SENTENCE = "היי ארז, הגעתי מהאתר. זה המשפט שלי היום: ";
 
+/**
+ * The same door in English (2.12), for the English articles. "I found your
+ * site" plays the part of "הגעתי מהאתר": the words a chat from the site is
+ * found by.
+ */
+const WHATSAPP_OPENER_SENTENCE_EN = "Hi Erez, I found your site. This is my sentence today: ";
+
 export function whatsappUrl(lang: Lang = "he", topic?: "offer90" | "sentence"): string {
   const text =
     lang !== "he"
-      ? WHATSAPP_OPENER[lang]
+      ? topic === "sentence"
+        ? WHATSAPP_OPENER_SENTENCE_EN
+        : WHATSAPP_OPENER[lang]
       : topic === "offer90"
         ? WHATSAPP_OPENER_90
         : topic === "sentence"

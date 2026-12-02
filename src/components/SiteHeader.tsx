@@ -24,9 +24,11 @@ import { WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/contact";
  * phone there is no room for it in the bar (logo, CTA and menu already fill
  * 360px), so it lives in the menu, with WhatsApp (2026-10-01).
  *
- * `lang="en"` is the English home page's header: no nav (every other page is
- * Hebrew), the CTA scrolls to that page's own #book, and the language link
- * points back to Hebrew. The Hebrew header links to English the same way.
+ * `lang="en"` is the header of the English pages: the nav holds only the
+ * English articles (2.12; the other pages are Hebrew), the CTA goes to the
+ * English home page's #book, and the language link points back to Hebrew. The
+ * Hebrew header links to English the same way. `otherTo` points the language
+ * link at the same page in the other language, on an article that has one.
  */
 
 const NAV = [
@@ -37,6 +39,9 @@ const NAV = [
   { to: "/insights", label: "תובנות" },
   { to: "/about", label: "אודות" },
 ];
+
+/** The English pages that exist (2.12): the articles, under the home page. */
+const NAV_EN = [{ to: "/en/insights", label: "Articles" }];
 
 const T = {
   he: {
@@ -61,11 +66,16 @@ const T = {
   },
 } as const;
 
-const SiteHeader = ({ lang = "he" }: { lang?: Lang }) => {
+const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string }) => {
   const t = T[lang];
-  const nav = lang === "he" ? NAV : [];
+  const nav = lang === "he" ? NAV : NAV_EN;
+  const other = { ...t.other, to: otherTo ?? t.other.to };
   const { pathname } = useLocation();
   const isLanding = pathname === "/";
+  // On the English home page the CTA scrolls to its own form; on an English
+  // article it is a full load of /en/#book, which the browser lands on the
+  // prerendered section by itself.
+  const isLandingEn = pathname === "/en" || pathname === "/en/";
   const [open, setOpen] = useState(false);
   // Null on every route except the landing page — this header ships site-wide,
   // but only the landing page mounts the form provider.
@@ -140,17 +150,17 @@ const SiteHeader = ({ lang = "he" }: { lang?: Lang }) => {
 
         <div className="flex items-center gap-2">
           <Link
-            to={t.other.to}
-            lang={t.other.lang}
-            hrefLang={t.other.lang}
+            to={other.to}
+            lang={other.lang}
+            hrefLang={other.lang}
             className="hidden px-1 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground md:inline"
           >
-            {t.other.label}
+            {other.label}
           </Link>
           <ThemeToggle lang={lang} className="hidden h-9 w-9 justify-center md:inline-flex" />
           {lang === "en" ? (
             <a
-              href="#book"
+              href={isLandingEn ? "#book" : "/en/#book"}
               onClick={() => trackCtaClick("en_header_book")}
               className="ld-cta cor-head-cta !min-h-0 h-9 !px-3.5 !text-sm md:!px-4"
             >
@@ -207,13 +217,13 @@ const SiteHeader = ({ lang = "he" }: { lang?: Lang }) => {
             ))}
             <li>
               <Link
-                to={t.other.to}
-                lang={t.other.lang}
-                hrefLang={t.other.lang}
+                to={other.to}
+                lang={other.lang}
+                hrefLang={other.lang}
                 onClick={() => setOpen(false)}
                 className="block rounded-sm px-2 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
               >
-                {t.other.label}
+                {other.label}
               </Link>
             </li>
           </ul>

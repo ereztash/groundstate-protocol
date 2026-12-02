@@ -3,6 +3,7 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/landing/Reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { usePageLanguage } from "@/hooks/useHomeLanguage";
 import { insights, formatDate } from "@/lib/insights";
 import { insightSections } from "@/data/insightSections";
 import { ArrowLeft } from "lucide-react";
@@ -20,6 +21,8 @@ const InsightsIndex = () => {
       "מאמרים על בידול, תמחור, וסנכרון בין מה שאתם יודעים לבין מה שהלקוח משלם עליו. המתודולוגיה של COR-SYS, בכתב.",
     path: "/insights",
   });
+  // The English library (2.12) is the other side of this page.
+  usePageLanguage("he", { he: "/insights/", en: "/en/insights/" });
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -27,7 +30,7 @@ const InsightsIndex = () => {
         דילוג לתוכן
       </a>
 
-      <SiteHeader />
+      <SiteHeader otherTo="/en/insights" />
 
       <main id="insights-main" dir="rtl" className="mx-auto max-w-4xl px-6 pt-28 pb-16 md:pt-36">
         <Reveal className="max-w-2xl">

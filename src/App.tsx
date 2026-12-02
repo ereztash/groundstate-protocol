@@ -19,6 +19,9 @@ const About = lazy(() => import("./pages/About"));
 const Bidul = lazy(() => import("./pages/Bidul"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LandingEn = lazy(() => import("./pages/LandingEn"));
+// The English articles (2.12): content/en/insights, under the Hebrew slugs.
+const InsightsIndexEn = lazy(() => import("./pages/InsightsIndexEn"));
+const InsightArticleEn = lazy(() => import("./pages/InsightArticleEn"));
 /**
  * Internal capture tool, holding client case detail.
  *
@@ -116,6 +119,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/en" element={lazyRoute(LandingEn)} />
+          <Route path="/en/insights" element={lazyRoute(InsightsIndexEn)} />
+          <Route path="/en/insights/:slug" element={lazyRoute(InsightArticleEn)} />
           <Route path="/protocol" element={lazyRoute(Methodology)} />
           <Route path="/insights" element={lazyRoute(InsightsIndex)} />
           <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />

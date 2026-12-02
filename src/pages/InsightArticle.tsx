@@ -5,39 +5,101 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProofStrip from "@/components/ProofStrip";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
-import { getInsight, insights, formatDate } from "@/lib/insights";
+import { usePageLanguage } from "@/hooks/useHomeLanguage";
+import {
+  getInsight,
+  insightsIn,
+  insightPair,
+  insightPath,
+  formatDate,
+  type InsightLang,
+} from "@/lib/insights";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 
 /**
- * /insights/:slug — a single article. The markdown body is rendered to HTML
- * (marked) inside a Tailwind `prose` container styled to the brand. Per-article
- * <title>/description/canonical come from useDocumentMeta, and an Article
- * JSON-LD block is rendered inline so the prerenderer bakes it into the static
- * HTML for search + AI engines. Ends in the single site CTA.
+ * The page's words in each language. English (2.12) is for the articles that
+ * AI engines draw on when they answer method questions; see the site way,
+ * criterion 7. The English door says what the Hebrew one says, with no word
+ * on payment either.
  */
-const InsightArticle = () => {
+const T = {
+  he: {
+    notFoundTitle: "מאמר לא נמצא | COR-SYS",
+    notFound: "המאמר לא נמצא",
+    backToAll: "חזרה לכל התובנות",
+    skip: "דילוג לתוכן",
+    author: "ארז טל-שיר",
+    home: "בית",
+    index: "תובנות",
+    overline: "תובנה",
+    updated: "עודכן ב-",
+    doorResult: "בליווי של 30 יום אנחנו בונים יחד את המשפט, את המחיר ואת הפנייה הראשונה.",
+    doorAsk: "כתבו לי את המשפט שלכם, כמו שהוא היום",
+    doorPromise: 'אחזיר לכם מה אני שומע בו, ומה חסר כדי שלקוח יגיד "זה בשבילי".',
+    doorButton: "לכתוב בוואטסאפ",
+    more: "עוד תובנות",
+    read: "לקריאה",
+  },
+  en: {
+    notFoundTitle: "Article not found | COR-SYS",
+    notFound: "Article not found",
+    backToAll: "Back to all articles",
+    skip: "Skip to content",
+    author: "Erez Tal-Shir",
+    home: "Home",
+    index: "Articles",
+    overline: "Insight",
+    updated: "Updated ",
+    doorResult:
+      "Over 30 days, we build three things together: the sentence, the price, and the first message to a potential client.",
+    doorAsk: "Send me your sentence, as it is today",
+    doorPromise:
+      'I will tell you what I hear in it, and what is missing for a client to say "this is for me".',
+    doorButton: "Write on WhatsApp",
+    more: "More articles",
+    read: "Read",
+  },
+} as const;
+
+/**
+ * /insights/:slug, and /en/insights/:slug with `lang="en"` (2.12). The
+ * markdown body is rendered to HTML (marked) inside a Tailwind `prose`
+ * container styled to the brand. Per-article <title>/description/canonical
+ * come from useDocumentMeta, and an Article JSON-LD block is rendered inline so
+ * the prerenderer bakes it into the static HTML for search + AI engines. An
+ * article that exists in both languages carries hreflang links to both, and
+ * the header's language link goes to the same article in the other language.
+ */
+const InsightArticle = ({ lang = "he" }: { lang?: InsightLang }) => {
   const { slug } = useParams();
-  const article = getInsight(slug);
+  const article = getInsight(slug, lang);
+  const t = T[lang];
+  const en = lang === "en";
+  const dir = en ? "ltr" : "rtl";
+  const indexPath = en ? "/en/insights" : "/insights";
+  const pair = article ? insightPair(article.slug) : null;
+  const Arrow = en ? ArrowRight : ArrowLeft;
 
   useDocumentMeta({
-    title: article
-      ? `${article.title} | COR-SYS`
-      : "מאמר לא נמצא | COR-SYS",
+    title: article ? `${article.title} | COR-SYS` : t.notFoundTitle,
     description: article?.description,
-    path: article ? `/insights/${article.slug}` : "/insights",
+    path: article ? insightPath(article.slug, lang) : indexPath,
   });
+  // Language, direction and hreflang. A Hebrew article with no English
+  // version keeps the site's defaults, as before.
+  usePageLanguage(lang, pair);
 
   if (!article) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center" dir="rtl">
-        <p className="cor-title text-foreground">המאמר לא נמצא</p>
-        <Link to="/insights" className="text-link">
-          חזרה לכל התובנות
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center" dir={dir}>
+        <p className="cor-title text-foreground">{t.notFound}</p>
+        <Link to={indexPath} className="text-link">
+          {t.backToAll}
         </Link>
       </div>
     );
@@ -54,10 +116,10 @@ const InsightArticle = () => {
     // invalid structured data. (Undated articles simply omit it.)
     ...(article.date ? { datePublished: article.date } : {}),
     ...(article.updated ? { dateModified: article.updated } : {}),
-    inLanguage: "he",
-    author: { "@type": "Person", name: "ארז טל-שיר" },
-    publisher: { "@type": "Person", name: "ארז טל-שיר" },
-    mainEntityOfPage: `${SITE_ORIGIN}/insights/${article.slug}/`,
+    inLanguage: lang,
+    author: { "@type": "Person", name: t.author },
+    publisher: { "@type": "Person", name: t.author },
+    mainEntityOfPage: `${SITE_ORIGIN}${insightPath(article.slug, lang)}/`,
   };
 
   // Breadcrumb trail (בית › תובנות › <article>) so Google can render a
@@ -66,21 +128,25 @@ const InsightArticle = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "בית", item: `${SITE_ORIGIN}/` },
-      { "@type": "ListItem", position: 2, name: "תובנות", item: `${SITE_ORIGIN}/insights/` },
+      { "@type": "ListItem", position: 1, name: t.home, item: `${SITE_ORIGIN}${en ? "/en/" : "/"}` },
+      { "@type": "ListItem", position: 2, name: t.index, item: `${SITE_ORIGIN}${indexPath}/` },
       {
         "@type": "ListItem",
         position: 3,
         name: article.title,
-        item: `${SITE_ORIGIN}/insights/${article.slug}/`,
+        item: `${SITE_ORIGIN}${insightPath(article.slug, lang)}/`,
       },
     ],
   };
 
+  // The same article in the other language, for the header's language link.
+  const otherTo = pair ? (en ? pair.he : pair.en).replace(/\/$/, "") : undefined;
+  const others = insightsIn(lang).filter((i) => i.listed && i.slug !== article.slug);
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <a href="#article-main" className="skip-to-content">
-        דילוג לתוכן
+        {t.skip}
       </a>
       <script
         type="application/ld+json"
@@ -91,28 +157,29 @@ const InsightArticle = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <SiteHeader />
+      <SiteHeader lang={lang} otherTo={otherTo} />
 
-      <main id="article-main" dir="rtl" className="mx-auto max-w-3xl px-6 pt-28 pb-16 md:pt-36">
+      <main id="article-main" dir={dir} className="mx-auto max-w-3xl px-6 pt-28 pb-16 md:pt-36">
         <Reveal as="article">
-          <p className="cor-overline-he">תובנה</p>
+          <p className="cor-overline-he">{t.overline}</p>
           <h1 className="cor-display mt-4 text-foreground">{article.title}</h1>
           {article.subtitle && (
             <p className="cor-body-lg mt-4 text-muted-foreground">{article.subtitle}</p>
           )}
           <p className="mt-4 text-sm text-muted-foreground">
-            <span>ארז טל-שיר</span>
+            <span>{t.author}</span>
             {article.date && (
               <>
                 <span aria-hidden="true"> · </span>
-                <time dateTime={article.date}>{formatDate(article.date)}</time>
+                <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
               </>
             )}
             {article.updated && (
               <>
                 <span aria-hidden="true"> · </span>
                 <span>
-                  עודכן ב-<time dateTime={article.updated}>{formatDate(article.updated)}</time>
+                  {t.updated}
+                  <time dateTime={article.updated}>{formatDate(article.updated, lang)}</time>
                 </span>
               </>
             )}
@@ -134,59 +201,57 @@ const InsightArticle = () => {
         {article.step === "sentence" && (
           <Reveal className="mt-14 rounded-xl border border-accent/25 bg-card/60 p-6 text-center md:p-8">
             {/* The answer is the result Erez promises (criterion 12), said once and with no price. */}
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              בליווי של 30 יום אנחנו בונים יחד את המשפט, את המחיר ואת הפנייה הראשונה.
-            </p>
-            <p className="cor-heading mt-3 text-foreground">
-              כתבו לי את המשפט שלכם, כמו שהוא היום
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-foreground">
-              אחזיר לכם מה אני שומע בו, ומה חסר כדי שלקוח יגיד "זה בשבילי".
-            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{t.doorResult}</p>
+            <p className="cor-heading mt-3 text-foreground">{t.doorAsk}</p>
+            <p className="mt-3 text-sm leading-relaxed text-foreground">{t.doorPromise}</p>
             <a
-              href={whatsappUrl("he", "sentence")}
+              href={whatsappUrl(lang, "sentence")}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackCtaClick(`whatsapp_door_${article.slug}`)}
+              onClick={() => trackCtaClick(`whatsapp_door_${en ? "en_" : ""}${article.slug}`)}
               className="ld-cta mt-6"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              לכתוב בוואטסאפ
+              {t.doorButton}
             </a>
           </Reveal>
         )}
 
         {/* Keep readers who aren't conversion-ready inside the library: up to
             two other articles (newest first) before the CTA dead-ends them. */}
-        {insights.filter((i) => i.listed && i.slug !== article.slug).length > 0 && (
+        {others.length > 0 && (
           <Reveal className="mt-14">
-            <p className="cor-overline-he">עוד תובנות</p>
+            <p className="cor-overline-he">{t.more}</p>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {insights
-                .filter((i) => i.listed && i.slug !== article.slug)
-                .slice(0, 2)
-                .map((i) => (
-                  <li key={i.slug}>
-                    <Link
-                      to={`/insights/${i.slug}`}
-                      className="cor-card group flex h-full flex-col p-5"
-                    >
-                      <span className="cor-subheading text-foreground group-hover:text-primary">
-                        {i.title}
-                      </span>
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                        לקריאה
-                        <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+              {others.slice(0, 2).map((i) => (
+                <li key={i.slug}>
+                  <Link
+                    to={insightPath(i.slug, lang)}
+                    className="cor-card group flex h-full flex-col p-5"
+                  >
+                    <span className="cor-subheading text-foreground group-hover:text-primary">
+                      {i.title}
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                      {t.read}
+                      <Arrow
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          en ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </Reveal>
         )}
 
-        {/* Single CTA — the whole site funnels to the fit call. */}
-        {article.step !== "sentence" && (
+        {/* Single CTA — the whole site funnels to the fit call. Every English
+            article is a door page (2.12, doorPagesEn.test.ts), so this box
+            has no English version. */}
+        {article.step !== "sentence" && !en && (
         <Reveal className="mt-14 rounded-xl border border-accent/25 bg-card/60 p-6 text-center md:p-8">
           <p className="cor-heading text-foreground">
             רוצים לבדוק מאיפה נכון להתחיל?
@@ -208,10 +273,11 @@ const InsightArticle = () => {
         </Reveal>
         )}
 
-        <ProofStrip className="mt-14" />
+        {/* The proof strip is Hebrew: client names and their own words. */}
+        {!en && <ProofStrip className="mt-14" />}
       </main>
 
-      <SiteFooter callLine={article.step !== "sentence"} />
+      <SiteFooter lang={lang} callLine={article.step !== "sentence"} />
     </div>
   );
 };
