@@ -55,7 +55,7 @@ const InsightsIndexEn = () => {
             <RevealItem key={a.slug} as="li">
               <Link
                 to={`/en/insights/${a.slug}`}
-                className="cor-card group flex h-full flex-col p-6 md:p-7"
+                className="cor-card group flex h-full flex-col p-6 md:p-8"
               >
                 {a.date && (
                   <time
@@ -68,8 +68,8 @@ const InsightsIndexEn = () => {
                 <h2 className="cor-heading mt-2 text-foreground group-hover:text-primary">
                   {a.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-foreground">{a.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                <p className="mt-2 text-sm leading-relaxed text-foreground">{a.description}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   Read
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
