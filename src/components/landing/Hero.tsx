@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { trackCtaClick } from "@/lib/analytics";
 import { outreachCount, program } from "@/data/sprint-stages";
 import { videoTestimonial } from "@/lib/clients";
-import { LINKEDIN_FOLLOWERS, LINKEDIN_URL, whatsappUrl } from "@/lib/contact";
+import { LINKEDIN_FOLLOWERS, LINKEDIN_REACH, LINKEDIN_URL, whatsappUrl } from "@/lib/contact";
 import { LinkedInIcon } from "@/components/brand/SocialIcons";
 import Price from "@/components/Price";
 import { isPromo90Live, promo90 } from "@/data/promo90";
@@ -208,6 +208,7 @@ const Hero = () => {
                 {LINKEDIN_FOLLOWERS.he}
                 <span className="sr-only"> (נפתח בלינקדאין)</span>
               </a>
+              <p className="text-muted-foreground">{LINKEDIN_REACH.he}</p>
             </div>
           </div>
         </div>
