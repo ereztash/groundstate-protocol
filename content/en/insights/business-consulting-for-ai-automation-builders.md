@@ -23,7 +23,7 @@ I think that is honest. When the request is "build me a bot", the client compare
 
 What I see working is to start from the problem that repeats with the clients you have already worked with, and give it a name. That way a business owner recognizes themselves in the offer before they even know which tool they need.
 
-## The price stays hourly, even when the client gains much more
+## You charge by the hour, while the client saves days
 
 In the same program I heard about an employee at a company they help. Before a conference she filtered in Excel, exported, filtered again, and so on 150 times. She said it took her three days. The answer was that you write this in Python in ten minutes.
 
@@ -37,7 +37,7 @@ And someone else, a moment after telling a client a price:
 
 "And suddenly I realized that I am used to pricing myself by the hour and not by value."
 
-I think this stands out especially with people who build automation. What takes you an hour saves the client days, and as long as the price is calculated in hours, the faster you are, the less you earn.
+I see this most with people who build automation. What takes you an hour saves the client days. As long as you charge by the hour, the faster you get, the less you earn.
 
 ## What to do with this
 
