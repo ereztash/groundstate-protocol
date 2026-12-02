@@ -1,6 +1,6 @@
 ---
 title: What is business differentiation, and how a freelancer finds theirs
-description: What makes you different from everyone who does the same work? A freelancer's business differentiation is not in a list of strengths. It is in what changed for the people you have already helped. Here is how to find it.
+description: What makes you different from everyone who does the same work? A freelancer's business differentiation shows in what changed for the people you have already helped. Here is how to find it.
 date: 2026-12-02
 section: bidul
 order: 1
