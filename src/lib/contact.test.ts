@@ -25,7 +25,10 @@ describe("contact", () => {
     const text = new URL(whatsappUrl("he", "sentence")).searchParams.get("text")!;
     expect(text.startsWith("היי ארז, הגעתי מהאתר")).toBe(true);
     expect(text).toContain("המשפט שלי");
-    expect(new URL(whatsappUrl("en", "sentence")).searchParams.get("text")).toContain("fit call");
+    // The English door (2.12) opens the same way, in English.
+    const en = new URL(whatsappUrl("en", "sentence")).searchParams.get("text")!;
+    expect(en.startsWith("Hi Erez, I found your site.")).toBe(true);
+    expect(en).toContain("my sentence today");
   });
 
   it("links the public LinkedIn profile", () => {

@@ -51,8 +51,13 @@ export const BUDGETS = {
    * were trimmed. In return Calendly's iframe, hundreds of kB from a third
    * party and its English cookie banner, loads only for a visitor who asks
    * for it, where before it loaded for everyone who scrolled near the block.
+   * Raised from 116.5 to 116.8 on 2026-12-02, on purpose: the English method
+   * articles. Main stood at 116.5 exactly, and the shell now carries the two
+   * English routes, the hreflang hook for any page in both languages, and the
+   * header link to the same article in the other language, about 0.2 kB. The
+   * articles themselves stay in lazy chunks.
    */
-  initial: { limit: 116.5, target: 108 },
+  initial: { limit: 116.8, target: 108 },
   /** Any single lazy chunk. The largest is the diagnostic form at ~29 kB. */
   lazyChunk: { limit: 46, target: 42 },
   /**

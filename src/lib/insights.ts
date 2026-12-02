@@ -51,6 +51,20 @@ const raws = import.meta.glob("../../content/insights/*.md", {
   eager: true,
 }) as Record<string, string>;
 
+/**
+ * English versions (2.12), in content/en/insights under the Hebrew article's
+ * slug, so a pair shares one name: /insights/<slug>/ and /en/insights/<slug>/.
+ * Only some articles have one; an English file whose slug has no Hebrew
+ * article is allowed, and simply has no pair.
+ */
+const rawsEn = import.meta.glob("../../content/en/insights/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+export type InsightLang = "he" | "en";
+
 function parseFrontmatter(raw: string): {
   data: Record<string, string>;
   body: string;
@@ -77,43 +91,73 @@ function parseFrontmatter(raw: string): {
   return { data, body: m[2].trim() };
 }
 
-export const insights: Insight[] = Object.entries(raws)
-  .map(([path, raw]) => {
-    const slug = path.split("/").pop()!.replace(/\.md$/, "");
-    const { data, body } = parseFrontmatter(raw);
-    return {
-      slug,
-      title: data.title || slug,
-      description: data.description || "",
-      subtitle: data.subtitle,
-      date: data.date || "",
-      updated: data.updated || undefined,
-      section: data.section || undefined,
-      order: data.order ? Number(data.order) : undefined,
-      body,
-      step: data.step === "sentence" ? ("sentence" as const) : undefined,
-      listed: data.listed !== "no",
-    };
-  })
-  // Newest first. An article with no date is treated as most-recent (it was
-  // just added) rather than oldest, so a freshly-published piece isn't buried
-  // at the bottom while awaiting its real date — and no false date is shown.
-  .sort((a, b) => {
-    const da = a.date || "9999-12-31";
-    const db = b.date || "9999-12-31";
-    return da < db ? 1 : da > db ? -1 : 0;
-  });
-
-export function getInsight(slug: string | undefined): Insight | undefined {
-  return insights.find((i) => i.slug === slug);
+function load(files: Record<string, string>): Insight[] {
+  return Object.entries(files)
+    .map(([path, raw]) => {
+      const slug = path.split("/").pop()!.replace(/\.md$/, "");
+      const { data, body } = parseFrontmatter(raw);
+      return {
+        slug,
+        title: data.title || slug,
+        description: data.description || "",
+        subtitle: data.subtitle,
+        date: data.date || "",
+        updated: data.updated || undefined,
+        section: data.section || undefined,
+        order: data.order ? Number(data.order) : undefined,
+        body,
+        step: data.step === "sentence" ? ("sentence" as const) : undefined,
+        listed: data.listed !== "no",
+      };
+    })
+    // Newest first. An article with no date is treated as most-recent (it was
+    // just added) rather than oldest, so a freshly-published piece isn't buried
+    // at the bottom while awaiting its real date — and no false date is shown.
+    .sort((a, b) => {
+      const da = a.date || "9999-12-31";
+      const db = b.date || "9999-12-31";
+      return da < db ? 1 : da > db ? -1 : 0;
+    });
 }
 
-/** Formats an ISO date as a Hebrew-locale long date, e.g. "12 ביולי 2026". */
-export function formatDate(iso: string): string {
+export const insights: Insight[] = load(raws);
+export const insightsEn: Insight[] = load(rawsEn);
+
+export function insightsIn(lang: InsightLang): Insight[] {
+  return lang === "en" ? insightsEn : insights;
+}
+
+/** The address of an article in one language. */
+export function insightPath(slug: string, lang: InsightLang): string {
+  return lang === "en" ? `/en/insights/${slug}` : `/insights/${slug}`;
+}
+
+/**
+ * Both addresses of an article that exists in both languages, for hreflang and
+ * the language link. Null when it exists in one language only.
+ */
+export function insightPair(slug: string): { he: string; en: string } | null {
+  if (!insights.some((i) => i.slug === slug)) return null;
+  if (!insightsEn.some((i) => i.slug === slug)) return null;
+  return { he: `/insights/${slug}/`, en: `/en/insights/${slug}/` };
+}
+
+export function getInsight(
+  slug: string | undefined,
+  lang: InsightLang = "he"
+): Insight | undefined {
+  return insightsIn(lang).find((i) => i.slug === slug);
+}
+
+/**
+ * Formats an ISO date as a long date in the page's language: "12 ביולי 2026",
+ * or "July 12, 2026" on an English page.
+ */
+export function formatDate(iso: string, lang: InsightLang = "he"): string {
   if (!iso) return "";
   const d = new Date(iso + "T00:00:00");
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("he-IL", {
+  return d.toLocaleDateString(lang === "en" ? "en-US" : "he-IL", {
     day: "numeric",
     month: "long",
     year: "numeric",

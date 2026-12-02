@@ -55,17 +55,28 @@ describe("SiteHeader", () => {
     expect(document.getElementById("site-nav-mobile")).toBeNull();
   });
 
-  it("in English: no nav, a link back to Hebrew, the CTA on the page's own #book", () => {
+  it("in English: only the English articles in the nav, a link back to Hebrew, the CTA on the page's own #book", () => {
     const { getByRole, queryByRole } = render(
       <MemoryRouter initialEntries={["/en"]}>
         <SiteHeader lang="en" />
       </MemoryRouter>
     );
     expect(queryByRole("link", { name: "הפרוטוקול" })).toBeNull();
+    expect(getByRole("link", { name: "Articles" }).getAttribute("href")).toMatch(/\/en\/insights$/);
     const back = getByRole("link", { name: "עברית" });
     expect(back.getAttribute("lang")).toBe("he");
     expect(getByRole("link", { name: "Fit call, 30 min" }).getAttribute("href")).toBe("#book");
     expect(getByRole("button", { name: "Dark mode" })).toBeTruthy();
+  });
+
+  it("on an English article: the language link goes to the same article in Hebrew, the CTA to the English home page's form", () => {
+    const { getByRole } = render(
+      <MemoryRouter initialEntries={["/en/insights/how-to-price-a-service"]}>
+        <SiteHeader lang="en" otherTo="/insights/how-to-price-a-service" />
+      </MemoryRouter>
+    );
+    expect(getByRole("link", { name: "עברית" }).getAttribute("href")).toBe("/insights/how-to-price-a-service");
+    expect(getByRole("link", { name: "Fit call, 30 min" }).getAttribute("href")).toBe("/en/#book");
   });
 
   it("has no detectable a11y violations (axe)", async () => {

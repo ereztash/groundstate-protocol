@@ -11,6 +11,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://corsys.co.il/en/insights/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://corsys.co.il/en/insights/what-is-business-differentiation/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://corsys.co.il/en/insights/unique-value-proposition/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://corsys.co.il/en/insights/how-to-price-a-service/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://corsys.co.il/en/insights/business-consulting-for-ai-automation-builders/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://corsys.co.il/protocol/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
