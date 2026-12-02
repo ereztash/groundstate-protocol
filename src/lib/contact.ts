@@ -110,11 +110,24 @@ export function whatsappSelfUrl(sentence: string, lines: SheetLine[], pageUrl: s
 export const LINKEDIN_URL = "https://www.linkedin.com/in/erez-tal-shir/";
 
 /**
- * Over 8,500 followers on 2026-11-29, as Erez reported it (7,538 on 2026-10-01).
- * Stated as a floor so the line stays true while the number grows and nobody
- * has to remember to edit it.
+ * 8,761 followers on 2026-12-02, read from LinkedIn's own analytics export
+ * ("Total followers on 12/2/2026"); earlier: 8,500+ on 2026-11-29 as Erez
+ * reported it, 7,538 on 2026-10-01. Stated as a floor so the line stays true
+ * while the number grows and nobody has to remember to edit it.
  */
 export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
-  he: "מעל 8,500 עוקבים בלינקדאין",
-  en: "8,500+ followers on LinkedIn",
+  he: "מעל 8,700 עוקבים בלינקדאין",
+  en: "8,700+ followers on LinkedIn",
+};
+
+/**
+ * "Members reached" in the same export, 2025-12-03 to 2026-12-02: 128,777
+ * distinct LinkedIn members saw at least one post (624,499 impressions).
+ * This is the content signal; the follower count mostly tracks connections.
+ * It covers a rolling year, so it can go down: refresh it from each yearly
+ * export, and change the wording if it does.
+ */
+export const LINKEDIN_REACH: Record<Lang, string> = {
+  he: "128 אלף אנשים ראו את הפוסטים שלי בשנה האחרונה",
+  en: "128,000 people saw my posts in the past year",
 };

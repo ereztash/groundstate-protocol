@@ -14,7 +14,7 @@ import { usePublicUrl } from "@/hooks/usePublicUrl";
 import { useHomeLanguage } from "@/hooks/useHomeLanguage";
 import { trackCtaClick } from "@/lib/analytics";
 import { testimonials, videoTestimonial } from "@/lib/clients";
-import { LINKEDIN_FOLLOWERS, LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
+import { LINKEDIN_FOLLOWERS, LINKEDIN_REACH, LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 import {
   PRICE,
   book,
@@ -152,6 +152,7 @@ function Hero() {
                 {LINKEDIN_FOLLOWERS.en}
                 <span className="sr-only">{proof.opensLinkedIn}</span>
               </a>
+              <p className="text-muted-foreground">{LINKEDIN_REACH.en}</p>
             </div>
           </div>
         </div>
