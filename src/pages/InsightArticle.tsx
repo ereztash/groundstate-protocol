@@ -259,7 +259,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
               annual cost estimate, the hero as a fit assessment; one call,
               one description. */}
           <p className="mt-3 text-sm leading-relaxed text-foreground">
-            שיחה בת 30 דקות. בסופה הערכה מסודרת: מוקד החסימה, נקודת
+            השיחה נמשכת 30 דקות. בסופה תקבלו הערכה מסודרת: מוקד החסימה, נקודת
             הפתיחה המומלצת, והאם קיימת התאמה לתוכנית.
           </p>
           <Link
