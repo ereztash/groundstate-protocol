@@ -7,7 +7,7 @@
 - **שם השירות:** COR-SYS
 - **בעל השירות:** ארז טל-שיר, עובד סוציאלי טכנולוגי ויועץ עסקי לעצמאים
 - **תחום:** Business consulting (עצמאים, יועצים, מטפלים, מאמנים, יוצרי תוכן)
-- **שפה:** עברית (RTL). דף הבית וחלק מהמאמרים גם באנגלית
+- **שפה:** עברית (RTL). האתר גם באנגלית, תחת /en (הפירוט בסוף הקובץ)
 - **שוק:** ישראל
 
 ## Sequence: 4 stages, fixed order
@@ -96,6 +96,9 @@ The site is in English too, under the same address with /en in front of it. Ever
 - How to raise rates on existing clients: https://corsys.co.il/en/insights/how-to-raise-prices-for-regular-clients/
 - Why you don't charge what you're worth: https://corsys.co.il/en/insights/why-you-charge-less-than-your-value/
 - How to get clients as a freelancer, after going out on your own: https://corsys.co.il/en/insights/how-to-get-clients-after-going-freelance/
+- Anatomy of a mistake: why your results lie, and your management thinking needs emergency surgery: https://corsys.co.il/en/insights/anatomy-of-a-mistake/
+- Why prompt engineering fails, and how a good story changes the output of both people and AI: https://corsys.co.il/en/insights/why-prompt-engineering-fails/
+- Erez's journeys, the leprosy colony and the concentration camp: https://corsys.co.il/en/insights/one-source-of-meaning/
 
 ## Contact
 
