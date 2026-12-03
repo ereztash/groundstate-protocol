@@ -27,9 +27,9 @@ Wait. What exactly happened here?
 
 She made the most expensive mistake managers make today, and it is a mistake I see everywhere, from education through social services to high tech: she simply dictated her problem to the machine. She treated the system like a gray terminal that sucks in data, when it is something that looks for patterns and meaning.
 
-And this is the same thing that happens when a manager comes to the team and throws out a shopping list of troubles with no context, no direction, no story to hold on to. Nothing moves.
+And this is the same thing that happens when a manager comes to the team and throws out a shopping list of troubles with no context, no direction, no story to hold on to. Nothing moves after that.
 
-There is a solid scientific basis for this. When you communicate a problem as flat facts, the listener gets only more system noise, with no mechanism for action or understanding (Dulac & Leveson, 2004). The information comes in and sinks straight to the bottom of the priority list, because it has no structure to hold on to. No urgency. No hero. Nothing to save.
+There is a solid scientific basis for this. When you communicate a problem as flat facts, the listener gets only more system noise, with no mechanism for action or understanding (Dulac & Leveson, 2004). The information comes in and sinks straight to the bottom of the priority list, because it has no structure to hold on to. There is no urgency in it, no hero, and nothing to save.
 
 But what I discovered next changed my whole approach to management, technology and communication. And it starts, of all places, in the lab.
 
@@ -199,7 +199,7 @@ Since I changed my approach, I have stopped trying to solve management problems 
 
 I understood that prompt engineering and management communication are two expressions of the same mechanism.
 
-Three chemicals in the brain, and three exact parallels in AI: focus that filters noise. Context that points to the right corner. A path that leads to a solution.
+There are three chemicals in the brain, and three exact parallels in AI: focus that filters noise, context that points to the right corner, and a path that leads to a solution.
 
 And one principle that ties it all together: the story must point in the same direction as the task. If it points somewhere else, it is noise.
 
