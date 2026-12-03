@@ -234,7 +234,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                     id="diagnostic-form-title"
                     className="cor-title text-foreground"
                   >
-                    שיחת התאמה: 30 דקות, ללא עלות
+                    שיחת התאמה: 30 דקות
                   </h2>
                   {/* Was "אני חוזר אליך תוך 24 שעות". The form does not impose a
                       wait: on success this section renders BookingSection, which is
@@ -553,10 +553,11 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                     </button>
                     {/* What the reader is actually agreeing to, at the moment
                         they decide. Each line answers a different unspoken
-                        worry: length, whether this is a pitch, and whether
-                        anything is about to be charged. */}
+                        worry: how long it takes and whether this is a pitch.
+                        Until 3.12 it also said no credit card was needed; the
+                        rule of 22.11 keeps payment out of it. */}
                     <p className="text-center text-xs leading-relaxed text-muted-foreground">
-                      30 דקות. בלי מצגת. בלי כרטיס אשראי.
+                      השיחה נמשכת 30 דקות, ואין בה מצגת.
                     </p>
                   </div>
                 </form>
