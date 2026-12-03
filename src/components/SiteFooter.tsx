@@ -90,7 +90,7 @@ const SiteFooter = ({
       <div className="mx-auto max-w-6xl px-6 py-12">
         {lang === "he" && callLine && (
           <p className="mb-10 border-b border-[#3A3A52] pb-8 text-lg leading-relaxed">
-            שיחת התאמה, 30 דקות, ללא עלות.{" "}
+            שיחת התאמה, 30 דקות.{" "}
             <a href="/#book" className="whitespace-nowrap font-bold underline decoration-[#F5F2ED]/40 underline-offset-4 hover:decoration-[#F5F2ED]">
               לבחור מועד
             </a>

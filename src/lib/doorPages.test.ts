@@ -10,8 +10,9 @@ import { join } from "node:path";
  * buyer (22.11) gives two barriers this file can hold in code:
  *
  * - The fear of paying for help is its own barrier, so a door page carries no
- *   word on payment, and not "free" either. The site's call box says "ללא
- *   תשלום", which is why a door page does not show it.
+ *   word on payment, and not "free" either. Until 3.12 the site's call box
+ *   said "ללא תשלום", which is why a door page did not show it. Since then
+ *   no page does (noPaymentWords.test.ts).
  * - The page opens on the reader's moment, so the body starts with a sentence,
  *   not a heading, and the first heading comes only after the result.
  */

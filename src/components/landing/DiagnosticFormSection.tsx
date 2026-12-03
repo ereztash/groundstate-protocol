@@ -234,7 +234,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                     id="diagnostic-form-title"
                     className="cor-title text-foreground"
                   >
-                    שיחת התאמה: 30 דקות, ללא עלות
+                    שיחת התאמה: 30 דקות
                   </h2>
                   {/* Was "אני חוזר אליך תוך 24 שעות". The form does not impose a
                       wait: on success this section renders BookingSection, which is

@@ -259,14 +259,14 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
               annual cost estimate, the hero as a fit assessment; one call,
               one description. */}
           <p className="mt-3 text-sm leading-relaxed text-foreground">
-            שיחה בת 30 דקות, ללא עלות. בסופה הערכה מסודרת: מוקד החסימה, נקודת
+            שיחה בת 30 דקות. בסופה הערכה מסודרת: מוקד החסימה, נקודת
             הפתיחה המומלצת, והאם קיימת התאמה לתוכנית.
           </p>
           <Link
             to="/#book"
             className="ld-cta mt-6"
           >
-            לתיאום שיחת התאמה, 30 דקות, ללא תשלום
+            לתיאום שיחת התאמה, 30 דקות
           </Link>
         </Reveal>
         )}
