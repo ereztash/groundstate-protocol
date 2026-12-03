@@ -5,9 +5,9 @@ import { join } from "node:path";
 /**
  * The English articles (2.12), content/en/insights.
  *
- * - Every one is a door page (step: sentence). The site's call box says "ללא
- *   עלות" and has no English version, and a door page carries no word on
- *   payment, in English either: not "free", not "no cost".
+ * - Every one is a door page (step: sentence). A door page carries no word on
+ *   payment, in English either: not "free", not "no cost". (Until 3.12 the
+ *   Hebrew call box said "ללא עלות"; noPaymentWords.test.ts keeps it out now.)
  * - Each opens on the reader, as the Hebrew doors do: three paragraphs before
  *   the first heading.
  * - It is the English version of a Hebrew article, under the same slug, so
