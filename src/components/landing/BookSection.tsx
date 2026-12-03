@@ -214,7 +214,7 @@ const BookSection = () => {
         <div className="max-w-2xl">
           <SectionHead label="הצעד הבא" />
           <h2 id="book-title" className="cor-title mt-4 text-foreground">
-            שיחת התאמה. 30 דקות.
+            שיחת התאמה של 30 דקות
           </h2>
         </div>
 
@@ -315,7 +315,7 @@ const BookSection = () => {
                   <div className="leading-normal">
                     <p className="font-bold text-foreground">שיחת התאמה עם ארז טל-שיר</p>
                     <p className="text-sm text-muted-foreground">
-                      30 דקות. בוחרים יום ושעה, והאישור מגיע במייל.
+                      השיחה נמשכת 30 דקות. בוחרים יום ושעה, והאישור מגיע במייל.
                     </p>
                     <p className="mt-1 text-sm text-foreground">
                       בשיחה אני שואל שתי שאלות: יש לכם כבר לקוחות? ויש משהו שאתם עושים אחרת, גם אם עוד לא ניסחתם אותו?

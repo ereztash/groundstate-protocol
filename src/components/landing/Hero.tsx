@@ -88,7 +88,7 @@ const Hero = () => {
               לתיאום שיחת התאמה
             </a>
             <p id="hero-cta-note" className="text-sm text-muted-foreground">
-              30 דקות. בוחרים מועד ביומן, או{" "}
+              השיחה נמשכת 30 דקות. בוחרים מועד ביומן, או{" "}
               <a
                 href={whatsappUrl()}
                 target="_blank"

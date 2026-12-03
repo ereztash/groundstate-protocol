@@ -7,7 +7,8 @@ import { walk, stripComments } from "./copyScan";
  * 3.12: no word on payment before a conversation (the rule of 22.11), on every
  * page of the site and in both languages. The English pages dropped "free" on
  * 3.12, and Erez asked for the Hebrew to match. Until then the call was
- * offered as «30 דקות, ללא עלות» in twelve places, and llms.txt told AI
+ * offered as «30 דקות, ללא עלות» in thirteen places, the form said «בלי
+ * כרטיס אשראי», and llms.txt told AI
  * engines its cost.
  *
  * The scan looks for the words that describe the call as costing nothing. The
@@ -19,8 +20,8 @@ const ROOT = process.cwd().split(sep).join("/");
 const SCAN = [join(ROOT, "src")];
 const EXTRA_FILES = [join(ROOT, "public", "llms.txt"), join(ROOT, "index.html")];
 const CODE_EXT = new Set([".ts", ".tsx"]);
-const FREE_HE = /ללא עלות|בלי עלות|ללא תשלום|בלי תשלום|בחינם|חינם/;
-const FREE_EN = /\bfree of charge\b|\bfor free\b|\bno cost\b|\bno charge\b|\bcomplimentary\b|minutes, free\b/i;
+const FREE_HE = /ללא עלות|בלי עלות|ללא תשלום|בלי תשלום|בחינם|חינם|כרטיס אשראי/;
+const FREE_EN = /\bfree of charge\b|\bfor free\b|\bno cost\b|\bno charge\b|\bcomplimentary\b|minutes, free\b|\bcredit card\b/i;
 
 describe("no word on payment for the call, anywhere on the site", () => {
   const files = [...SCAN.flatMap((d) => walk(d)), ...EXTRA_FILES]
