@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { stages } from "@/data/sprint-stages";
+import { stages as heStages, type Stage } from "@/data/sprint-stages";
 
 /**
  * Interactive stepper for the four stages. Instead of stacking four long cards
@@ -10,14 +10,31 @@ import { stages } from "@/data/sprint-stages";
  * stays in the DOM (inactive ones `hidden`), so the prerendered HTML carries all
  * four stages' text for crawlers — the shorter page costs nothing in SEO.
  */
+/** The fields a tab and its panel read, so the English page can pass its own text. */
+type StepperStage = Pick<Stage, "number" | "verb" | "name" | "description" | "deliverable">;
+
+const HE_LABELS = {
+  list: "שלבי הרצף",
+  bring: "מה מביאים",
+  deliverable: "תוצר ביד",
+  next: "מתי עוברים הלאה",
+};
+
 const StageStepper = ({
   exitCriteria,
   inputs,
   transformations,
+  stages = heStages,
+  labels = HE_LABELS,
+  dir = "rtl",
 }: {
   exitCriteria: Record<string, string>;
   inputs: Record<string, string>;
   transformations: Record<string, string>;
+  /** /en/protocol (3.12) passes the English stages, labels and direction. */
+  stages?: readonly StepperStage[];
+  labels?: typeof HE_LABELS;
+  dir?: "rtl" | "ltr";
 }) => {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -29,13 +46,16 @@ const StageStepper = ({
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    // RTL tablist: ArrowLeft moves to the next (visually-left) tab.
+    // The next tab is the one further along the reading direction: leftward
+    // in Hebrew, rightward in English.
+    const forward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
     switch (e.key) {
-      case "ArrowLeft":
+      case forward:
         e.preventDefault();
         focusTab(active + 1);
         break;
-      case "ArrowRight":
+      case back:
         e.preventDefault();
         focusTab(active - 1);
         break;
@@ -51,10 +71,10 @@ const StageStepper = ({
   };
 
   return (
-    <div dir="rtl">
+    <div dir={dir}>
       <div
         role="tablist"
-        aria-label="שלבי הרצף"
+        aria-label={labels.list}
         onKeyDown={onKeyDown}
         className="flex flex-wrap gap-2 sm:gap-3"
       >
@@ -113,7 +133,7 @@ const StageStepper = ({
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             <div className="border-s-2 border-border ps-3">
               <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-                מה מביאים
+                {labels.bring}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-foreground">
                 {inputs[s.number]}
@@ -121,7 +141,7 @@ const StageStepper = ({
             </div>
             <div className="border-s-2 border-border ps-3">
               <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-                תוצר ביד
+                {labels.deliverable}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-foreground">
                 {s.deliverable}
@@ -129,7 +149,7 @@ const StageStepper = ({
             </div>
             <div className="border-s-2 border-accent/40 ps-3">
               <p className="text-xs font-semibold tracking-wide text-accent">
-                מתי עוברים הלאה
+                {labels.next}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-foreground">
                 {exitCriteria[s.number]}

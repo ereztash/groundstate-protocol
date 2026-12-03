@@ -141,7 +141,7 @@ export const proof = {
   more: "Read the full testimonial",
   less: "Close",
   evidence: "What I've checked and what I haven't,",
-  evidenceLink: "on the protocol page (in Hebrew)",
+  evidenceLink: "on the protocol page",
   opensLinkedIn: " (opens LinkedIn)",
 } as const;
 

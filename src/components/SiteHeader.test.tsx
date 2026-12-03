@@ -107,9 +107,10 @@ describe("SiteHeader", () => {
     );
     const hrefs = getAllByRole("link").map((a) => a.getAttribute("href") || "");
     expect(hrefs.filter((h) => h.startsWith("/en/")).sort()).toEqual(
-      expect.arrayContaining(["/en/about", "/en/insights"])
+      expect.arrayContaining(["/en/about", "/en/insights", "/en/protocol"])
     );
-    expect(hrefs.some((h) => h.includes("/en/protocol") || h.includes("/en/bidul"))).toBe(false);
+    // /en/protocol exists from 3.12; the five questions are still Hebrew only.
+    expect(hrefs.some((h) => h.includes("/en/bidul"))).toBe(false);
   });
 
   it("has no detectable a11y violations (axe)", async () => {

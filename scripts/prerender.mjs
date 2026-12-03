@@ -50,6 +50,7 @@ const ROUTES = [
   "/en/about",
   "/en/privacy",
   "/en/accessibility",
+  "/en/protocol",
   "/protocol",
   "/insights",
   ...insightRoutes,

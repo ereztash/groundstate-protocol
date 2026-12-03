@@ -1,5 +1,6 @@
 import EvidenceTag from "@/components/EvidenceTag";
 import type { EvidenceLevel } from "@/lib/evidence";
+import { quantifiedEn } from "@/data/en/protocol";
 
 /**
  * Quantified proof band.
@@ -48,12 +49,26 @@ const STATS: Stat[] = [
   },
 ];
 
-const QuantifiedProof = ({ className }: { className?: string }) => {
+const HE = {
+  overline: "המספרים",
+  stats: STATS,
+  note: "את המספרים האלה ספרתי בעצמי מהרישומים שלי, ואף אחד מבחוץ עוד לא בדק אותם.",
+};
+
+const QuantifiedProof = ({
+  className,
+  lang = "he",
+}: {
+  className?: string;
+  /** /en/protocol (3.12): the same two numbers and the same caveat, in English. */
+  lang?: "he" | "en";
+}) => {
+  const t = lang === "en" ? quantifiedEn : HE;
   return (
-    <div dir="rtl" className={className}>
-      <p className="cor-overline-he">המספרים</p>
+    <div dir={lang === "en" ? "ltr" : "rtl"} className={className}>
+      <p className="cor-overline-he">{t.overline}</p>
       <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-        {STATS.map((s) => (
+        {t.stats.map((s) => (
           <div
             key={s.value}
             className="rounded-xl border border-border bg-card p-6"
@@ -62,7 +77,7 @@ const QuantifiedProof = ({ className }: { className?: string }) => {
               <span className="text-3xl font-bold tracking-tight text-accent md:text-4xl">
                 {s.value}
               </span>
-              <EvidenceTag level={s.level} />
+              <EvidenceTag level={s.level} lang={lang} />
             </dt>
             <dd className="mt-2 text-sm leading-relaxed text-foreground">
               {s.label}
@@ -71,7 +86,7 @@ const QuantifiedProof = ({ className }: { className?: string }) => {
         ))}
       </dl>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        את המספרים האלה ספרתי בעצמי מהרישומים שלי, ואף אחד מבחוץ עוד לא בדק אותם.
+        {t.note}
       </p>
     </div>
   );

@@ -10,7 +10,19 @@ import EvidenceSection from "@/components/landing/EvidenceSection";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { outreachCount } from "@/data/sprint-stages";
+import { activeGuarantee } from "@/data/guarantee";
+import {
+  exitCriteriaEn,
+  guaranteeEn,
+  inputsEn,
+  pageEn,
+  proofStripEn,
+  stagesEn,
+  stepperLabelsEn,
+  transformationsEn,
+} from "@/data/en/protocol";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 
 /**
  * /protocol — the methodology page. Rhythm: a dark charcoal hero and a dark
@@ -20,6 +32,11 @@ import { useDocumentMeta } from "@/hooks/useDocumentMeta";
  *
  * Content from the knowledge-graph brief (section D). Reader-facing and
  * evidence-grounded: no client names, no unverified metrics.
+ *
+ * /en/protocol (3.12, the whole site in English) is the same page with
+ * lang="en": every line comes from src/data/en/protocol.ts, which only this
+ * page and the components it alone uses import, so the English text ships in
+ * this chunk and not in the initial payload.
  */
 
 const EXIT_CRITERIA: Record<string, string> = {
@@ -83,13 +100,87 @@ const PRINCIPLES = [
 // white with charcoal text, as on the home page's dark bands.
 const DARK = "bg-[#1C1C2E] text-[hsl(var(--background))] cor-ink";
 
-const Methodology = () => {
+const HE_PAGE = {
+  title: "המתודולוגיה, הפרוטוקול של COR-SYS | ארז טל-שיר",
+  description:
+    "איך עובד הרצף: שלב סינון ואז ארבעה שלבים בסדר קבוע, חילוץ, הבלטה, תרגום, הפעלה. למה מבנה מנצח אינטואיציה, ומה יוצא ביד בסוף כל שלב.",
+  skip: "דילוג לתוכן",
+  heroOverline: "המתודולוגיה",
+  heroTitle: "הכל צריך להיכנס בתוך מבנה",
+  heroBody:
+    "החלקים הם מי שאתם, מה שאתם מציעים, המוצר והפנייה ללקוח. מה שאני רואה זה שכשהם לא מתחברים, הפוסטים וההצעות הולכים לכל מיני כיוונים.",
+  cta: "לתיאום שיחת התאמה, 30 דקות, ללא תשלום",
+  gateOverline: "לפני שמתחילים",
+  gateTitle: "שלב 0, שיחת התאמה",
+  gateBody:
+    "שלושים דקות, ללא תשלום. אני שואל שתי שאלות. יש לכם כבר לקוחות? ויש משהו שאתם עושים אחרת, גם אם עוד לא ניסחתם אותו? אם התשובה לאחת מהן היא לא, אגיד לכם כבר בשיחה שהתהליך הזה עוד לא בשבילכם.",
+  stagesOverline: "הרצף",
+  stagesTitle: "ארבעה שלבים, תמיד באותו סדר",
+  stagesScroll: "גללו למטה ותראו איך זה נבנה.",
+  stagesClick: "לחצו על כל שלב כדי לראות את הפירוט שלו.",
+  whyTitle: "למה אני עובד ככה",
+  principles: PRINCIPLES,
+  proofTitle: "הוכחה ועדויות לקוחות",
+  guaranteeTitle: "האחריות",
+  closingTitle: "לא בטוחים מאיפה להתחיל?",
+  closingBody: "בשיחת ההתאמה נחליט ביחד מאיזה שלב מתחילים.",
+};
+
+type PageText = Omit<typeof HE_PAGE, "principles"> & {
+  principles: ReadonlyArray<{ title: string; body: string }>;
+};
+
+/**
+ * The guarantee on /en/protocol. GuaranteeBlock ships in the initial payload,
+ * which holds a ceiling, so the English clause is set here in the same classes
+ * rather than passed through it. Shown only while the Hebrew page shows the
+ * signed wording it translates: with another variant it would be stale.
+ */
+const GuaranteeEn = () =>
+  activeGuarantee()?.id === "signed-proposal" ? (
+    <div dir="ltr" className="ld-sheet p-6 md:p-8">
+      <p className="text-xs font-bold text-primary">{guaranteeEn.label}</p>
+      <p className="mt-2 text-lg font-bold leading-relaxed text-foreground sm:text-xl sm:leading-relaxed">
+        {guaranteeEn.clause}
+      </p>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <div className="border-s-2 border-primary/40 ps-4">
+          <p className="text-xs font-bold text-primary">{guaranteeEn.countsLabel}</p>
+          <ul className="mt-2 space-y-2">
+            {guaranteeEn.counts.map((c) => (
+              <li key={c} className="text-sm leading-relaxed text-foreground">
+                {c}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted-foreground">{guaranteeEn.countsNote}</p>
+        </div>
+        <div className="border-s-2 border-border ps-4">
+          <p className="text-xs font-bold text-muted-foreground">
+            {guaranteeEn.notGuaranteedLabel}
+          </p>
+          <ul className="mt-2 space-y-2">
+            <li className="text-sm leading-relaxed text-foreground">
+              {guaranteeEn.notGuaranteed}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
+  const en = lang === "en";
+  const t: PageText = en ? pageEn : HE_PAGE;
+  const dir = en ? "ltr" : "rtl";
+  const book = en ? "/en/#book" : "/#book";
   useDocumentMeta({
-    title: "המתודולוגיה, הפרוטוקול של COR-SYS | ארז טל-שיר",
-    description:
-      "איך עובד הרצף: שלב סינון ואז ארבעה שלבים בסדר קבוע, חילוץ, הבלטה, תרגום, הפעלה. למה מבנה מנצח אינטואיציה, ומה יוצא ביד בסוף כל שלב.",
-    path: "/protocol",
+    title: t.title,
+    description: t.description,
+    path: en ? "/en/protocol" : "/protocol",
   });
+  const pair = pairOf("protocol");
+  usePageLanguage(lang, pair);
 
   // `overflow-x-clip` below, not `-hidden`: `hidden` on one axis makes the
   // other compute to `auto`, which turns the root into a scroll container and
@@ -99,15 +190,15 @@ const Methodology = () => {
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#protocol-main" className="skip-to-content">
-        דילוג לתוכן
+        {t.skip}
       </a>
 
-      <SiteHeader />
+      <SiteHeader lang={lang} otherTo={otherOf(pair, lang)} />
 
       <main id="protocol-main">
         {/* Hero — dark. The rods glow; copper CTA pops. */}
         <section
-          dir="rtl"
+          dir={dir}
           className={`relative overflow-hidden ${DARK} pt-28 pb-20 md:pt-36 md:pb-28`}
         >
           <div
@@ -121,20 +212,17 @@ const Methodology = () => {
           <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2 md:gap-12">
             <Reveal>
               <p className="text-xs font-semibold text-[#D39A62]">
-                המתודולוגיה
+                {t.heroOverline}
               </p>
               <h1 className="cor-display mt-4 text-[hsl(var(--background))]">
-                הכל צריך להיכנס בתוך מבנה
+                {t.heroTitle}
               </h1>
               <p className="cor-body-lg mt-5 max-w-md text-[hsl(var(--background))]/75">
-                החלקים הם מי שאתם, מה שאתם מציעים, המוצר והפנייה ללקוח. מה שאני רואה זה שכשהם לא מתחברים, הפוסטים וההצעות הולכים לכל מיני כיוונים.
+                {t.heroBody}
               </p>
               <div className="mt-8">
-                <Link
-                  to="/#book"
-                  className="ld-cta"
-                >
-                  לתיאום שיחת התאמה, 30 דקות, ללא תשלום
+                <Link to={book} className="ld-cta">
+                  {t.cta}
                 </Link>
               </div>
             </Reveal>
@@ -149,48 +237,47 @@ const Methodology = () => {
         </section>
 
         {/* Stage 0 — light, short. */}
-        <section dir="rtl" className="py-16 md:py-20" aria-labelledby="gate-title">
+        <section dir={dir} className="py-16 md:py-20" aria-labelledby="gate-title">
           <div className="mx-auto max-w-3xl px-6">
             <Reveal>
-              <p className="cor-overline-he">לפני שמתחילים</p>
+              <p className="cor-overline-he">{t.gateOverline}</p>
               <h2 id="gate-title" className="cor-title mt-2 text-foreground">
-                שלב 0, שיחת התאמה
+                {t.gateTitle}
               </h2>
-              <p className="cor-body-lg mt-4 text-foreground">
-                שלושים דקות, ללא תשלום. אני שואל שתי שאלות. יש לכם כבר לקוחות? ויש משהו שאתם עושים אחרת, גם אם עוד לא ניסחתם אותו? אם התשובה לאחת מהן היא לא, אגיד לכם כבר בשיחה שהתהליך הזה עוד לא בשבילכם.
-              </p>
+              <p className="cor-body-lg mt-4 text-foreground">{t.gateBody}</p>
             </Reveal>
           </div>
         </section>
 
         {/* The four stages — interactive stepper (light). */}
-        <section dir="rtl" className="py-16 md:py-20" aria-labelledby="stages-title">
+        <section dir={dir} className="py-16 md:py-20" aria-labelledby="stages-title">
           <div className="mx-auto max-w-4xl px-6">
             <Reveal className="mb-8 max-w-2xl">
-              <p className="cor-overline-he">הרצף</p>
+              <p className="cor-overline-he">{t.stagesOverline}</p>
               <h2 id="stages-title" className="cor-title mt-2 scroll-mt-20 text-foreground">
-                ארבעה שלבים, תמיד באותו סדר
+                {t.stagesTitle}
               </h2>
-              <p className="mt-3 text-sm text-muted-foreground">
-                גללו למטה ותראו איך זה נבנה.
-              </p>
+              <p className="mt-3 text-sm text-muted-foreground">{t.stagesScroll}</p>
             </Reveal>
 
             {/* The shape first, scroll-linked; the detail second, in the
                 stepper. Both read the same four stages from stages.ts. */}
             <StageFieldTrace
-              transformations={TRANSFORMATIONS}
+              transformations={en ? transformationsEn : TRANSFORMATIONS}
+              stages={en ? stagesEn : undefined}
+              dir={dir}
               className="mb-16"
             />
 
             <Reveal delay={0.05}>
-              <p className="mb-6 text-sm text-muted-foreground">
-                לחצו על כל שלב כדי לראות את הפירוט שלו.
-              </p>
+              <p className="mb-6 text-sm text-muted-foreground">{t.stagesClick}</p>
               <StageStepper
-                exitCriteria={EXIT_CRITERIA}
-                inputs={INPUTS}
-                transformations={TRANSFORMATIONS}
+                exitCriteria={en ? exitCriteriaEn : EXIT_CRITERIA}
+                inputs={en ? inputsEn : INPUTS}
+                transformations={en ? transformationsEn : TRANSFORMATIONS}
+                stages={en ? stagesEn : undefined}
+                labels={en ? stepperLabelsEn : undefined}
+                dir={dir}
               />
             </Reveal>
           </div>
@@ -198,7 +285,7 @@ const Methodology = () => {
 
         {/* Why a protocol — dark, mid-page anchor. */}
         <section
-          dir="rtl"
+          dir={dir}
           className={`${DARK} py-16 md:py-24`}
           aria-labelledby="why-title"
         >
@@ -208,12 +295,12 @@ const Methodology = () => {
                 id="why-title"
                 className="cor-title text-[hsl(var(--background))]"
               >
-                למה אני עובד ככה
+                {t.whyTitle}
               </h2>
             </Reveal>
 
             <RevealStagger className="mt-10 grid gap-8 md:grid-cols-3" as="ul">
-              {PRINCIPLES.map((p) => (
+              {t.principles.map((p) => (
                 <RevealItem key={p.title} as="li" className="flex flex-col">
                   <div className="mb-4 h-px w-10 bg-accent" />
                   <h3 className="cor-subheading text-[hsl(var(--background))]">
@@ -229,14 +316,24 @@ const Methodology = () => {
         </section>
 
         {/* Proof — light. */}
-        <section dir="rtl" className="py-16 md:py-20" aria-labelledby="proof-title">
+        <section dir={dir} className="py-16 md:py-20" aria-labelledby="proof-title">
           <div className="mx-auto max-w-4xl px-6">
             <Reveal>
               <h2 id="proof-title" className="sr-only">
-                הוכחה ועדויות לקוחות
+                {t.proofTitle}
               </h2>
-              <QuantifiedProof />
-              <ProofStrip className="mt-12" />
+              <QuantifiedProof lang={lang} />
+              {en ? (
+                <ProofStrip
+                  className="mt-12"
+                  clients={proofStripEn.clients}
+                  title={proofStripEn.overline}
+                  opensLabel={proofStripEn.opensLinkedIn}
+                  dir="ltr"
+                />
+              ) : (
+                <ProofStrip className="mt-12" />
+              )}
             </Reveal>
           </div>
         </section>
@@ -244,41 +341,36 @@ const Methodology = () => {
         {/* Risk reversal — the guarantee, right before the decision. */}
         {/* Moved here from the landing page in v4 (2026-10-01): what has been
             checked, what has not, and the pre-registration, in full. */}
-        <EvidenceSection />
+        <EvidenceSection lang={lang} />
 
-        <section dir="rtl" className="pb-4 md:pb-8" aria-labelledby="guarantee-title">
+        <section dir={dir} className="pb-4 md:pb-8" aria-labelledby="guarantee-title">
           <div className="mx-auto max-w-3xl px-6">
             <h2 id="guarantee-title" className="sr-only">
-              האחריות
+              {t.guaranteeTitle}
             </h2>
-            <Reveal>
-              <GuaranteeBand />
-            </Reveal>
+            <Reveal>{en ? <GuaranteeEn /> : <GuaranteeBand />}</Reveal>
           </div>
         </section>
 
         {/* Closing CTA — dark bookend. */}
-        <section dir="rtl" className={`${DARK} py-20 md:py-28`}>
+        <section dir={dir} className={`${DARK} py-20 md:py-28`}>
           <Reveal className="mx-auto max-w-2xl px-6 text-center">
             <h2 className="cor-title text-[hsl(var(--background))]">
-              לא בטוחים מאיפה להתחיל?
+              {t.closingTitle}
             </h2>
             <p className="cor-body-lg mt-4 text-[hsl(var(--background))]/75">
-              בשיחת ההתאמה נחליט ביחד מאיזה שלב מתחילים.
+              {t.closingBody}
             </p>
             <div className="mt-8">
-              <Link
-                to="/#book"
-                className="ld-cta"
-              >
-                לתיאום שיחת התאמה, 30 דקות, ללא תשלום
+              <Link to={book} className="ld-cta">
+                {t.cta}
               </Link>
             </div>
           </Reveal>
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter lang={lang} otherTo={otherOf(pair, lang)} />
     </div>
   );
 };
