@@ -82,13 +82,20 @@
 
 ## In English
 
-Some articles have an English version, under the same address with /en in front of it.
+The site is in English too, under the same address with /en in front of it. Every article has an English version but one client's case, which stays in Hebrew.
 
-- Articles in English: https://corsys.co.il/en/insights/
+- Home page in English: https://corsys.co.il/en/
+- About Erez Tal-Shir: https://corsys.co.il/en/about/
+- Articles in English, by the question the reader comes with: https://corsys.co.il/en/insights/
 - What is business differentiation, and how a freelancer finds theirs: https://corsys.co.il/en/insights/what-is-business-differentiation/
+- Why is it easier to solve other people's problems than your own?: https://corsys.co.il/en/insights/why-you-cannot-diagnose-yourself/
+- Freelance imposter syndrome: what it is, and what to do about it: https://corsys.co.il/en/insights/impostor-syndrome-for-freelancers/
 - Unique value proposition: what it is, and how a freelancer writes theirs: https://corsys.co.il/en/insights/unique-value-proposition/
-- How to price your services as a freelancer, and write a price quote: https://corsys.co.il/en/insights/how-to-price-a-service/
 - Business consulting for AI automation freelancers: one offer, and how to price it: https://corsys.co.il/en/insights/business-consulting-for-ai-automation-builders/
+- How to price your services as a freelancer, and write a price quote: https://corsys.co.il/en/insights/how-to-price-a-service/
+- How to raise rates on existing clients: https://corsys.co.il/en/insights/how-to-raise-prices-for-regular-clients/
+- Why you don't charge what you're worth: https://corsys.co.il/en/insights/why-you-charge-less-than-your-value/
+- How to get clients as a freelancer, after going out on your own: https://corsys.co.il/en/insights/how-to-get-clients-after-going-freelance/
 
 ## Contact
 

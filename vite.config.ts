@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import { insightSlugsDefine } from "./insightSlugs";
 
 // `base` controls how built asset URLs are prefixed. We default production
 // builds to a RELATIVE base ("./") so the same artifact works whether it is
@@ -24,6 +25,7 @@ export default defineConfig(({ command, mode }) => ({
     },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  define: insightSlugsDefine,
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

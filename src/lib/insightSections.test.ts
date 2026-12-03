@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { marked } from "marked";
-import { insights } from "@/lib/insights";
+import { insights } from "@/lib/insightsHe";
+import { insightsEn } from "@/lib/insightsEn";
 import { insightSections } from "@/data/insightSections";
+import { insightSectionsEn } from "@/data/insightSectionsEn";
 
 /**
  * /insights by the reader's question (28.11). The sections and their order are
@@ -61,11 +63,12 @@ describe("/insights sections", () => {
   });
 
   it("send their way-on links inside the site, to targets that exist", () => {
+    // Every Hebrew section has its way on; only English ones may wait for a page.
     for (const s of insightSections) {
-      expect(s.more.to.startsWith("/")).toBe(true);
+      expect(s.more?.to.startsWith("/")).toBe(true);
     }
-    expect(insightSections.filter((s) => s.more.to === "/protocol/#stages-title")).toHaveLength(3);
-    expect(insightSections[0].more.to).toBe("/bidul/");
+    expect(insightSections.filter((s) => s.more?.to === "/protocol/#stages-title")).toHaveLength(3);
+    expect(insightSections[0].more?.to).toBe("/bidul/");
   });
 });
 
@@ -93,5 +96,38 @@ describe("the clients article opens on the reader's case", () => {
   it("no longer assumes, in its description, that every reader is stuck on the wording", () => {
     expect(a.description).toContain("פניות שלא מתאימות");
     expect(a.description).toContain("לשיחה עם לקוח מתאים");
+  });
+});
+
+/**
+ * /en/insights (3.12): the same four questions, and every Hebrew article in
+ * the same section and place, but the client's case, whose consent covers the
+ * Hebrew page only.
+ */
+const HEBREW_ONLY = ["from-best-client-to-one-offer"];
+
+describe("/en/insights sections", () => {
+  it("are the Hebrew sections, in the same order", () => {
+    expect(insightSectionsEn.map((s) => s.id)).toEqual(insightSections.map((s) => s.id));
+  });
+
+  it("hold the Hebrew articles in the same places, but the Hebrew-only case", () => {
+    const place = (list: typeof insights) =>
+      list
+        .filter((a) => a.section && !HEBREW_ONLY.includes(a.slug))
+        .map((a) => `${a.section}:${a.order}:${a.slug}`)
+        .sort();
+    expect(place(insightsEn)).toEqual(place(insights));
+    for (const slug of HEBREW_ONLY) expect(insightsEn.some((a) => a.slug === slug)).toBe(false);
+  });
+
+  it("leave out the same three essays as the Hebrew library", () => {
+    const unlisted = insightsEn.filter((a) => !a.section).map((a) => a.slug).sort();
+    expect(unlisted).toEqual([...LEFT_OUT].sort());
+    for (const slug of LEFT_OUT) expect(insightsEn.find((a) => a.slug === slug)?.listed).toBe(false);
+  });
+
+  it("link on only to English pages", () => {
+    for (const s of insightSectionsEn) if (s.more) expect(s.more.to.startsWith("/en/")).toBe(true);
   });
 });

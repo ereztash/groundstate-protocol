@@ -14,7 +14,7 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Accessibility = lazy(() => import("./pages/Accessibility"));
 const Methodology = lazy(() => import("./pages/Methodology"));
 const InsightsIndex = lazy(() => import("./pages/InsightsIndex"));
-const InsightArticle = lazy(() => import("./pages/InsightArticle"));
+const InsightArticle = lazy(() => import("./pages/InsightArticleHe"));
 const About = lazy(() => import("./pages/About"));
 const Bidul = lazy(() => import("./pages/Bidul"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -94,10 +94,15 @@ const CountPage = () => {
 const moduleParentPath = "../";
 const routerBasename = new URL(moduleParentPath, import.meta.url).pathname;
 
-/** A lazily loaded page inside its own Suspense boundary. */
-const lazyRoute = (Page: ComponentType) => (
+/**
+ * A lazily loaded page inside its own Suspense boundary. `props` lets one
+ * page serve both languages from one chunk (3.12: about, privacy and
+ * accessibility take `lang="en"`), with no extra entry in the import map the
+ * initial payload carries.
+ */
+const lazyRoute = <P extends object>(Page: ComponentType<P>, props?: P) => (
   <Suspense fallback={null}>
-    <Page />
+    <Page {...(props ?? ({} as P))} />
   </Suspense>
 );
 
@@ -121,6 +126,9 @@ const App = () => (
           <Route path="/en" element={lazyRoute(LandingEn)} />
           <Route path="/en/insights" element={lazyRoute(InsightsIndexEn)} />
           <Route path="/en/insights/:slug" element={lazyRoute(InsightArticleEn)} />
+          <Route path="/en/about" element={lazyRoute(About, { lang: "en" })} />
+          <Route path="/en/privacy" element={lazyRoute(Privacy, { lang: "en" })} />
+          <Route path="/en/accessibility" element={lazyRoute(Accessibility, { lang: "en" })} />
           <Route path="/protocol" element={lazyRoute(Methodology)} />
           <Route path="/insights" element={lazyRoute(InsightsIndex)} />
           <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />

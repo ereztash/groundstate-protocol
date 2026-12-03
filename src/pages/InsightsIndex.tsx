@@ -4,7 +4,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
-import { insights, formatDate } from "@/lib/insights";
+import { formatDate } from "@/lib/insights";
+import { insights } from "@/lib/insightsHe";
 import { insightSections } from "@/data/insightSections";
 import { ArrowLeft } from "lucide-react";
 
@@ -103,6 +104,7 @@ const InsightsIndex = () => {
                 ))}
               </RevealStagger>
 
+              {s.more && (
               <p className="mt-6 text-sm text-foreground">
                 {s.more.question}{" "}
                 <Link to={s.more.to} className="ld-link group inline-flex items-center gap-2 whitespace-nowrap">
@@ -110,12 +112,13 @@ const InsightsIndex = () => {
                   <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
                 </Link>
               </p>
+              )}
             </section>
           );
         })}
       </main>
 
-      <SiteFooter />
+      <SiteFooter otherTo="/en/insights" />
     </div>
   );
 };

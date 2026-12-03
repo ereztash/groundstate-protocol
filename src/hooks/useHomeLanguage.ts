@@ -9,6 +9,25 @@ export type LanguagePair = { he: string; en: string };
 const HOME_PAIR: LanguagePair = { he: "/", en: "/en/" };
 
 /**
+ * The site's pages that exist in both languages (3.12, the whole site in
+ * English), besides the articles, which pair by slug in insights.ts: /x/ in
+ * Hebrew is /en/x/ in English, and "" is the home page. Each such page passes
+ * pairOf(its name) to usePageLanguage, and otherOf(that pair) to the header
+ * and footer as their language link. A type, not a list: a mapping from any
+ * pathname would ship in the initial payload, which holds a ceiling. A name is
+ * added together with its English page, never before it: the language link on
+ * the Hebrew page would open a page that does not exist.
+ */
+export type PairedPage = "" | "insights" | "about" | "privacy" | "accessibility";
+
+export const pairOf = (page: PairedPage): LanguagePair =>
+  page ? { he: `/${page}/`, en: `/en/${page}/` } : HOME_PAIR;
+
+/** The address of the same page in the other language. */
+export const otherOf = (pair: LanguagePair, lang: "he" | "en"): string =>
+  lang === "he" ? pair.en : pair.he;
+
+/**
  * While a page is mounted: the document's language and direction, its
  * og:locale, and, for a page that exists in both languages, hreflang links to
  * both versions. Prerender serialises the DOM after this runs, so an English

@@ -79,6 +79,39 @@ describe("SiteHeader", () => {
     expect(getByRole("link", { name: "Fit call, 30 min" }).getAttribute("href")).toBe("/en/#book");
   });
 
+  it("points the language link at otherTo, and at the other home page without it (3.12)", () => {
+    for (const [lang, otherTo, want] of [
+      ["he", "/en/about/", "/en/about/"],
+      ["en", "/about/", "/about/"],
+      // A page with no English version passes nothing: the English home page.
+      ["he", undefined, "/en"],
+    ] as const) {
+      const { getAllByRole, unmount } = render(
+        <MemoryRouter initialEntries={["/x"]}>
+          <SiteHeader lang={lang} otherTo={otherTo} />
+        </MemoryRouter>
+      );
+      const name = lang === "he" ? "English" : "עברית";
+      const hrefs = getAllByRole("link", { name }).map((a) => a.getAttribute("href"));
+      expect(hrefs.length).toBeGreaterThan(0);
+      for (const h of hrefs) expect(h).toBe(want);
+      unmount();
+    }
+  });
+
+  it("in English, the nav names only pages that exist in English", () => {
+    const { getAllByRole } = render(
+      <MemoryRouter initialEntries={["/en/about"]}>
+        <SiteHeader lang="en" />
+      </MemoryRouter>
+    );
+    const hrefs = getAllByRole("link").map((a) => a.getAttribute("href") || "");
+    expect(hrefs.filter((h) => h.startsWith("/en/")).sort()).toEqual(
+      expect.arrayContaining(["/en/about", "/en/insights"])
+    );
+    expect(hrefs.some((h) => h.includes("/en/protocol") || h.includes("/en/bidul"))).toBe(false);
+  });
+
   it("has no detectable a11y violations (axe)", async () => {
     const { container } = renderAt("/");
     const results = await axe(container);

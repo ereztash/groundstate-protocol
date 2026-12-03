@@ -23,8 +23,12 @@ export type InsightSection = {
   question: string;
   title: string;
   subtitle: string;
-  /** One quiet way on: the section's own question, then the link. */
-  more: { question: string; label: string; to: string };
+  /**
+   * One quiet way on: the section's own question, then the link. Optional for
+   * the English sections only, until the page it would open has an English
+   * version (the five questions).
+   */
+  more?: { question: string; label: string; to: string };
 };
 
 const STAGES = "/protocol/#stages-title";

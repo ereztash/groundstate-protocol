@@ -3,28 +3,27 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/landing/Reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
-import { usePageLanguage } from "@/hooks/useHomeLanguage";
-import { insightsEn, formatDate } from "@/lib/insights";
+import { pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
+import { formatDate } from "@/lib/insights";
+import { insightsEn } from "@/lib/insightsEn";
+import { insightSectionsEn } from "@/data/insightSectionsEn";
 import { ArrowRight } from "lucide-react";
 
-/** The Hebrew library is the other side of this page. */
-const PAIR = { he: "/insights/", en: "/en/insights/" };
-
 /**
- * /en/insights, the English articles (2.12). Only some articles have an
- * English version, so this is one plain list, and it says that the rest are
- * in Hebrew rather than letting the reader think this is all there is.
+ * /en/insights, the English articles (2.12). Since 3.12 every listed Hebrew
+ * article but one has an English version, so the page takes the Hebrew
+ * library's shape: four open sections by the reader's question (28.11), with
+ * a row of anchor links under the intro. The one left in Hebrew is a client's
+ * case, whose consent covers the Hebrew page.
  */
 const InsightsIndexEn = () => {
   useDocumentMeta({
     title: "Articles, COR-SYS | Erez Tal-Shir",
     description:
-      "Articles for freelancers on business differentiation, value propositions and pricing a service, from the method Erez Tal-Shir uses with clients.",
+      "Articles for freelancers on business differentiation, the value proposition, pricing a service and reaching clients, from the method Erez Tal-Shir uses with clients.",
     path: "/en/insights",
   });
-  usePageLanguage("en", PAIR);
-
-  const articles = insightsEn.filter((a) => a.listed);
+  usePageLanguage("en", pairOf("insights"));
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -41,48 +40,89 @@ const InsightsIndexEn = () => {
             What you know, in the words your clients use
           </h1>
           <p className="cor-body-lg mt-4 text-foreground">
-            Articles for freelancers on differentiation, the offer and the price.
-            A few of them are in English; the rest are{" "}
-            <Link to="/insights" lang="he" hrefLang="he" className="ld-link">
-              in Hebrew
-            </Link>
-            .
+            Articles for freelancers on differentiation, the offer, the price and reaching clients, from the
+            method of COR-SYS.
           </p>
+          <nav aria-label="Articles by question" className="mt-8">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base">
+              {insightSectionsEn.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="ld-link">
+                    {s.question}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Reveal>
 
-        <RevealStagger className="mt-12 grid gap-6 sm:grid-cols-2" as="ul">
-          {articles.map((a) => (
-            <RevealItem key={a.slug} as="li">
-              <Link
-                to={`/en/insights/${a.slug}`}
-                className="cor-card group flex h-full flex-col p-6 md:p-8"
-              >
-                {a.date && (
-                  <time
-                    dateTime={a.date}
-                    className="text-xs font-semibold tracking-wide text-muted-foreground"
-                  >
-                    {formatDate(a.date, "en")}
-                  </time>
-                )}
-                <h2 className="cor-heading mt-2 text-foreground group-hover:text-primary">
-                  {a.title}
+        {insightSectionsEn.map((s) => {
+          const articles = insightsEn
+            .filter((a) => a.section === s.id)
+            .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+          return (
+            <section
+              key={s.id}
+              id={s.id}
+              aria-labelledby={`${s.id}-title`}
+              className="mt-16 scroll-mt-20"
+            >
+              <Reveal className="max-w-2xl">
+                <h2 id={`${s.id}-title`} className="cor-title text-foreground">
+                  {s.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-foreground">{a.description}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  Read
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+                <p className="mt-4 text-foreground">{s.subtitle}</p>
+              </Reveal>
+
+              <RevealStagger className="mt-8 grid gap-6 sm:grid-cols-2" as="ul">
+                {articles.map((a) => (
+                  <RevealItem key={a.slug} as="li">
+                    <Link
+                      to={`/en/insights/${a.slug}`}
+                      className="cor-card group flex h-full flex-col p-6 md:p-8"
+                    >
+                      {a.date && (
+                        <time
+                          dateTime={a.date}
+                          className="text-xs font-semibold tracking-wide text-muted-foreground"
+                        >
+                          {formatDate(a.date, "en")}
+                        </time>
+                      )}
+                      <h3 className="cor-heading mt-2 text-foreground group-hover:text-primary">
+                        {a.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-foreground">{a.description}</p>
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                        Read
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </Link>
+                  </RevealItem>
+                ))}
+              </RevealStagger>
+
+              {s.more && (
+                <p className="mt-6 text-sm text-foreground">
+                  {s.more.question}{" "}
+                  <a href={s.more.to} className="ld-link group inline-flex items-center gap-2 whitespace-nowrap">
+                    {s.more.label}
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </p>
+              )}
+            </section>
+          );
+        })}
       </main>
 
-      <SiteFooter lang="en" callLine={false} />
+      <SiteFooter lang="en" callLine={false} otherTo="/insights" />
     </div>
   );
 };

@@ -24,11 +24,12 @@ import { WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/contact";
  * phone there is no room for it in the bar (logo, CTA and menu already fill
  * 360px), so it lives in the menu, with WhatsApp (2026-10-01).
  *
- * `lang="en"` is the header of the English pages: the nav holds only the
- * English articles (2.12; the other pages are Hebrew), the CTA goes to the
+ * `lang="en"` is the header of the English pages: the same nav in English
+ * (3.12, every public page has an English version), the CTA goes to the
  * English home page's #book, and the language link points back to Hebrew. The
- * Hebrew header links to English the same way. `otherTo` points the language
- * link at the same page in the other language, on an article that has one.
+ * Hebrew header links to English the same way. The language link goes to the
+ * same page in the other language where the page passes `otherTo` (an
+ * article, or a page in both languages), and to the other home page otherwise.
  */
 
 const NAV = [
@@ -40,8 +41,11 @@ const NAV = [
   { to: "/about", label: "אודות" },
 ];
 
-/** The English pages that exist (2.12): the articles, under the home page. */
-const NAV_EN = [{ to: "/en/insights", label: "Articles" }];
+/** The same nav in English (3.12). */
+const NAV_EN = [
+  { to: "/en/insights", label: "Articles" },
+  { to: "/en/about", label: "About" },
+];
 
 const T = {
   he: {
@@ -69,8 +73,8 @@ const T = {
 const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string }) => {
   const t = T[lang];
   const nav = lang === "he" ? NAV : NAV_EN;
-  const other = { ...t.other, to: otherTo ?? t.other.to };
   const { pathname } = useLocation();
+  const other = { ...t.other, to: otherTo ?? t.other.to };
   const isLanding = pathname === "/";
   // On the English home page the CTA scrolls to its own form; on an English
   // article it is a full load of /en/#book, which the browser lands on the
