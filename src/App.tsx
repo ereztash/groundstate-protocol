@@ -126,6 +126,7 @@ const App = () => (
           <Route path="/en" element={lazyRoute(LandingEn)} />
           <Route path="/en/insights" element={lazyRoute(InsightsIndexEn)} />
           <Route path="/en/insights/:slug" element={lazyRoute(InsightArticleEn)} />
+          <Route path="/en/protocol" element={lazyRoute(Methodology, { lang: "en" })} />
           <Route path="/en/about" element={lazyRoute(About, { lang: "en" })} />
           <Route path="/en/privacy" element={lazyRoute(Privacy, { lang: "en" })} />
           <Route path="/en/accessibility" element={lazyRoute(Accessibility, { lang: "en" })} />

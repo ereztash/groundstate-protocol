@@ -3,6 +3,7 @@ import {
   EVIDENCE_MEANING,
   type EvidenceLevel,
 } from "@/lib/evidence";
+import { evidenceTagEn } from "@/data/en/protocol";
 
 /**
  * Renders an evidence level as a visible tag.
@@ -21,23 +22,31 @@ const STYLE: Record<EvidenceLevel, string> = {
   pending: "border-border bg-foreground/[0.05] text-muted-foreground",
 };
 
+const HE = { label: EVIDENCE_LABEL, meaning: EVIDENCE_MEANING, source: "מקור: " };
+
 const EvidenceTag = ({
   level,
   className = "",
+  lang = "he",
 }: {
   level: EvidenceLevel;
   className?: string;
-}) => (
-  <span
-    dir="rtl"
-    title={EVIDENCE_MEANING[level]}
-    className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-semibold tracking-wide ${STYLE[level]} ${className}`}
-  >
-    <span className="sr-only">מקור: </span>
-    {EVIDENCE_LABEL[level]}
-    {/* Restored 2.10: round 4 dropped this, against the comment above. */}
-    <span className="sr-only">, {EVIDENCE_MEANING[level]}</span>
-  </span>
-);
+  /** /en/protocol (3.12). */
+  lang?: "he" | "en";
+}) => {
+  const t = lang === "en" ? evidenceTagEn : HE;
+  return (
+    <span
+      dir={lang === "en" ? "ltr" : "rtl"}
+      title={t.meaning[level]}
+      className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-semibold tracking-wide ${STYLE[level]} ${className}`}
+    >
+      <span className="sr-only">{t.source}</span>
+      {t.label[level]}
+      {/* Restored 2.10: round 4 dropped this, against the comment above. */}
+      <span className="sr-only">, {t.meaning[level]}</span>
+    </span>
+  );
+};
 
 export default EvidenceTag;

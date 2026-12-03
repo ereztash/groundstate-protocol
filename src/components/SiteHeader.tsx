@@ -43,6 +43,7 @@ const NAV = [
 
 /** The same nav in English (3.12). */
 const NAV_EN = [
+  { to: "/en/protocol", label: "Protocol" },
   { to: "/en/insights", label: "Articles" },
   { to: "/en/about", label: "About" },
 ];

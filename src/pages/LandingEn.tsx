@@ -350,7 +350,7 @@ function Proof() {
 
         <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
           {proof.evidence}{" "}
-          <Link to="/protocol#evidence" hrefLang="he" className="ld-link">{proof.evidenceLink}</Link>
+          <Link to="/en/protocol/#evidence" className="ld-link">{proof.evidenceLink}</Link>
         </p>
       </div>
     </section>

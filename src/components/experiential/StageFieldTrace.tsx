@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
-import { stages } from "@/data/sprint-stages";
+import { stages as heStages, type Stage } from "@/data/sprint-stages";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
@@ -29,9 +29,13 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
  * figure loses its motion, not its content.
  */
 
-/** Node positions, right-to-left: "forward" is leftward in an RTL document. */
-const X_FIRST = 356;
-const X_LAST = 44;
+/**
+ * Node positions at the two ends of the spine. "Forward" follows the reading
+ * direction: in Hebrew the first stage sits on the right (X_RIGHT) and the
+ * spine draws leftward; on /en/protocol (3.12) the two ends swap.
+ */
+const X_RIGHT = 356;
+const X_LEFT = 44;
 /**
  * The drawn content spans roughly AXIS_Y−54 (verb cap-height) to AXIS_Y+56
  * (numeral descender), so the viewBox is sized to that band rather than to a
@@ -41,16 +45,20 @@ const X_LAST = 44;
 const AXIS_Y = 78;
 const VIEWBOX_H = 156;
 
-const NODES = stages.map((s, i) => ({
-  stage: s,
-  x: X_FIRST + ((X_LAST - X_FIRST) * i) / (stages.length - 1),
-  /**
-   * Where in the section's scroll this node ignites. Spread across 0.08–0.86 so
-   * the first node is already lit shortly after entry (an empty figure on
-   * arrival reads as broken) and the last resolves before the section leaves.
-   */
-  threshold: 0.08 + (0.78 * i) / (stages.length - 1),
-}));
+/** The fields of a stage the drawing and the panels read. */
+type TraceStage = Pick<Stage, "number" | "verb" | "name" | "buyerTitle">;
+
+const nodesFor = (stages: readonly TraceStage[], xFirst: number, xLast: number) =>
+  stages.map((s, i) => ({
+    stage: s,
+    x: xFirst + ((xLast - xFirst) * i) / (stages.length - 1),
+    /**
+     * Where in the section's scroll this node ignites. Spread across 0.08–0.86 so
+     * the first node is already lit shortly after entry (an empty figure on
+     * arrival reads as broken) and the last resolves before the section leaves.
+     */
+    threshold: 0.08 + (0.78 * i) / (stages.length - 1),
+  }));
 
 /** How much scroll a node takes to go from dark to fully lit. */
 const RAMP = 0.1;
@@ -59,9 +67,20 @@ type Props = {
   /** Existing per-stage transformation copy, keyed by stage number. */
   transformations: Record<string, string>;
   className?: string;
+  /** /en/protocol passes the English stages and "ltr". */
+  stages?: readonly TraceStage[];
+  dir?: "rtl" | "ltr";
 };
 
-const StageFieldTrace = ({ transformations, className }: Props) => {
+const StageFieldTrace = ({
+  transformations,
+  className,
+  stages = heStages,
+  dir = "rtl",
+}: Props) => {
+  const xFirst = dir === "rtl" ? X_RIGHT : X_LEFT;
+  const xLast = dir === "rtl" ? X_LEFT : X_RIGHT;
+  const nodes = useMemo(() => nodesFor(stages, xFirst, xLast), [stages, xFirst, xLast]);
   const sectionRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -84,7 +103,7 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
     const el = figureRef.current;
     if (!el) return;
     el.style.setProperty("--trace-p", String(p));
-    NODES.forEach((n, i) => {
+    nodes.forEach((n, i) => {
       const lit = Math.min(1, Math.max(0, (p - n.threshold) / RAMP));
       el.style.setProperty(`--n${i}`, String(lit));
     });
@@ -95,8 +114,8 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
     paint(p);
     // State changes only on a crossing, not per frame.
     let next = 0;
-    for (let i = 0; i < NODES.length; i += 1) {
-      if (p >= NODES[i].threshold) next = i;
+    for (let i = 0; i < nodes.length; i += 1) {
+      if (p >= nodes[i].threshold) next = i;
     }
     setActive((prev) => (prev === next ? prev : next));
   });
@@ -108,7 +127,7 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
     // spine, every node lit, last panel active.
     if (reduced || prerendering) {
       paint(1);
-      setActive(NODES.length - 1);
+      setActive(nodes.length - 1);
       return;
     }
     // Paint the entry state once on mount so the figure is never blank before
@@ -151,22 +170,22 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
                 {/* Latent spine: the structure exists before you reach it. */}
                 <line
                   className="cor-trace__rail"
-                  x1={X_FIRST}
+                  x1={xFirst}
                   y1={AXIS_Y}
-                  x2={X_LAST}
+                  x2={xLast}
                   y2={AXIS_Y}
                 />
-                {/* Drawn spine, revealed right-to-left by --trace-p. */}
+                {/* Drawn spine, revealed along the reading direction by --trace-p. */}
                 <line
                   className="cor-trace__spine"
-                  x1={X_FIRST}
+                  x1={xFirst}
                   y1={AXIS_Y}
-                  x2={X_LAST}
+                  x2={xLast}
                   y2={AXIS_Y}
                   pathLength={1}
                 />
 
-                {NODES.map((n, i) => (
+                {nodes.map((n, i) => (
                   <g
                     key={n.stage.number}
                     className="cor-trace__node"
@@ -231,7 +250,7 @@ const StageFieldTrace = ({ transformations, className }: Props) => {
         {/* Scrolling panels. Real content, not spacing: the verb, the stage
             name and the transformation the Methodology page already states. */}
         <ol className="md:order-1">
-          {NODES.map((n, i) => (
+          {nodes.map((n, i) => (
             <li
               key={n.stage.number}
               data-dim={i === active ? undefined : ""}

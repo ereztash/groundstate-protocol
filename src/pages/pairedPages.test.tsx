@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import About from "./About";
 import Privacy from "./Privacy";
 import Accessibility from "./Accessibility";
+import Methodology from "./Methodology";
 
 /**
  * The pages that exist in both languages (3.12) pass their own language link
@@ -15,6 +16,7 @@ const PAGES = [
   ["about", About],
   ["privacy", Privacy],
   ["accessibility", Accessibility],
+  ["protocol", Methodology],
 ] as const;
 
 describe("pages in both languages: the language link goes to the same page", () => {

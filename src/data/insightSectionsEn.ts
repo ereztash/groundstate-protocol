@@ -7,9 +7,10 @@ import type { InsightSection } from "@/data/insightSections";
  * /en/insights by the same four questions (3.12, the whole site in English).
  * Each English article carries the Hebrew article's section and order, so the
  * two libraries keep one shape. The way on from the offer, pricing and
- * outreach sections goes to the four stages on the English home page.
+ * outreach sections goes to the four stages on /en/protocol, as the Hebrew
+ * sections go to /protocol.
  */
-const STAGES_EN = "/en/#offer";
+const STAGES_EN = "/en/protocol/#stages-title";
 
 export const insightSectionsEn: InsightSection[] = [
   {
