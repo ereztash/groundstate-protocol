@@ -14,9 +14,10 @@ import { LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/co
  * Landing-section links are deep links (/#…) so they work from any page
  * (Landing scrolls to the hash on mount).
  *
- * `lang="en"` is the footer of the English pages: its links say which pages
- * are in Hebrew, since only the home page and some articles have an English
- * version (2.12).
+ * `lang="en"` is the footer of the English pages, with the same links in
+ * English (3.12, every public page has an English version). The language
+ * link goes to `otherTo`, the same page in the other language, where the page
+ * passes it.
  */
 
 type FooterLink = { to: string; label: string; lang?: string };
@@ -35,10 +36,11 @@ const LINKS: Record<Lang, FooterLink[]> = {
   ],
   en: [
     { to: "/en/insights", label: "Articles" },
+    { to: "/en/about", label: "About" },
     { to: "/en#price", label: "Pricing" },
     { to: "/en#faq", label: "Questions" },
-    { to: "/privacy", label: "Privacy (in Hebrew)" },
-    { to: "/accessibility", label: "Accessibility (in Hebrew)" },
+    { to: "/en/privacy", label: "Privacy" },
+    { to: "/en/accessibility", label: "Accessibility" },
     { to: "/", label: "עברית", lang: "he" },
   ],
 };
@@ -67,7 +69,16 @@ const T = {
  * (2026-11-23) closes on one small step and carries no word on payment, since
  * the fear of paying for help is its own barrier in the map of the sprint buyer.
  */
-const SiteFooter = ({ lang = "he", callLine = true }: { lang?: Lang; callLine?: boolean }) => {
+const SiteFooter = ({
+  lang = "he",
+  callLine = true,
+  otherTo,
+}: {
+  lang?: Lang;
+  callLine?: boolean;
+  /** The same page in the other language (as in SiteHeader). */
+  otherTo?: string;
+}) => {
   const t = T[lang];
   const pub = usePublicUrl();
   return (
@@ -140,7 +151,7 @@ const SiteFooter = ({ lang = "he", callLine = true }: { lang?: Lang; callLine?: 
             {LINKS[lang].map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
+                to={l.lang && otherTo ? otherTo : l.to}
                 lang={l.lang}
                 hrefLang={l.lang}
                 className="text-sm text-[#D2D0DB] transition-colors hover:text-[#F5F2ED]"

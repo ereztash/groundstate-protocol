@@ -45,23 +45,23 @@ export type Insight = {
   listed: boolean;
 };
 
-const raws = import.meta.glob("../../content/insights/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
 /**
- * English versions (2.12), in content/en/insights under the Hebrew article's
- * slug, so a pair shares one name: /insights/<slug>/ and /en/insights/<slug>/.
- * Only some articles have one; an English file whose slug has no Hebrew
- * article is allowed, and simply has no pair.
+ * The articles' text lives in two modules, one per language (3.12): Hebrew in
+ * insightsHe.ts, English in insightsEn.ts. A page loads only its own
+ * language's text; with every article in English too, one module had grown
+ * past the chunk budget, and an English reader downloaded the Hebrew library.
+ *
+ * Which slugs exist in each language comes from the file names, read at
+ * build time (insightSlugs.ts): that is all a page needs to know about the
+ * other language, for hreflang and the language link.
+ *
+ * English versions (2.12) are in content/en/insights under the Hebrew
+ * article's slug, so a pair shares one name: /insights/<slug>/ and
+ * /en/insights/<slug>/. An English file whose slug has no Hebrew article is
+ * allowed, and simply has no pair.
  */
-const rawsEn = import.meta.glob("../../content/en/insights/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
+const heSlugs = new Set(__INSIGHT_SLUGS__.he);
+const enSlugs = new Set(__INSIGHT_SLUGS__.en);
 
 export type InsightLang = "he" | "en";
 
@@ -91,7 +91,7 @@ function parseFrontmatter(raw: string): {
   return { data, body: m[2].trim() };
 }
 
-function load(files: Record<string, string>): Insight[] {
+export function load(files: Record<string, string>): Insight[] {
   return Object.entries(files)
     .map(([path, raw]) => {
       const slug = path.split("/").pop()!.replace(/\.md$/, "");
@@ -120,13 +120,6 @@ function load(files: Record<string, string>): Insight[] {
     });
 }
 
-export const insights: Insight[] = load(raws);
-export const insightsEn: Insight[] = load(rawsEn);
-
-export function insightsIn(lang: InsightLang): Insight[] {
-  return lang === "en" ? insightsEn : insights;
-}
-
 /** The address of an article in one language. */
 export function insightPath(slug: string, lang: InsightLang): string {
   return lang === "en" ? `/en/insights/${slug}` : `/insights/${slug}`;
@@ -137,16 +130,8 @@ export function insightPath(slug: string, lang: InsightLang): string {
  * the language link. Null when it exists in one language only.
  */
 export function insightPair(slug: string): { he: string; en: string } | null {
-  if (!insights.some((i) => i.slug === slug)) return null;
-  if (!insightsEn.some((i) => i.slug === slug)) return null;
+  if (!heSlugs.has(slug) || !enSlugs.has(slug)) return null;
   return { he: `/insights/${slug}/`, en: `/en/insights/${slug}/` };
-}
-
-export function getInsight(
-  slug: string | undefined,
-  lang: InsightLang = "he"
-): Insight | undefined {
-  return insightsIn(lang).find((i) => i.slug === slug);
 }
 
 /**

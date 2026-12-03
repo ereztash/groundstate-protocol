@@ -1,9 +1,11 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { insightSlugsDefine } from "./insightSlugs";
 
 export default defineConfig({
   plugins: [react()],
+  define: insightSlugsDefine,
   test: {
     environment: "jsdom",
     globals: true,

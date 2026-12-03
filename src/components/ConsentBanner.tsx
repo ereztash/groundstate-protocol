@@ -5,9 +5,8 @@ import { initAnalytics } from "@/lib/analytics";
 import { initClarity } from "@/lib/clarity";
 
 /**
- * The banner speaks the page's language. Only the home pages are translated,
- * so /en is the one English route; the privacy policy exists in Hebrew only,
- * and the English link says so.
+ * The banner speaks the page's language: English on every /en route, with the
+ * link to the English policy (3.12, /en/privacy).
  */
 // [region label, text, policy link, decline, accept]. Positional to keep the
 // initial bundle at its ceiling.
@@ -22,7 +21,7 @@ const COPY = {
   en: [
     "Consent to analytics tools",
     "I use analytics tools (Google Analytics, Microsoft Clarity) to improve the site. They load only after you accept.",
-    "Privacy policy (in Hebrew)",
+    "Privacy policy",
     "Decline",
     "Accept",
   ],
@@ -93,7 +92,7 @@ const ConsentBanner = () => {
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-foreground">
           {text}{" "}
-          <Link to="/privacy" hrefLang={en ? "he" : undefined} className="text-link">
+          <Link to={en ? "/en/privacy" : "/privacy"} className="text-link">
             {policy}
           </Link>
           .

@@ -6,14 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ProofStrip from "@/components/ProofStrip";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
-import {
-  getInsight,
-  insightsIn,
-  insightPair,
-  insightPath,
-  formatDate,
-  type InsightLang,
-} from "@/lib/insights";
+import { insightPair, insightPath, formatDate, type Insight, type InsightLang } from "@/lib/insights";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
@@ -75,9 +68,14 @@ const T = {
  * article that exists in both languages carries hreflang links to both, and
  * the header's language link goes to the same article in the other language.
  */
-const InsightArticle = ({ lang = "he" }: { lang?: InsightLang }) => {
+/**
+ * `list` is the articles of the page's language, passed by the route wrapper
+ * (InsightArticleHe, InsightArticleEn), so the page loads only that
+ * language's text (3.12).
+ */
+const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) => {
   const { slug } = useParams();
-  const article = getInsight(slug, lang);
+  const article = list.find((i) => i.slug === slug);
   const t = T[lang];
   const en = lang === "en";
   const dir = en ? "ltr" : "rtl";
@@ -141,7 +139,7 @@ const InsightArticle = ({ lang = "he" }: { lang?: InsightLang }) => {
 
   // The same article in the other language, for the header's language link.
   const otherTo = pair ? (en ? pair.he : pair.en).replace(/\/$/, "") : undefined;
-  const others = insightsIn(lang).filter((i) => i.listed && i.slug !== article.slug);
+  const others = list.filter((i) => i.listed && i.slug !== article.slug);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -277,7 +275,7 @@ const InsightArticle = ({ lang = "he" }: { lang?: InsightLang }) => {
         {!en && <ProofStrip className="mt-14" />}
       </main>
 
-      <SiteFooter lang={lang} callLine={article.step !== "sentence"} />
+      <SiteFooter lang={lang} callLine={article.step !== "sentence"} otherTo={otherTo} />
     </div>
   );
 };

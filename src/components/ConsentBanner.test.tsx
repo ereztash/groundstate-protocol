@@ -14,7 +14,7 @@ const renderAt = (path: string) =>
 describe("ConsentBanner speaks the page's language", () => {
   beforeEach(() => window.localStorage.clear());
 
-  it("is English and left to right on /en, and says the policy is in Hebrew", () => {
+  it("is English and left to right on /en, and links the English policy", () => {
     renderAt("/en");
     const region = screen.getByRole("region", { name: "Consent to analytics tools" });
     expect(region.getAttribute("lang")).toBe("en");
@@ -22,9 +22,8 @@ describe("ConsentBanner speaks the page's language", () => {
     expect(region.textContent).toContain("They load only after you accept.");
     expect(screen.getByRole("button", { name: "Accept" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Decline" })).toBeInTheDocument();
-    const policy = screen.getByRole("link", { name: "Privacy policy (in Hebrew)" });
-    expect(policy.getAttribute("href")).toBe("/privacy");
-    expect(policy.getAttribute("hreflang")).toBe("he");
+    const policy = screen.getByRole("link", { name: "Privacy policy" });
+    expect(policy.getAttribute("href")).toBe("/en/privacy");
     expect(region.textContent).not.toMatch(/[֐-׿]/);
   });
 
@@ -34,7 +33,7 @@ describe("ConsentBanner speaks the page's language", () => {
       const region = screen.getByRole("region", { name: "הסכמה לשימוש בכלי ניתוח" });
       expect(region.getAttribute("dir")).toBe("rtl");
       expect(screen.getByRole("button", { name: "אישור" })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "מדיניות הפרטיות" }).getAttribute("hreflang")).toBeNull();
+      expect(screen.getByRole("link", { name: "מדיניות הפרטיות" }).getAttribute("href")).toBe("/privacy");
       unmount();
     }
   });

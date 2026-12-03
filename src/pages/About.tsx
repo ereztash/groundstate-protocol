@@ -5,7 +5,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
-import { ArrowLeft } from "lucide-react";
+import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 
@@ -42,7 +43,7 @@ type Step = {
  * record; refutedClaims bans unattributed revenue increases), and personal
  * details from private documents that he has not published himself.
  */
-const STEPS: Step[] = [
+const STEPS_HE: Step[] = [
   {
     overline: "אודות",
     title: "ארז טל-שיר",
@@ -84,16 +85,100 @@ const STEPS: Step[] = [
   },
 ];
 
-const clamp = (v: number, lo: number, hi: number) =>
-  v < lo ? lo : v > hi ? hi : v;
+/** The same story in English (3.12), fact for fact. */
+const STEPS_EN: Step[] = [
+  {
+    overline: "About",
+    title: "Erez Tal-Shir",
+    body: "Social worker and technologist. Business consultant for freelancers.",
+  },
+  {
+    lead: "How I got here",
+    body: "Since 2015 I have worked with young people. I studied social work at Tel-Hai College, in the stress and trauma track.",
+  },
+  {
+    body: "At the same time, I managed a branch of Tzomet Sfarim, an Israeli bookstore chain.",
+  },
+  {
+    lead: "October 2023",
+    body: "I was in charge of informal education for the young people of Sderot at one of the hotels at the Dead Sea, until January 2024.",
+  },
+  {
+    body: "There I learned, step by step, to build apps. It started with apps for the youth counselors.",
+  },
+  {
+    lead: "Why COR-SYS",
+    body: "COR, after Hobfoll's Conservation of Resources theory. People hold on to resources, and a loss hurts them more than a gain of the same size. SYS, because I think everything needs to fit inside a structure.",
+  },
+  {
+    body: "When I started advising freelancers, I met many people who know things others do not, and who have no single sentence they can say to a client.",
+  },
+  {
+    lead: "What there is",
+    body: "This year I built the program for freelancers, in four stages.",
+  },
+  {
+    lead: "Where the idea came from",
+    body: "I wrote separately about the idea of one source of meaning, and why it is me who does this.",
+    link: { to: "/en/insights/one-source-of-meaning", label: "Erez's journeys" },
+  },
+];
 
-const About = () => {
-  useDocumentMeta({
+const T = {
+  he: {
     title: "אודות, ארז טל-שיר | COR-SYS",
     description:
       "עובד סוציאלי טכנולוגי ויועץ עסקי לעצמאים. איך שני עולמות, נרטיב אנושי ומבנה עסקי, הפכו לשיטה אחת. הסיפור מאחורי COR-SYS.",
     path: "/about",
-  });
+    skip: "דילוג לתוכן",
+    story: "הסיפור מאחורי COR-SYS",
+    ctaTitle: "רוצים לבדוק מאיפה נכון להתחיל?",
+    ctaBody: "שיחה בת 30 דקות, ללא עלות. אני רוצה שבסוף השיחה יהיה ברור מאיפה מתחילים, ואם יש בכלל התאמה.",
+    ctaButton: "לתיאום שיחת התאמה, 30 דקות",
+    person: {
+      name: "ארז טל-שיר",
+      jobTitle: "עובד סוציאלי טכנולוגי, יועץ עסקי לעצמאים",
+      description:
+        "עובד סוציאלי טכנולוגי ויועץ עסקי לעצמאים. משלב נרטיב אנושי עם מבנה עסקי, המתודולוגיה של COR-SYS.",
+      knowsAbout: ["בידול", "תמחור", "מיצוב", "התערבות התנהגותית"],
+      college: "המכללה האקדמית תל-חי",
+    },
+  },
+  en: {
+    title: "About, Erez Tal-Shir | COR-SYS",
+    description:
+      "Social worker and technologist, and business consultant for freelancers. How two worlds, a human story and a business structure, became one method. The story behind COR-SYS.",
+    path: "/en/about",
+    skip: "Skip to content",
+    story: "The story behind COR-SYS",
+    ctaTitle: "Want to check where to start?",
+    // No word on payment in English copy (2.12), so the call is described by
+    // what it gives.
+    ctaBody: "A 30-minute call. I want it to be clear by the end of it where to start, and whether there is a fit at all.",
+    ctaButton: "Book a fit call, 30 min",
+    person: {
+      name: "Erez Tal-Shir",
+      jobTitle: "Social worker and technologist, business consultant for freelancers",
+      description:
+        "Social worker and technologist, and business consultant for freelancers. He brings a human story together with a business structure: the COR-SYS method.",
+      knowsAbout: ["Differentiation", "Pricing", "Positioning", "Behavioral intervention"],
+      college: "Tel-Hai Academic College",
+    },
+  },
+} as const;
+
+const clamp = (v: number, lo: number, hi: number) =>
+  v < lo ? lo : v > hi ? hi : v;
+
+/** /about, and /en/about with `lang="en"` (3.12). */
+const About = ({ lang = "he" }: { lang?: "he" | "en" }) => {
+  const t = T[lang];
+  const en = lang === "en";
+  const STEPS = en ? STEPS_EN : STEPS_HE;
+  const Arrow = en ? ArrowRight : ArrowLeft;
+  useDocumentMeta({ title: t.title, description: t.description, path: t.path });
+  const pair = pairOf("about");
+  usePageLanguage(lang, pair);
 
   const reduced = useReducedMotion();
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -147,18 +232,17 @@ const About = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [reduced]);
+  }, [reduced, STEPS.length]);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "ארז טל-שיר",
-    url: `${SITE_ORIGIN}/about/`,
-    jobTitle: "עובד סוציאלי טכנולוגי, יועץ עסקי לעצמאים",
-    description:
-      "עובד סוציאלי טכנולוגי ויועץ עסקי לעצמאים. משלב נרטיב אנושי עם מבנה עסקי, המתודולוגיה של COR-SYS.",
-    knowsAbout: ["בידול", "תמחור", "מיצוב", "התערבות התנהגותית"],
-    alumniOf: { "@type": "CollegeOrUniversity", name: "המכללה האקדמית תל-חי" },
+    name: t.person.name,
+    url: `${SITE_ORIGIN}${t.path}/`,
+    jobTitle: t.person.jobTitle,
+    description: t.person.description,
+    knowsAbout: t.person.knowsAbout,
+    alumniOf: { "@type": "CollegeOrUniversity", name: t.person.college },
     worksFor: { "@type": "Organization", name: "COR-SYS" },
   };
 
@@ -167,21 +251,21 @@ const About = () => {
     // container, which silently disables position:sticky for the pinned scene.
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#about-main" className="skip-to-content">
-        דילוג לתוכן
+        {t.skip}
       </a>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <SiteHeader />
+      <SiteHeader lang={lang} otherTo={otherOf(pair, lang)} />
 
-      <main id="about-main" dir="rtl">
+      <main id="about-main" dir={en ? "ltr" : "rtl"}>
         {/* Scrollytelling scene: pinned visual + stepped copy scrolling over it. */}
         <section
           ref={sceneRef}
           className="about-scene dark relative bg-background text-foreground"
-          aria-label="הסיפור מאחורי COR-SYS"
+          aria-label={t.story}
         >
           <div
             ref={stickyRef}
@@ -229,7 +313,12 @@ const About = () => {
                       className="group mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary"
                     >
                       {step.link.label}
-                      <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
+                      <Arrow
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          en ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"
+                        }`}
+                        aria-hidden="true"
+                      />
                     </Link>
                   )}
                 </div>
@@ -239,25 +328,26 @@ const About = () => {
         </section>
 
         {/* Single CTA — the whole site funnels to the fit call. */}
-        <section dir="rtl" className="mx-auto max-w-3xl px-6 pb-20">
+        <section dir={en ? "ltr" : "rtl"} className="mx-auto max-w-3xl px-6 pb-20">
           <div className="rounded-xl border border-accent/25 bg-card/60 p-6 text-start md:p-8">
-            <p className="cor-heading text-foreground">
-              רוצים לבדוק מאיפה נכון להתחיל?
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-foreground">
-              שיחה בת 30 דקות, ללא עלות. אני רוצה שבסוף השיחה יהיה ברור מאיפה מתחילים, ואם יש בכלל התאמה.
-            </p>
-            <Link
-              to="/#book"
-              className="ld-cta mt-6"
-            >
-              לתיאום שיחת התאמה, 30 דקות
-            </Link>
+            <p className="cor-heading text-foreground">{t.ctaTitle}</p>
+            <p className="mt-3 text-sm leading-relaxed text-foreground">{t.ctaBody}</p>
+            {en ? (
+              // A full load of /en/#book: the English home page lands on its
+              // prerendered booking section by itself (as in SiteHeader).
+              <a href="/en/#book" className="ld-cta mt-6">
+                {t.ctaButton}
+              </a>
+            ) : (
+              <Link to="/#book" className="ld-cta mt-6">
+                {t.ctaButton}
+              </Link>
+            )}
           </div>
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter lang={lang} otherTo={otherOf(pair, lang)} />
     </div>
   );
 };

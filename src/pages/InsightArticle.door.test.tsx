@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import InsightArticle from "./InsightArticle";
-import { insights, insightsEn } from "@/lib/insights";
+import { insights } from "@/lib/insightsHe";
+import { insightsEn } from "@/lib/insightsEn";
 
 /**
  * A door page (step: sentence) carries no word on payment anywhere on the
@@ -15,7 +16,7 @@ const renderAt = (slug: string) =>
   render(
     <MemoryRouter initialEntries={[`/insights/${slug}`]}>
       <Routes>
-        <Route path="/insights/:slug" element={<InsightArticle />} />
+        <Route path="/insights/:slug" element={<InsightArticle lang="he" list={insights} />} />
       </Routes>
     </MemoryRouter>
   );
@@ -53,7 +54,7 @@ const renderEn = (slug: string) =>
   render(
     <MemoryRouter initialEntries={[`/en/insights/${slug}`]}>
       <Routes>
-        <Route path="/en/insights/:slug" element={<InsightArticle lang="en" />} />
+        <Route path="/en/insights/:slug" element={<InsightArticle lang="en" list={insightsEn} />} />
       </Routes>
     </MemoryRouter>
   );
