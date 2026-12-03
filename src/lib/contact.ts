@@ -21,12 +21,6 @@ const WHATSAPP_OPENER: Record<Lang, string> = {
 };
 
 /**
- * The opener for the 90-day offer (2026-11-22). It keeps "הגעתי מהאתר", which
- * is how a chat that started on the site is found in Erez's WhatsApp.
- */
-const WHATSAPP_OPENER_90 = "היי ארז, הגעתי מהאתר ואשמח לשמוע על הליווי ל-90 יום.";
-
-/**
  * The opener for a door page (2026-11-23). The page's one small step is to send
  * the sentence you use today, so the chat opens ready for it, after the words
  * "הגעתי מהאתר" that find the chat in Erez's WhatsApp.
@@ -40,17 +34,15 @@ const WHATSAPP_OPENER_SENTENCE = "היי ארז, הגעתי מהאתר. זה ה�
  */
 const WHATSAPP_OPENER_SENTENCE_EN = "Hi Erez, I found your site. This is my sentence today: ";
 
-export function whatsappUrl(lang: Lang = "he", topic?: "offer90" | "sentence"): string {
+export function whatsappUrl(lang: Lang = "he", topic?: "sentence"): string {
   const text =
     lang !== "he"
       ? topic === "sentence"
         ? WHATSAPP_OPENER_SENTENCE_EN
         : WHATSAPP_OPENER[lang]
-      : topic === "offer90"
-        ? WHATSAPP_OPENER_90
-        : topic === "sentence"
-          ? WHATSAPP_OPENER_SENTENCE
-          : WHATSAPP_OPENER.he;
+      : topic === "sentence"
+        ? WHATSAPP_OPENER_SENTENCE
+        : WHATSAPP_OPENER.he;
   return `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(text)}`;
 }
 
