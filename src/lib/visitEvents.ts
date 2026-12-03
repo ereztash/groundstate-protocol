@@ -34,6 +34,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, "whatsapp-share"], // sent on to someone else
   [/^https?:\/\/calendly\.com\//i, "calendar"],
   [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
+  [/^\/en\/bidul(?:[/?#]|$)/, "bidul-en"], // the same in English (3.12), counted apart
   [/^tel:/i, "phone"],
   [/^mailto:/i, "mail"],
 ];

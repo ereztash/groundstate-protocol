@@ -13,6 +13,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SectionHead from "@/components/landing/SectionHead";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import {
@@ -412,6 +413,9 @@ const Bidul = () => {
     ogTitle: "למה שיבחרו דווקא בכם?",
     ogDescription: "חמש שאלות, כעשר דקות, ודף אחד במילים שלכם.",
   });
+  // The same sheet in English is at /en/bidul (3.12).
+  const pair = pairOf("bidul");
+  usePageLanguage("he", pair);
 
   const pub = usePublicUrl();
   const [state, dispatch] = useReducer(reducer, EMPTY);
@@ -837,7 +841,7 @@ const Bidul = () => {
         דילוג לתוכן
       </a>
 
-      <SiteHeader />
+      <SiteHeader otherTo={otherOf(pair, "he")} />
 
       <main id="bidul-main" dir="rtl">
         {/* First screen: who is asking, what it is, for whom and how long,
@@ -1410,7 +1414,7 @@ const Bidul = () => {
         </section>
       </main>
 
-      <SiteFooter lang="he" callLine={false} />
+      <SiteFooter lang="he" callLine={false} otherTo={otherOf(pair, "he")} />
     </div>
   );
 };

@@ -77,8 +77,11 @@
   padding: 1rem 1rem 1.25rem;
 }
 @media (min-width: 640px) {
+  /* Logical sides, so the wider gap stays beside the rule in both
+     directions: on the right in Hebrew, on the left in English. */
   .bd-row__body {
-    padding: 1.125rem 1.75rem 1.5rem 1.5rem;
+    padding-block: 1.125rem 1.5rem;
+    padding-inline: 1.75rem 1.5rem;
   }
 }
 

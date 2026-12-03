@@ -51,6 +51,7 @@ const ROUTES = [
   "/en/privacy",
   "/en/accessibility",
   "/en/protocol",
+  "/en/bidul",
   "/protocol",
   "/insights",
   ...insightRoutes,
@@ -245,8 +246,8 @@ for (const route of ROUTES) {
     ),
     ""
   );
-  // A lazy page that imports its own CSS file (/bidul) gets the same treatment
-  // from the loader: a <link rel="stylesheet"> injected at runtime, serialised
+  // A lazy page that imports its own CSS file (/bidul, /en/bidul) gets the same
+  // treatment from the loader: a <link rel="stylesheet"> injected at runtime, serialised
   // with the capture server's origin when the base is relative. This one is
   // kept, not stripped: the prerendered markup of that page needs the sheet for
   // its first paint, before the chunk that would inject it again has loaded.

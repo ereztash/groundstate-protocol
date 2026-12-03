@@ -107,10 +107,12 @@ describe("SiteHeader", () => {
     );
     const hrefs = getAllByRole("link").map((a) => a.getAttribute("href") || "");
     expect(hrefs.filter((h) => h.startsWith("/en/")).sort()).toEqual(
-      expect.arrayContaining(["/en/about", "/en/insights", "/en/protocol"])
+      expect.arrayContaining(["/en/about", "/en/bidul", "/en/insights", "/en/protocol"])
     );
-    // /en/protocol exists from 3.12; the five questions are still Hebrew only.
-    expect(hrefs.some((h) => h.includes("/en/bidul"))).toBe(false);
+    // /en/protocol and /en/bidul exist from 3.12. The five questions come
+    // first, as they do in Hebrew: the one page that gives before any contact.
+    const nav = hrefs.filter((h) => ["/en/about", "/en/bidul", "/en/insights", "/en/protocol"].includes(h));
+    expect(nav[0]).toBe("/en/bidul");
   });
 
   it("has no detectable a11y violations (axe)", async () => {

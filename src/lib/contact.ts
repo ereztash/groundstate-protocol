@@ -54,6 +54,14 @@ export function whatsappUrl(lang: Lang = "he", topic?: "sentence"): string {
 export const WHATSAPP_OPENER_SHEET =
   "היי ארז, הגעתי מהאתר. מילאתי את דף חמש השאלות.";
 
+/**
+ * The same first line for the English sheet, /en/bidul (3.12). "I found your
+ * site" is the marker every English opener starts with, so the chat is found
+ * the same way. The Hebrew line above stays as it is, for its count.
+ */
+export const WHATSAPP_OPENER_SHEET_EN =
+  "Hi Erez, I found your site. I filled in the five questions page.";
+
 export type SheetLine = { label: string; text: string };
 
 /** Per-answer and whole-message limits for the WhatsApp link, in characters. */
@@ -82,10 +90,12 @@ export function sheetText(sentence: string, lines: SheetLine[], max?: number): s
 /**
  * A wa.me link that opens a chat with the worksheet already written in it.
  * Hebrew costs six characters a letter once encoded, and a link that long is
- * cut short by some phones, so answers are clipped here and only here.
+ * cut short by some phones, so answers are clipped here and only here. The
+ * English sheet passes "en" for its own first line, with the same limits.
  */
-export function whatsappSheetUrl(sentence: string, lines: SheetLine[]): string {
-  const whole = `${WHATSAPP_OPENER_SHEET}\n\n${sheetText(sentence, lines, SHEET_ANSWER_MAX)}`;
+export function whatsappSheetUrl(sentence: string, lines: SheetLine[], lang: Lang = "he"): string {
+  const opener = lang === "he" ? WHATSAPP_OPENER_SHEET : WHATSAPP_OPENER_SHEET_EN;
+  const whole = `${opener}\n\n${sheetText(sentence, lines, SHEET_ANSWER_MAX)}`;
   // The whole message is cut without flattening its line breaks.
   const text =
     whole.length <= SHEET_TEXT_MAX
