@@ -36,7 +36,7 @@ When one link in this chain is weak, the whole decision is at risk. Judging a de
 
 ## Insight 2: the lazy controller, a biological failure
 
-Our biggest challenge is our own biology, ahead of competitors, regulation and technology. It is the foremost enemy of rationality.
+Our biggest challenge is our own biology, more than competitors, regulation or technology. It is the foremost enemy of rationality.
 
 According to dual-process theory (Kahneman, *Thinking, Fast and Slow*), our cognitive machinery is split into two systems that work in parallel:
 
@@ -59,7 +59,7 @@ Most organizations run a post-mortem after a project fails. It is an important p
 
 Research shows that this technique improves risk identification by 30% more than any standard risk analysis. The process asks the leader for three steps of brutal honesty:
 
-1. **Set a future fact:** Announce to the team: "Imagine a year has passed from today. The project has failed, completely. This is an existing fact." This replaces the usual question, "What could go wrong?"
+1. **Set a future fact:** Do not ask "What could go wrong?" Instead, announce to the team: "Imagine a year has passed from today. The project has failed, completely and utterly. This is now a fact."
 2. **Expose what is hidden:** Now ask each team member to write down, separately, the real reasons that led to this collapse. At this stage the reasons come up that are "uncomfortable" to say out loud day to day: a lack of resources, immature technology, or wrong basic assumptions.
 3. **Build resilience:** Turn this diagnosis into an active prevention plan, before the first shekel leaves the till.
 
@@ -107,3 +107,5 @@ The move from managing chance outcomes to managing the architecture of thinking 
 The most critical skill you can develop as a manager is the ability to stop your biological "autopilot", and to dissect the decision process openly while it is still happening.
 
 Ask yourself: when was the last time you stopped to check which architecture you used to decide?
+
+*This article, quotes and examples included, is translated from Hebrew.*

@@ -67,3 +67,5 @@ I sharpened this in the field. After October 7th I went to the Dead Sea and work
 If you want to check whether this applies to you, there is one question. If someone offers exactly what you offer, why should people choose you? If the answer comes out sharp and you believe it, you are in sync. If it comes out hesitant, that is where your price falls.
 
 What I do starts exactly there. A short sync map, twenty minutes. At the end you have one choke point marked, one estimate of what it costs you a year, and one corrective step to start from. Everything is measured in a number. And if there is no bottleneck there that can be measured, I will tell you that honestly.
+
+*This article is translated from Hebrew.*

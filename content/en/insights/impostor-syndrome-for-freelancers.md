@@ -41,3 +41,5 @@ But if you have already helped people, the knowledge already exists. What is mis
 4. From these sentences, write one offer: who it is for, what situation they are in, and what changes for them at the end.
 
 I wrote the full way to build an offer in [How to get clients as a freelancer, after going out on your own](../how-to-get-clients-after-going-freelance/). If the doubt comes up specifically when you name a price, read [How to raise rates on existing clients](../how-to-raise-prices-for-regular-clients/).
+
+*This article, quotes and examples included, is translated from Hebrew.*

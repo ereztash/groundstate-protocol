@@ -60,3 +60,5 @@ The price is set by how much the client loses without the solution, regardless o
 Frankl and Kamiya gave me the idea that a person has one source of meaning that holds them at the edge. I took it one step to the side, in a direction they did not have the privilege to deal with: from theory to a bank account. Identifying the vector, defining it in words someone else understands, and deriving a priced product from it. When you open Google Scholar, it says "Stand on the shoulders of giants". That is what I am trying to do.
 
 If you are also an expert who feels you have one source like this, and you have not translated it yet, I would be glad to hear what it looks like for you. Maybe this framework will put things in order for you, as it did for me.
+
+*This article is translated from Hebrew.*

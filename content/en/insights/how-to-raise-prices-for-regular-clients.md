@@ -35,3 +35,5 @@ If the client answers that it is expensive for them, you have learned where the 
 ## And if the thought "who am I to ask for this" comes up
 
 This thought has a name. I wrote about it in [Freelance imposter syndrome: what it is, and what to do about it](../impostor-syndrome-for-freelancers/).
+
+*This article is translated from Hebrew.*

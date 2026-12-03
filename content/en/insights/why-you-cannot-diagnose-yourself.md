@@ -56,7 +56,7 @@ S2 · role=translator · maturity: hypothesis · score 8.2
 
 ## Why now
 
-Because with every week that passes, experts who are not packed into one clear thing become easier to replace. "Otherwise they will just use GPT, they do not need me" is the sentence I hear most this month. General knowledge has become a commodity. What keeps its value is one defined unit that only you put together, and that can be priced.
+Because with every week that passes, experts who are not packed into one clear thing become easier to replace. "Otherwise they will just use GPT, they do not need me" is the sentence I hear most this month. General knowledge has lost its price. What has not lost its price is one defined unit that only you put together, and that can be priced.
 
 So what do you do? An engineer's move: run the exact same routing on yourself. Classify the right question. Set a budget, and pick the 12 out of the 577. Tag what is mature and what is still a hypothesis. And truly bury what has already failed, once, in writing.
 
@@ -87,3 +87,5 @@ I built this because I saw the gap. Seven experts described to me the same way o
 If more than two of the five answers fell on the wrong side, there is a leak there that can be measured.
 
 That is what the first conversation does. Twenty minutes, and at the end you have one marked node, and one step to start from. And if there is no bottleneck there that can be measured, I will tell you that honestly, and it will take us five of the twenty minutes.
+
+*This article, quotes and examples included, is translated from Hebrew.*

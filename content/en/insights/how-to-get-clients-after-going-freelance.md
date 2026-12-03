@@ -49,3 +49,5 @@ The check is simple. If three people have already gotten help from you, and some
 It just has not been written as a sentence yet.
 
 I wrote more about this doubt in [Freelance imposter syndrome: what it is, and what to do about it](../impostor-syndrome-for-freelancers/).
+
+*This article, quotes and examples included, is translated from Hebrew.*

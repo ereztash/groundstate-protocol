@@ -71,7 +71,7 @@ Here is what most technology people do not understand, and what most managers do
 
 **Moving toward a solution.** Just as dopamine drives us to find out "what happens at the end", a structured chain of thought in a prompt lets the AI walk step by step toward the answer. Each intermediate step narrows the space of possibilities and keeps the machine from drifting into nonsense or inventions (Li et al., 2023).
 
-And the data confirm it. The "EmotionPrompt" method, which combines emotion and structure inside instructions, improved performance by an average of 8% on regular tasks and 115% on complex reasoning tasks, across a range of models including GPT-4 (Li et al., 2023). Wang and colleagues (2024) proved that pressure and threat in a prompt, alongside encouragement, consistently improve performance and stability. Wang and colleagues (2025) found that this works because emotion forces the AI to run a deeper chain of thought, which mimics the way people think under real pressure.
+And the data confirm it. The "EmotionPrompt" method, which combines emotion and structure inside instructions, improved performance by an average of 8% on regular tasks and 115% on complex reasoning tasks, across a range of models including GPT-4 (Li et al., 2023). Wang and colleagues (2024) proved that not only encouragement but also pressure and threat in a prompt consistently improve performance and stability. Wang and colleagues (2025) found that this works because emotion forces the AI to run a deeper chain of thought, which mimics the way people think under real pressure.
 
 This means the difference between robotic output and an insight you can work with can be measured with scientific precision.
 
@@ -121,7 +121,7 @@ In the examples that worked, the story pointed in the same direction as the task
 
 In the experiment that failed, the story was in the background text, away from the problem itself. The logical flow of the background created such a strong "pull" that the AI was drawn in and stopped looking for the fact it had been asked to find. It became a captive inside the irrelevant story.
 
-Just like an employee who gets drawn into internal office drama instead of dealing with the customer standing in front of them.
+It is the same thing that happens to an employee who gets drawn into internal office drama instead of dealing with the customer standing in front of them.
 
 So here is the principle:
 
@@ -143,7 +143,7 @@ A story works like a force of gravity that pulls attention. It will improve perf
 <figcaption style="margin-top:0.7rem;font-size:0.78rem;color:hsl(var(--muted-foreground));text-align:center;">Narrative gravity helps only when it points in the same direction as the goal.</figcaption>
 </figure>
 
-In even plainer English: if you tell a story to solve a problem, make sure the tension in the story is about the problem itself. Leave the background and the politics out.
+Put even more simply: if you tell a story to solve a problem, make sure the tension in the story is about the problem itself. Leave the background and the politics out.
 
 And it is exactly the same with managing people. When you tell the team a dramatic story about the political pressure from above, but the actual task is to fix a documentation problem, the story distracts. It creates emotional noise that leads to no action.
 
@@ -204,6 +204,8 @@ Three chemicals in the brain, and three exact parallels in AI: focus that filter
 And one principle that ties it all together: the story must point in the same direction as the task. If it points somewhere else, it is noise.
 
 If you want results from machines or from people, you need to understand how narrative gravity works, and engineer it precisely.
+
+*This article, quotes and examples included, is translated from Hebrew.*
 
 ## Bibliography
 
