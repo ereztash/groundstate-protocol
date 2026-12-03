@@ -18,7 +18,14 @@ const HOME_PAIR: LanguagePair = { he: "/", en: "/en/" };
  * added together with its English page, never before it: the language link on
  * the Hebrew page would open a page that does not exist.
  */
-export type PairedPage = "" | "insights" | "protocol" | "about" | "privacy" | "accessibility";
+export type PairedPage =
+  | ""
+  | "insights"
+  | "protocol"
+  | "about"
+  | "privacy"
+  | "accessibility"
+  | "bidul";
 
 export const pairOf = (page: PairedPage): LanguagePair =>
   page ? { he: `/${page}/`, en: `/en/${page}/` } : HOME_PAIR;

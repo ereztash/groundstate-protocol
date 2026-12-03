@@ -13,7 +13,6 @@ const ROOT = process.cwd();
 const WAITING_ROUTES: Record<string, string> = {
   "/case-intake": "internal intake form, off in production (CASE_INTAKE_ENABLED)",
   "/guarantee-review": "internal review form, off in production (CASE_INTAKE_ENABLED)",
-  "/bidul": "the English tool is being built on feat/en-five-questions",
 };
 
 const WAITING_ARTICLES: Record<string, string> = {

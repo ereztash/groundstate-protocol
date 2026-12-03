@@ -35,6 +35,7 @@ const LINKS: Record<Lang, FooterLink[]> = {
     { to: "/en", label: "English", lang: "en" },
   ],
   en: [
+    { to: "/en/bidul", label: "Five questions" },
     { to: "/en/protocol", label: "Protocol" },
     { to: "/en/insights", label: "Articles" },
     { to: "/en/about", label: "About" },

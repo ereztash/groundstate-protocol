@@ -154,7 +154,7 @@ describe("cookieless events", () => {
 
   it("counts a click to the five questions, and not to other pages", async () => {
     const { count } = await started();
-    const links = ["/bidul", "/bidul-old", "/protocol"].map((href) => {
+    const links = ["/bidul", "/bidul-old", "/protocol", "/en/bidul/", "/en/bidul-old"].map((href) => {
       const a = document.createElement("a");
       a.setAttribute("href", href);
       a.addEventListener("click", (e) => e.preventDefault());
@@ -164,7 +164,8 @@ describe("cookieless events", () => {
     try {
       links.forEach((a) => a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
       await flush();
-      expect(events(count)).toEqual(["bidul:/"]);
+      // The English sheet (3.12) is counted under its own name.
+      expect(events(count)).toEqual(["bidul:/", "bidul-en:/"]);
     } finally {
       links.forEach((a) => a.remove());
     }
