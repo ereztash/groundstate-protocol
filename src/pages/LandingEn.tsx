@@ -284,7 +284,8 @@ function Day31() {
     <section aria-labelledby="day-31-title" className="ld-section ld-band-sheet border-y border-foreground/10">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[auto_1fr] md:gap-16">
-          <div>
+          {/* 3.12: the auto column grew to the English title's full width and left the lines a strip on the right. */}
+          <div className="max-w-xl">
             <SectionHead label={day31.label} />
             <h2 id="day-31-title" className="mt-4 font-heading text-[3.25rem] font-black leading-none tracking-tight sm:text-[5rem]">
               {day31.title}
