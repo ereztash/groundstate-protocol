@@ -25,11 +25,11 @@ export const PRICE = {
 export const hero = {
   overline: "Business mentoring for freelancers, 30 days",
   title: "You know the work, and the hard part is selling it",
-  subtitle: `In four meetings over a month we build one product with a price, and you send it to ${outreachCount} people you know personally.`,
+  subtitle: `In four meetings over a month we build one product with a price, and you send it to ${outreachCount} decision makers from the audience we define together.`,
   cta: "Book a fit call",
   // The meeting language is the one line with no Hebrew original: an English
   // page has to say it. Confirmed by Erez before merge.
-  ctaNote: "30 minutes, free. Pick a time in the calendar, in English or Hebrew, or",
+  ctaNote: "30 minutes. Pick a time on the calendar, in English or Hebrew, or",
   ctaNoteWhatsapp: "message me on WhatsApp",
   priceTerm: "The whole program",
   meetingsTerm: "Meetings",
@@ -206,7 +206,7 @@ export const fit = {
   whoLabel: "Who you'll be talking to",
   whoTitle: "I do this because I've been exactly there.",
   whoBody: "I had knowledge and experience from many fields, and I didn't understand how to turn all of it into one thing someone would pay for. I spent a long time trying to figure it out, and that's where the process I use today came from.",
-  whoLink: "More about me (in Hebrew)",
+  whoLink: "More about me",
 } as const;
 
 export const faqEn = {
@@ -256,7 +256,7 @@ export const faqEn = {
 
 export const book = {
   label: "Next step",
-  title: "A fit call. 30 minutes, free.",
+  title: "A fit call. 30 minutes.",
   stepsTitle: "What happens in the thirty minutes",
   stop: "Stop",
   steps: [
