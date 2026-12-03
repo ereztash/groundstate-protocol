@@ -104,7 +104,8 @@ test.describe("Landing page (production bundle)", () => {
     // Was /COR-SYS/. The title now leads with what a stranger searches for;
     // nobody searches the brand yet, and og:title keeps it for link previews.
     await page.goto("/");
-    await expect(page).toHaveTitle(/ליווי עסקי לעצמאים.*ארז טל-שיר/);
+    // 3.12.2026: "ייעוץ עסקי" (880 searches a month) replaced "ליווי עסקי" (170).
+    await expect(page).toHaveTitle(/ייעוץ עסקי לעצמאים.*ארז טל-שיר/);
   });
 });
 
