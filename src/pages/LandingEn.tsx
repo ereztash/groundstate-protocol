@@ -400,7 +400,7 @@ function Fit() {
             <p className="cor-overline-he">{fit.whoLabel}</p>
             <p className="mt-4 font-heading text-2xl font-black leading-snug text-foreground sm:text-3xl">{fit.whoTitle}</p>
             <p className="cor-body-lg mt-4 text-foreground">{fit.whoBody}</p>
-            <Link to="/about" hrefLang="he" className="ld-link mt-4 inline-block">{fit.whoLink}</Link>
+            <Link to="/en/about" className="ld-link mt-4 inline-block">{fit.whoLink}</Link>
           </div>
         </div>
       </div>
