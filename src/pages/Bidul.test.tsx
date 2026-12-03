@@ -68,7 +68,9 @@ describe("Bidul, the five-question sheet", () => {
     expect(await axe(container)).toHaveNoViolations();
     fillAll();
     expect(await axe(container)).toHaveNoViolations();
-  });
+    // Same budget as the English twin: three axe passes come close to the
+    // default five seconds, and timed out once beside the other files (3.12).
+  }, 20000);
 
   it("exposes exactly one h1", () => {
     const { container } = renderPage();

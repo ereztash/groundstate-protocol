@@ -925,7 +925,7 @@ const BidulEn = () => {
                       {[...LABELS, SENTENCE_LABEL].map((label, i) => (
                         <li key={label}>
                           {label}
-                          {i === 0 && <span className="text-muted-foreground">, you can skip it</span>}
+                          {i === 0 && <span className="text-muted-foreground"> (optional)</span>}
                         </li>
                       ))}
                     </ol>

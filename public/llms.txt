@@ -86,6 +86,7 @@ The site is in English too, under the same address with /en in front of it. Ever
 - Home page in English: https://corsys.co.il/en/
 - About Erez Tal-Shir: https://corsys.co.il/en/about/
 - The method: a fit call, then four stages in a fixed order, what you leave each one with, and what is still being checked: https://corsys.co.il/en/protocol/
+- Business differentiation for freelancers in five questions, an interactive page you fill in and keep: https://corsys.co.il/en/bidul/
 - Articles in English, by the question the reader comes with: https://corsys.co.il/en/insights/
 - What is business differentiation, and how a freelancer finds theirs: https://corsys.co.il/en/insights/what-is-business-differentiation/
 - Why is it easier to solve other people's problems than your own?: https://corsys.co.il/en/insights/why-you-cannot-diagnose-yourself/
