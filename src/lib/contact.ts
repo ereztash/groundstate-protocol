@@ -34,7 +34,17 @@ const WHATSAPP_OPENER_SENTENCE = "היי ארז, הגעתי מהאתר. זה ה�
  */
 const WHATSAPP_OPENER_SENTENCE_EN = "Hi Erez, I found your site. This is my sentence today: ";
 
-export function whatsappUrl(lang: Lang = "he", topic?: "sentence"): string {
+/**
+ * The home page's first step (4.12, Erez: «תעשה את זה בבקשה» on option א):
+ * one sentence on what you sell and to whom, answered with the first thing
+ * Erez would change. The chat opens ready for that sentence. The locked
+ * prediction ACQ-N51 counts chats that open with exactly this, so changing it
+ * breaks the count; it still starts with "הגעתי מהאתר", which ACQ-N44 and
+ * ACQ-N48 count. Hebrew only: the English home page keeps its fit-call opener.
+ */
+export const WHATSAPP_OPENER_BUSINESS = "היי ארז, הגעתי מהאתר. העסק שלי במשפט אחד: ";
+
+export function whatsappUrl(lang: Lang = "he", topic?: "sentence" | "business"): string {
   const text =
     lang !== "he"
       ? topic === "sentence"
@@ -42,7 +52,9 @@ export function whatsappUrl(lang: Lang = "he", topic?: "sentence"): string {
         : WHATSAPP_OPENER[lang]
       : topic === "sentence"
         ? WHATSAPP_OPENER_SENTENCE
-        : WHATSAPP_OPENER.he;
+        : topic === "business"
+          ? WHATSAPP_OPENER_BUSINESS
+          : WHATSAPP_OPENER.he;
   return `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(text)}`;
 }
 

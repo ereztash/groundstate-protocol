@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
+import { replyWhen } from "@/lib/replyPromise";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { firstCallWords } from "@/lib/clients";
 import { useDiagnosticForm } from "./DiagnosticFormProvider";
@@ -41,6 +42,14 @@ const DiagnosticFormSection = lazy(() => import("./DiagnosticFormSection"));
  * a slot with a stranger is the bigger step, so WhatsApp now comes first, as a
  * card whose first message is already written (whatsappUrl). The calendar keeps
  * the page's one dark button. Locked prediction ACQ-N44, read on 29.12.
+ *
+ * The card's ask (4.12, option א, Erez: «תעשה את זה בבקשה»): in the 7 days to
+ * 4.12, 32 visitors read to the end of the page and none wrote. A chat that
+ * opens with "I'd like to hear about a fit call" asks for a call with a
+ * stranger and returns nothing until it happens. The card now asks for one
+ * sentence, what you sell and to whom, and says what comes back and when: the
+ * first thing Erez would change, by his reply rule (replyWhen, his decision of
+ * 3.10). Locked prediction ACQ-N51, read on 31.1.2027.
  */
 const STATIONS = [
   "מתחילים במה שתקוע, ובמה שכבר ניסיתם.",
@@ -264,19 +273,21 @@ const BookSection = () => {
 
           <div ref={anchor} className="order-1 lg:order-2">
             <a
-              href={whatsappUrl()}
+              href={whatsappUrl("he", "business")}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackCtaClick("whatsapp_book")}
+              onClick={() => trackCtaClick("whatsapp_sentence_book")}
               className="ld-plain group mb-2 flex items-center gap-4 p-4 transition-colors hover:border-primary/60"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <WhatsAppIcon className="h-6 w-6" />
               </span>
               <span className="min-w-0 flex-1 leading-relaxed">
-                <span className="block font-bold text-foreground">לכתוב לי בוואטסאפ</span>
+                <span className="block font-bold text-foreground">
+                  שלחו לי בוואטסאפ משפט אחד: מה אתם מוכרים, ולמי.
+                </span>
                 <span className="block text-sm text-muted-foreground">
-                  ההודעה הראשונה כבר כתובה, ואפשר לשנות אותה לפני ששולחים.
+                  אחזור אליכם {replyWhen()} עם הדבר הראשון שהייתי משנה.
                 </span>
               </span>
               <ArrowLeft
