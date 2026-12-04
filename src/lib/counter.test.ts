@@ -34,6 +34,21 @@ afterEach(() => {
 });
 
 describe("cookieless counter", () => {
+  it("loads nothing in a browser driven by a script, so our own checks are not visits", async () => {
+    // 4.12: screenshots of the live site scrolled the whole page and reached
+    // the calendar, and counted as a reader doing both.
+    // jsdom has no navigator.webdriver, so the test gives it one and takes it away.
+    Object.defineProperty(window.navigator, "webdriver", { value: true, configurable: true });
+    try {
+      const { countPage } = await freshCounter("example");
+      countPage();
+      await flush();
+      expect(scripts().length).toBe(0);
+    } finally {
+      delete (window.navigator as { webdriver?: boolean }).webdriver;
+    }
+  });
+
   it("loads nothing when the site code is set to empty", async () => {
     const { countPage } = await freshCounter("");
     countPage();

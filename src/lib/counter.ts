@@ -102,6 +102,10 @@ export function countPage(): void {
 
 function live(): boolean {
   if (typeof window === "undefined" || !CODE) return false;
+  // A browser driven by a script (Playwright, Selenium) is our own check of the
+  // live site: screenshots scroll the whole page and reach the calendar, and
+  // were counted as visits until 4.12.
+  if (window.navigator?.webdriver) return false;
   return !(window as { __PRERENDER__?: boolean }).__PRERENDER__;
 }
 
