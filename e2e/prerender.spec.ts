@@ -143,4 +143,20 @@ test.describe("prerendered output", () => {
       expect(faq).toContain(answer);
     }
   });
+
+  // The Hebrew home page folded all but two answers on 4.12. Same guarantee:
+  // every folded answer is still in the file, and the two open ones stay open.
+  test("the home page carries every FAQ answer before any script runs", () => {
+    const html = readFileSync(join(DIST, "index.html"), "utf8");
+    const faq = html.slice(html.indexOf('id="faq"'), html.indexOf("</section>", html.indexOf('id="faq"')));
+    expect(faq.length, "no #faq section on /").toBeGreaterThan(0);
+    const details = faq.match(/<details[\s\S]*?<\/details>/g) ?? [];
+    expect(details.length).toBeGreaterThanOrEqual(7);
+    for (const d of details) {
+      expect(d).toMatch(/<summary[\s\S]*?<h3[^>]*>[^<]{8,}\?<\/h3>/);
+      expect(d).toMatch(/<p[^>]*>[^<]{30,}/);
+    }
+    const open = faq.replace(/<details[\s\S]*?<\/details>/g, "");
+    expect((open.match(/<h3/g) ?? []).length).toBe(2);
+  });
 });

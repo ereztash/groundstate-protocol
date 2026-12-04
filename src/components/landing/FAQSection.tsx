@@ -3,6 +3,7 @@ import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 import { activeGuarantee } from "@/data/guarantee";
 import { faq as items, surfacedObjections, type QA } from "@/data/faq";
 import SectionHead from "./SectionHead";
+import { ChevronDown } from "lucide-react";
 
 /**
  * The guarantee answer only appears when a variant is live. Until then the
@@ -45,17 +46,33 @@ const FAQSection = () => (
         מה שואלים לפני שקובעים.
       </h2>
 
-      {/* One column, every answer open (2.10). The two-column accordion read as
-          a stock block in the 1.10 audit, and a closed answer only reaches the
-          readers who already cared enough to open it. */}
+      {/* One column (2.10): the two-column accordion read as a stock block in
+          the 1.10 audit. From 4.12 only the two answers that decide the sale
+          stay open; the rest fold, because eleven open answers made this the
+          longest block on the phone (2,384px at 390px) between the reader and
+          #book. The folded ones are native details, as on /en: every answer is
+          in the HTML before any script runs, and the browser handles the
+          keyboard. */}
       <div className="mt-12 max-w-3xl">
-        {[...surfaced, ...rest].map(({ q, a }) => (
+        {surfaced.map(({ q, a }) => (
           <div key={q} className="border-t border-foreground/15 py-6">
             <h3 className="font-heading text-xl font-black leading-snug text-foreground">
               {q}
             </h3>
             <p className="mt-2 leading-relaxed text-foreground">{a}</p>
           </div>
+        ))}
+        {rest.map(({ q, a }) => (
+          <details key={q} className="group border-t border-foreground/15">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-start [&::-webkit-details-marker]:hidden">
+              <h3 className="font-heading text-lg font-bold leading-snug text-foreground">{q}</h3>
+              <ChevronDown
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <p className="pb-6 leading-relaxed text-foreground">{a}</p>
+          </details>
         ))}
         <p className="border-t border-foreground/15 pt-6 text-foreground">
           שאלה שלא מופיעה כאן?{" "}
