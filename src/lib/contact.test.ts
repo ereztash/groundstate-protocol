@@ -31,6 +31,13 @@ describe("contact", () => {
     expect(en).toContain("my sentence today");
   });
 
+  it("opens the home page's one-sentence step with the line ACQ-N51 counts", () => {
+    const text = new URL(whatsappUrl("he", "business")).searchParams.get("text")!;
+    expect(text).toBe("היי ארז, הגעתי מהאתר. העסק שלי במשפט אחד: ");
+    // English has no such step; it keeps the fit-call opener.
+    expect(new URL(whatsappUrl("en", "business")).searchParams.get("text")).toContain("fit call");
+  });
+
   it("links the public LinkedIn profile", () => {
     expect(LINKEDIN_URL).toBe("https://www.linkedin.com/in/erez-tal-shir/");
   });

@@ -4,6 +4,10 @@ import { getConsent } from "@/lib/consent";
 import { useOptionalDiagnosticForm } from "./DiagnosticFormProvider";
 import { whatsappUrl, type Lang } from "@/lib/contact";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { Calendar } from "lucide-react";
+
+const SQUARE =
+  "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[3px] border border-foreground/25 bg-card text-foreground";
 
 /**
  * Phone-only bar that carries the CTA once the hero's has scrolled away.
@@ -18,10 +22,20 @@ import { WhatsAppIcon } from "@/components/brand/SocialIcons";
  *
  * While hidden it leaves the tab order: an aria-hidden container with a
  * focusable control inside is what Lighthouse flagged on the previous page.
+ *
+ * Hebrew, from 4.12 (option א, the same ask as the card in #book): the dark
+ * button opens WhatsApp ready for one sentence on what you sell and to whom,
+ * and the calendar moves to the small square beside it. The English bar keeps
+ * the call first. Locked prediction ACQ-N51.
  */
 const LABELS = {
-  he: { cta: "לתיאום שיחת התאמה, 30 דקות", whatsapp: "כתבו לי בוואטסאפ" },
-  en: { cta: "Book a fit call, 30 min", whatsapp: "Message me on WhatsApp" },
+  he: {
+    cta: "לתיאום שיחת התאמה, 30 דקות",
+    whatsapp: "כתבו לי בוואטסאפ",
+    // The icon says WhatsApp; the longer "…בוואטסאפ" wrapped to two lines at 390px.
+    sentence: "שלחו לי משפט אחד",
+  },
+  en: { cta: "Book a fit call, 30 min", whatsapp: "Message me on WhatsApp", sentence: "" },
 } as const;
 
 /** `lang="en"` is the English home page's bar: no form provider there, so the
@@ -78,25 +92,53 @@ const StickyMobileCTA = ({ lang = "he" }: { lang?: Lang }) => {
           this bar is where the floating WhatsApp button would go, so the two
           share it instead of stacking. */}
       <div className="mx-auto flex w-full max-w-xl gap-2">
-        <a
-          href="#book"
-          onClick={onClick}
-          tabIndex={visible ? 0 : -1}
-          className="ld-cta flex-1"
-        >
-          {LABELS[lang].cta}
-        </a>
-        <a
-          href={whatsappUrl(lang)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackCtaClick("whatsapp_sticky")}
-          tabIndex={visible ? 0 : -1}
-          aria-label={LABELS[lang].whatsapp}
-          className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[3px] border border-foreground/25 bg-card text-foreground"
-        >
-          <WhatsAppIcon className="h-6 w-6" />
-        </a>
+        {lang === "he" ? (
+          <>
+            <a
+              href={whatsappUrl("he", "business")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCtaClick("whatsapp_sentence_sticky")}
+              tabIndex={visible ? 0 : -1}
+              className="ld-cta flex-1"
+            >
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              {LABELS.he.sentence}
+              <span className="sr-only"> (נפתח בוואטסאפ)</span>
+            </a>
+            <a
+              href="#book"
+              onClick={onClick}
+              tabIndex={visible ? 0 : -1}
+              aria-label={LABELS.he.cta}
+              className={SQUARE}
+            >
+              <Calendar className="h-6 w-6" aria-hidden="true" />
+            </a>
+          </>
+        ) : (
+          <>
+            <a
+              href="#book"
+              onClick={onClick}
+              tabIndex={visible ? 0 : -1}
+              className="ld-cta flex-1"
+            >
+              {LABELS[lang].cta}
+            </a>
+            <a
+              href={whatsappUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCtaClick("whatsapp_sticky")}
+              tabIndex={visible ? 0 : -1}
+              aria-label={LABELS[lang].whatsapp}
+              className={SQUARE}
+            >
+              <WhatsAppIcon className="h-6 w-6" />
+            </a>
+          </>
+        )}
       </div>
     </aside>
   );
