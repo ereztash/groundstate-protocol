@@ -15,9 +15,11 @@ export type Testimonial = {
   /**
    * One sentence from `quote`, verbatim, shown before the rest is expanded.
    *
-   * Only for testimonials long enough that nobody reads them: F-pattern
-   * scanning means a twelve-line block is skipped whole, so the strongest
-   * sentence in it never lands. This is progressive disclosure, not editing —
+   * F-pattern scanning means a twelve-line block is skipped whole, so the
+   * strongest sentence in it never lands. Until 4.12 only the long ones had
+   * one, and the home page showed two kinds of card side by side; since then
+   * every testimonial there has one, so the cards read as one series (Erez,
+   * 4.12: the same size, so the eye sees "another example of the same thing"). This is progressive disclosure, not editing —
    * the full text is always present and one click away, and the rule at the top
    * of this file still holds. Must appear in `quote` character for character;
    * clients.test.ts fails if it does not.
@@ -48,6 +50,8 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "ארז פשוט מקצוען! כבר בפגישה הראשונה הוא הצליח להעלות תובנות שלא הייתי מגיעה אליהן בלעדיו. ארז רגיש, חכם, מתוחכם ובעל ידע רב ונרחב. מרגישים כמה הוא מסור ומחויב, ובאמת בא להוביל לשינוי והתפתחות של הלקוח. אני ממליצה.",
+    pullQuote:
+      "כבר בפגישה הראשונה הוא הצליח להעלות תובנות שלא הייתי מגיעה אליהן בלעדיו.",
     attribution: "נועם אורן",
     outcome: "מנהלת הצלחת לקוחות ב-Movement Group",
     linkedin: "https://www.linkedin.com/in/noam-oren-836668395/",
@@ -68,6 +72,7 @@ export const testimonials: Testimonial[] = [
     // 3.10.2026: full name and LinkedIn link, no photo.
     quote:
       "פעלתי בשני מישורים במקביל והיה לי קשה לחבר ביניהם ולהסביר בצורה ברורה מה אני באמת מציעה. עזרת לי למצוא את החוט המקשר בין כל מה שאני עושה, לחדד את האסטרטגיה להמשך, ובעיקר להבין איך לתאר את הערך שאני מביאה במדויק. דחפת אותי להעז לתמחר את עצמי לפי מה שאני באמת מאמינה שאני שווה. ויותר מהכול, עזרת לי לחזק את האמון שלי בעצמי.",
+    pullQuote: "דחפת אותי להעז לתמחר את עצמי לפי מה שאני באמת מאמינה שאני שווה.",
     attribution: "מאי מור",
     linkedin: "https://www.linkedin.com/in/may-mor-06721820/",
   },

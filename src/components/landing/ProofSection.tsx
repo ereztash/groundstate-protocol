@@ -14,15 +14,17 @@ import SectionHead from "./SectionHead";
  * testimonial can carry.
  */
 function QuoteCard({ t }: { t: Testimonial }) {
-  const body = t.pullQuote ? (
+  // One format for every card (4.12): the verbatim pull quote, the full text
+  // one click away, the name. A card without a pull quote shows its whole text
+  // in the same type, so a new testimonial can't bring back a second kind of
+  // card; clients.test.ts asks for a pull quote on each anyway.
+  const body = (
     <>
       <p className="font-heading text-xl font-bold leading-relaxed text-foreground">
-        ״{t.pullQuote}״
+        ״{t.pullQuote ?? t.quote}״
       </p>
-      <FullQuote quote={t.quote} more="להמלצה המלאה" less="לסגור" />
+      {t.pullQuote ? <FullQuote quote={t.quote} more="להמלצה המלאה" less="לסגור" /> : null}
     </>
-  ) : (
-    <p className="leading-relaxed text-foreground">{t.quote}</p>
   );
 
   return (
@@ -80,7 +82,8 @@ const ProofSection = () => (
         <div className="ld-plain ld-edge p-6 sm:p-8 lg:px-12">
           <VideoTestimonial />
         </div>
-        <div className="grid items-start gap-6 lg:grid-cols-3 lg:gap-8">
+        {/* Cards in a row share a height (no items-start), names on one line. */}
+        <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
           {testimonials.map((t) => (
             <QuoteCard key={t.attribution} t={t} />
           ))}
