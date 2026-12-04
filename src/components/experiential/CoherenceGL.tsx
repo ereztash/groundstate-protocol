@@ -348,15 +348,16 @@ const CoherenceGL = ({
     const groupRot = { x: 0, y: 0 };
     let align = 0;
     let last = 0;
-    let start = 0;
+    // Accumulated from frame deltas rather than wall-clock, so a pause while
+    // the canvas is off-screen does not jump the wobble phase on return.
+    let elapsed = 0;
     let raf = 0;
     const scratch = new Float32Array(16);
 
     const frame = (now: number) => {
-      if (!start) start = now;
       const delta = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      const elapsed = (now - start) / 1000;
+      elapsed += delta;
 
       // Ease alignment 0→1 over ~2s, easeOutCubic.
       align = Math.min(1, align + delta * 0.5);
@@ -391,10 +392,36 @@ const CoherenceGL = ({
 
       raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+
+    const play = () => {
+      if (raf) return;
+      // Resume with a zero delta, so the time spent paused is not replayed.
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    };
+    const pause = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    play();
+
+    // The loop drew 7 rods every frame for as long as the page stayed open,
+    // also after the visitor scrolled past the figure. It now runs only while
+    // the canvas is near the viewport. Because the rods only align once the
+    // loop runs, a figure first reached by scrolling also aligns in view
+    // instead of having finished off-screen.
+    const visibility =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => (entry.isIntersecting ? play() : pause()),
+            { rootMargin: "200px 0px" },
+          )
+        : null;
+    visibility?.observe(canvas);
 
     return () => {
-      cancelAnimationFrame(raf);
+      pause();
+      visibility?.disconnect();
       observer?.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       gl.deleteBuffer(posBuf);
