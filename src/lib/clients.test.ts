@@ -24,6 +24,12 @@ describe("client testimonials", () => {
     expect(testimonials.length).toBeGreaterThan(0);
   });
 
+  it("gives every testimonial a pull quote, so the home page shows one kind of card", () => {
+    // 4.12: two had none and rendered as small body text beside large pull
+    // quotes; the cards stopped reading as one series.
+    expect(testimonials.filter((t) => !t.pullQuote).map((t) => t.attribution)).toEqual([]);
+  });
+
   for (const t of testimonials) {
     if (!t.pullQuote) continue;
 
