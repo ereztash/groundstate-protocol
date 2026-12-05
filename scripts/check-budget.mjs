@@ -120,11 +120,16 @@ export function evaluate(measured, budgets = BUDGETS) {
  * written alongside. Either way it must not silently join the initial payload,
  * and it must not inflate the file count in the report while contributing no
  * bytes, which is how the label read "4 files" for a two-file payload.
+ *
+ * The landing page's stylesheet is inlined by prerender.mjs as
+ * <style data-href="./assets/index-*.css">. The data-href is matched on
+ * purpose: the bytes still reach every first visit, inside the HTML, so they
+ * stay under the css and initial ceilings.
  */
 export function initialAssets(html) {
   return [
     ...new Set(
-      [...html.matchAll(/(?:src|href)="([^"]*assets\/[^"]+\.(?:js|css))"/g)]
+      [...html.matchAll(/(?:src|href|data-href)="([^"]*assets\/[^"]+\.(?:js|css))"/g)]
         .map((m) => m[1])
         .filter((u) => !/^(https?:)?\/\//.test(u))
         .map((u) => u.replace(/^\.?\//, ""))

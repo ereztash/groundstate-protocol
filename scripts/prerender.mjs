@@ -66,6 +66,31 @@ const ROUTES = [
 const RAW_BASE = process.env.VITE_BASE_PATH || "/";
 const BASE = RAW_BASE === "/" ? "" : "/" + RAW_BASE.replace(/^\/+|\/+$/g, "");
 
+// The landing page gets its stylesheet inline, 2026-12-06. As a <link> it was
+// the one request Lighthouse found blocking the first paint (15.7 kB, an
+// estimated 450 ms on its slow-mobile profile): the browser could not paint the
+// prerendered HTML it already had until a second round trip fetched the sheet.
+// Only "/" is inlined. It is where nearly every visit starts, and the app is a
+// SPA, so a visitor who goes on from there never requests the sheet. Other
+// routes keep the link, and with it the browser cache across first visits.
+// The <style> keeps the file name in data-href so check-budget still weighs
+// the sheet against the css and initial ceilings, instead of reporting a
+// 15 kB drop that no visitor gets. The file stays in dist for the other routes.
+function inlineMainStylesheet(html) {
+  const link = html.match(/<link rel="stylesheet"[^>]*href="([^"]*assets\/(index-[\w-]+\.css))"[^>]*>/);
+  if (!link) {
+    throw new Error("prerender: no main stylesheet <link> on / to inline");
+  }
+  const [tag, href, file] = link;
+  // A relative-base build writes font URLs relative to assets/ ("../fonts/").
+  // From a page at the mount root they must be "./fonts/". An absolute-base
+  // build writes "/fonts/..." and is left alone.
+  const css = readFileSync(join(DIST, "assets", file), "utf8")
+    .replace(/url\(\.\.\//g, "url(./")
+    .replace(/<\/style/gi, "<\\/style");
+  return html.replace(tag, () => `<style data-href="${href}">${css}</style>`);
+}
+
 // Nodes of the landing page's @graph that hold on every route. The rest
 // (Service with its offers, Review, VideoObject, FAQPage) describe content only
 // the landing page renders.
@@ -295,6 +320,8 @@ for (const [route, html] of Object.entries(pages)) {
       (_m, attr) => `${attr}${prefix}`,
     );
   }
+
+  if (route === "/") out = inlineMainStylesheet(out);
 
   writeFileSync(outPath, out);
   console.log(`prerender: wrote ${outPath.replace(DIST, "dist")}`);

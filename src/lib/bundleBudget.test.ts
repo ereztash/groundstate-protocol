@@ -28,6 +28,16 @@ describe("initialAssets", () => {
     expect(initialAssets(html)).toEqual(["assets/index-abc.css", "assets/index-def.js"]);
   });
 
+  it("still counts the landing page's stylesheet after prerender inlines it", () => {
+    // The sheet ships inside the HTML now, not as a request. Dropping it from
+    // the count would report a 15 kB saving that no first visit gets.
+    const html = `
+      <style data-href="./assets/index-abc.css">body{margin:0}</style>
+      <script type="module" src="./assets/index-def.js"></script>
+    `;
+    expect(initialAssets(html)).toEqual(["assets/index-abc.css", "assets/index-def.js"]);
+  });
+
   it("drops absolute loopback URLs left by the prerender capture server", () => {
     // The exact shape that shipped: modulepreload hrefs pointing at the
     // throwaway server the prerender ran on. Counting them inflated the file
