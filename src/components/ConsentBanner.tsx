@@ -27,6 +27,14 @@ const COPY = {
   ],
 } as const;
 
+// While the banner is up it covers the bottom of the viewport. Telling the
+// browser so keeps a keyboard user's next focus in the part they can see
+// (WCAG 2.2 2.4.11; measured 5.12: 9 links hidden under it on the home page at
+// 390px and 3 at 1440px, none with this). Cleared when the banner closes.
+const keepFocusClear = (el: HTMLDivElement | null) => {
+  document.documentElement.style.scrollPaddingBottom = el ? `${el.offsetHeight}px` : "";
+};
+
 /**
  * Privacy-by-default consent gate. Analytics + session recording (GA4,
  * Microsoft Clarity) do NOT load until the visitor accepts here — on
@@ -83,6 +91,7 @@ const ConsentBanner = () => {
 
   return (
     <div
+      ref={keepFocusClear}
       dir={en ? "ltr" : "rtl"}
       lang={en ? "en" : "he"}
       role="region"
