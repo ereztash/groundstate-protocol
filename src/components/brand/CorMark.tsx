@@ -35,9 +35,13 @@ const Glyph = () => (
   </>
 );
 
-export const CorMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 64 24" className={className} aria-hidden="true" focusable="false">
-    <Glyph />
+// `point` draws the mark reduced to its copper point, for a bar too narrow for
+// the strokes (the header under 390px): the point stays in the frame. The box
+// ends at the point's right edge, the side that faces the name in RTL, so the
+// point sits with the name and not halfway to the next item.
+export const CorMark = ({ className, point }: { className?: string; point?: boolean }) => (
+  <svg viewBox={point ? "-3.5 0 15 24" : "0 0 64 24"} className={className} aria-hidden="true" focusable="false">
+    {point ? <circle cx={7} cy={12} r={4.4} fill="hsl(var(--signal))" /> : <Glyph />}
   </svg>
 );
 

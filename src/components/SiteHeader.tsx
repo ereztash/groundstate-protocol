@@ -123,7 +123,11 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
   };
 
   return (
+    // Keyboard focus on a link in the bar brings the bar back: on a phone it
+    // has slid away on scroll down, and the focused link sat off-screen
+    // (measured 5.12: 18 tab stops on five pages at 390, 0 with this).
     <header
+      onFocus={() => setHidden(false)}
       className={`fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/95 backdrop-blur-md transition-transform duration-[320ms] ${
         hidden && !open ? "-translate-y-full" : ""
       }`}
@@ -132,13 +136,22 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
         dir={lang === "en" ? "ltr" : "rtl"}
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-6"
       >
+        {/* Under 390px the name, its mark and the CTA need 340px and the bar has
+            320 (at 360) to 335 (at 375): the name broke into "COR-" over "SYS"
+            and the CTA into two lines (measured 5.12). There the mark gives up
+            its strokes and keeps the copper point: hiding it whole left four
+            pages with no copper on the first screen at 360. The English CTA is
+            shorter and the whole mark fits there, so it stays. */}
         <Link
           to={t.homeTo}
-          className="flex items-center gap-2.5 font-heading text-lg font-black tracking-tight text-foreground outline-none"
+          className={`flex items-center gap-2.5 whitespace-nowrap font-heading text-lg font-black tracking-tight text-foreground outline-none ${
+            lang === "en" ? "" : "max-[389px]:gap-1"
+          }`}
           aria-label={t.home}
         >
           COR-SYS
-          <CorMark className="h-4 w-[43px]" />
+          <CorMark className={`h-4 w-[43px] ${lang === "en" ? "" : "max-[389px]:hidden"}`} />
+          {lang !== "en" && <CorMark point className="hidden h-4 w-2.5 max-[389px]:block" />}
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

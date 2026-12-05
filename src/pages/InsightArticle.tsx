@@ -186,7 +186,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
           <div className="hairline my-8" />
 
           <div
-            className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary"
+            className="prose prose-lg max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </Reveal>

@@ -37,6 +37,16 @@ const CoherenceField = ({
   variant?: "light" | "dark";
 }) => {
   const reduced = useReducedMotion();
+  // The hook starts false and flips after mount, so with only the hook the
+  // scatter-to-align motion was already running at full length when it flipped
+  // (measured 5.12: five dots still glided up to 250px under reduced motion).
+  // The transition is read straight from the setting. It is not written into
+  // the markup, so the prerendered HTML and hydration are unchanged.
+  const still =
+    reduced ||
+    (typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   // Copper is the aligned direction in both variants. The other vectors are
   // teal on light, cream on dark (so they read against charcoal).
   const baseColor = variant === "dark" ? "hsl(var(--background))" : "hsl(var(--primary))";
@@ -61,7 +71,7 @@ const CoherenceField = ({
           strokeLinecap="round"
           initial={{ opacity: reduced ? 0.45 : 0 }}
           animate={{ opacity: 0.45 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.8, delay: 1.05 }}
+          transition={still ? { duration: 0 } : { duration: 0.8, delay: 1.05 }}
         />
 
         {VECTORS.map((v, i) => {
@@ -70,7 +80,7 @@ const CoherenceField = ({
           const scattered = { x2: v.sx, y2: v.sy };
           const dotAligned = { cx: HEAD_X, cy: v.y };
           const dotScattered = { cx: v.sx, cy: v.sy };
-          const transition = reduced
+          const transition = still
             ? { duration: 0 }
             : { duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE_OUT };
 
