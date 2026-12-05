@@ -767,8 +767,10 @@ const BidulEn = () => {
 
       <main id="bidul-main" dir="ltr">
         {/* First screen: who is asking, what it is, for whom and how long,
-            and the one step. */}
+            and the one step. id="hero" holds the consent banner back until
+            this screen has scrolled away, as on the Hebrew page. */}
         <section
+          id="hero"
           aria-labelledby="bidul-title"
           className="bd-noprint relative pt-24 pb-14 md:pt-32 md:pb-20"
         >

@@ -845,8 +845,11 @@ const Bidul = () => {
 
       <main id="bidul-main" dir="rtl">
         {/* First screen: who is asking, what it is, for whom and how long,
-            and the one step. Light, with his face in it on a phone too. */}
+            and the one step. Light, with his face in it on a phone too.
+            id="hero" holds the consent banner back until this screen has
+            scrolled away (5.12: on 360x740 and 375x667 it covered the button). */}
         <section
+          id="hero"
           aria-labelledby="bidul-title"
           className="bd-noprint relative pt-24 pb-14 md:pt-32 md:pb-20"
         >

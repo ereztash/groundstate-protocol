@@ -1,6 +1,5 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { trackCtaClick } from "@/lib/analytics";
-import { getConsent } from "@/lib/consent";
 import { useOptionalDiagnosticForm } from "./DiagnosticFormProvider";
 import { whatsappUrl, type Lang } from "@/lib/contact";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
@@ -13,8 +12,10 @@ const SQUARE =
  * Phone-only bar that carries the CTA once the hero's has scrolled away.
  *
  * Shown between the hero and the booking block: it has no job while either
- * CTA is already on screen, and it would sit on top of the calendar. It also
- * waits for the consent banner, which occupies the same strip.
+ * CTA is already on screen, and it would sit on top of the calendar. While the
+ * consent banner is open the bar sits right above it (--consent-h, set by the
+ * banner). Until 5.12 it waited for an answer instead, so a visitor who
+ * ignored the banner never saw the ask at all.
  *
  * The dwell-phase copy that used to rotate the label by time on page is gone.
  * One label, the same one the hero uses, so the button a reader meets at the
@@ -44,13 +45,8 @@ const StickyMobileCTA = ({ lang = "he" }: { lang?: Lang }) => {
   const form = useOptionalDiagnosticForm();
   const [pastHero, setPastHero] = useState(false);
   const [atBook, setAtBook] = useState(false);
-  const [consentPending, setConsentPending] = useState(true);
 
   useEffect(() => {
-    setConsentPending(getConsent() === null);
-    const onConsent = () => setConsentPending(false);
-    window.addEventListener("cor:consent-decided", onConsent);
-
     const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.7);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -65,13 +61,12 @@ const StickyMobileCTA = ({ lang = "he" }: { lang?: Lang }) => {
     }
 
     return () => {
-      window.removeEventListener("cor:consent-decided", onConsent);
       window.removeEventListener("scroll", onScroll);
       io?.disconnect();
     };
   }, []);
 
-  const visible = pastHero && !atBook && !consentPending;
+  const visible = pastHero && !atBook;
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     trackCtaClick(lang === "en" ? "en_sticky_mobile" : "sticky_mobile");
@@ -86,7 +81,7 @@ const StickyMobileCTA = ({ lang = "he" }: { lang?: Lang }) => {
       dir={lang === "en" ? "ltr" : "rtl"}
       aria-hidden={!visible}
       data-shown={visible ? "" : undefined}
-      className="ld-sticky fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+      className="ld-sticky fixed inset-x-0 bottom-[var(--consent-h,0px)] z-50 border-t border-border bg-background/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
     >
       {/* WhatsApp sits beside the booking button (2026-10-01): on a phone
           this bar is where the floating WhatsApp button would go, so the two

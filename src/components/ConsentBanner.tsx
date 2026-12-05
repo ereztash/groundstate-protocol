@@ -50,31 +50,54 @@ const ConsentBanner = () => {
   useEffect(() => {
     if (getConsent() !== null) return;
 
-    const hero = document.getElementById("hero");
-    // Routes without a hero (about, insights, privacy) have nothing above the
-    // fold for the banner to bury — ask straight away.
-    if (!hero) {
-      setShow(true);
-      return;
-    }
+    let observer: IntersectionObserver | undefined;
+    let timer: number | undefined;
+    let tries = 0;
 
-    // The hero's primary CTA sits ~570px down the page. A bottom-anchored
-    // banner is ~150px tall, so on a 667px viewport (iPhone SE/8, and laptops
-    // once browser chrome is subtracted) it covers that button outright on the
-    // very first visit. Hold the banner back until the hero has scrolled out of
-    // view: nothing tracks before consent either way, so deferring the ask
-    // costs no privacy and keeps the one conversion element unobstructed.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) return;
-        setShow(true);
-        observer.disconnect();
-      },
-      { threshold: 0 },
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
+    const look = () => {
+      const hero = document.getElementById("hero");
+      if (!hero) {
+        // Routes without a hero (about, insights, privacy) have nothing above
+        // the fold for the banner to bury, so ask straight away. But a lazy
+        // page (the five-questions page, /en) has not rendered yet when this
+        // first runs, so wait for its <main> before deciding there is no hero
+        // (5.12: on /bidul the banner covered the button for that reason).
+        if (document.querySelector("main") || ++tries > 20) setShow(true);
+        else timer = window.setTimeout(look, 100);
+        return;
+      }
+
+      // The hero's primary CTA sits ~570px down the page. A bottom-anchored
+      // banner is ~150px tall, so on a 667px viewport (iPhone SE/8, and laptops
+      // once browser chrome is subtracted) it covers that button outright on the
+      // very first visit. Hold the banner back until the hero has scrolled out of
+      // view: nothing tracks before consent either way, so deferring the ask
+      // costs no privacy and keeps the one conversion element unobstructed.
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) return;
+          setShow(true);
+          observer?.disconnect();
+        },
+        { threshold: 0 },
+      );
+      observer.observe(hero);
+    };
+    look();
+
+    return () => {
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, []);
+
+  // The phone's sticky bar no longer waits for an answer here (5.12): whoever
+  // ignored the banner never saw the ask. It sits on top of the banner instead,
+  // raised by the banner's height, and drops back to the bottom once it closes.
+  useEffect(() => {
+    const el = show ? document.getElementById("consent-banner") : null;
+    document.documentElement.style.setProperty("--consent-h", el ? `${el.offsetHeight}px` : "0px");
+  }, [show]);
 
   const decide = (granted: boolean) => {
     setConsent(granted ? "granted" : "denied");
@@ -83,7 +106,7 @@ const ConsentBanner = () => {
       initClarity();
     }
     setShow(false);
-    // Let the sticky mobile CTA (which shares bottom-0) know it can appear now.
+    // The floating WhatsApp button waits for this before it appears.
     window.dispatchEvent(new Event("cor:consent-decided"));
   };
 
@@ -96,6 +119,7 @@ const ConsentBanner = () => {
       lang={en ? "en" : "he"}
       role="region"
       aria-label={region}
+      id="consent-banner"
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
