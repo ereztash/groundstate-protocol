@@ -1,12 +1,13 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ConsentBanner from "./ConsentBanner";
 
-// No #hero in these renders, so the banner asks straight away.
+// A rendered page (<main>) with no #hero, so the banner asks straight away.
 const renderAt = (path: string) =>
   render(
     <MemoryRouter initialEntries={[path]}>
+      <main />
       <ConsentBanner />
     </MemoryRouter>
   );
@@ -35,6 +36,26 @@ describe("ConsentBanner speaks the page's language", () => {
       expect(screen.getByRole("button", { name: "אישור" })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "מדיניות הפרטיות" }).getAttribute("href")).toBe("/privacy");
       unmount();
+    }
+  });
+
+  it("waits for a lazy page to render before deciding it has no hero", () => {
+    // 5.12: /bidul loads lazily, so at first there was no #hero to wait for,
+    // and the banner covered the page's button on short phones.
+    vi.useFakeTimers();
+    try {
+      render(
+        <MemoryRouter initialEntries={["/bidul"]}>
+          <ConsentBanner />
+        </MemoryRouter>
+      );
+      expect(screen.queryByRole("region")).toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(2200);
+      });
+      expect(screen.getByRole("region", { name: "הסכמה לשימוש בכלי ניתוח" })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
     }
   });
 
