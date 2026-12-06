@@ -18,48 +18,18 @@
  * default Playwright download isn't present, e.g. in this sandbox).
  */
 import { createServer } from "node:http";
-import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { prerenderRoutes, buildSitemap } from "./sitePages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 
-// Insight articles are markdown files in content/insights — one static page each.
-const INSIGHTS_DIR = join(ROOT, "content", "insights");
-const insightRoutes = existsSync(INSIGHTS_DIR)
-  ? readdirSync(INSIGHTS_DIR)
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => `/insights/${f.replace(/\.md$/, "")}`)
-  : [];
-
-// English versions (2.12) live under the Hebrew slugs in content/en/insights.
-const INSIGHTS_EN_DIR = join(ROOT, "content", "en", "insights");
-const insightEnRoutes = existsSync(INSIGHTS_EN_DIR)
-  ? readdirSync(INSIGHTS_EN_DIR)
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => `/en/insights/${f.replace(/\.md$/, "")}`)
-  : [];
-
-const ROUTES = [
-  "/",
-  "/en",
-  "/en/insights",
-  ...insightEnRoutes,
-  "/en/about",
-  "/en/privacy",
-  "/en/accessibility",
-  "/en/protocol",
-  "/en/bidul",
-  "/protocol",
-  "/insights",
-  ...insightRoutes,
-  "/about",
-  "/bidul",
-  "/privacy",
-  "/accessibility",
-];
+// Every listed page in src/data/sitePages.json, plus one page per article in
+// the folders it names (content/insights, content/en/insights).
+const ROUTES = prerenderRoutes(ROOT);
 
 // The deploy base (must match the base vite built with). "/" (root) → no prefix;
 // "/groundstate-protocol/" (Pages project site) → "/groundstate-protocol".
@@ -299,5 +269,10 @@ for (const [route, html] of Object.entries(pages)) {
   writeFileSync(outPath, out);
   console.log(`prerender: wrote ${outPath.replace(DIST, "dist")}`);
 }
+
+// The sitemap comes from the same list, so a page cannot be prerendered and
+// missing from it, or the other way round. It replaces public/sitemap.xml.
+writeFileSync(join(DIST, "sitemap.xml"), buildSitemap(ROOT));
+console.log("prerender: wrote dist/sitemap.xml");
 
 console.log(`prerender: done (${ROUTES.length} routes, base "${BASE || "/"}").`);
