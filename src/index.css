@@ -8,7 +8,13 @@
    (space 239 units in both) and is preloaded. From the Latin file, which is
    not, the space waited for 44 kB, and the fallback space is 2.6px wider at
    headline size: the hero headline and the quote beside it wrapped an extra
-   line, then pulled back up (desktop CLS 0.157, Lighthouse 2.10). */
+   line, then pulled back up (desktop CLS 0.157, Lighthouse 2.10).
+   A second change (2026-12-06): the shekel sign, U+20AA, is taken out of both
+   latin-ext ranges. Google lists it in the Hebrew and the latin-ext files, and
+   with overlapping ranges the face declared later wins, so every price on the
+   page fetched two latin-ext files (Frank Ruhl 21 kB, Heebo 15 kB) for that
+   one glyph, and no other character on the site falls in their ranges. The
+   Hebrew files carry the same glyph (same advance in both files). */
 @font-face {
   font-family: 'Frank Ruhl Libre';
   font-style: normal;
@@ -23,7 +29,7 @@
   font-weight: 400 900;
   font-display: swap;
   src: url('/fonts/frank-ruhl-libre-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20A9, U+20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Frank Ruhl Libre';
@@ -63,7 +69,7 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('/fonts/heebo-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20A9, U+20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Heebo';

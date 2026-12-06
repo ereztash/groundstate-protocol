@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, type ComponentType } from "react";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -109,52 +108,50 @@ const lazyRoute = <P extends object>(Page: ComponentType<P>, props?: P) => (
 
 const App = () => (
   <ErrorBoundary>
-    <TooltipProvider>
-      {/* basename is derived from the bundle URL (see routerBasename above),
-          so routes resolve correctly whether the app is served from "/" or a
-          subpath like /groundstate-protocol/ on GitHub Pages. */}
-      <BrowserRouter basename={routerBasename}>
-        <ScrollToTop />
-        <CountPage />
-        {/* Each lazy route carries its own Suspense boundary; the landing page
-            has none above it. That is what lets main.tsx hydrate the
-            prerendered landing page: hydration expects ReactDOMServer's
-            <!--$--> markers around every boundary it passes through, and a
-            browser snapshot has none, so one shared boundary here made every
-            hydration fail (React #418) and re-render the page from scratch. */}
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/en" element={lazyRoute(LandingEn)} />
-          <Route path="/en/insights" element={lazyRoute(InsightsIndexEn)} />
-          <Route path="/en/insights/:slug" element={lazyRoute(InsightArticleEn)} />
-          <Route path="/en/protocol" element={lazyRoute(Methodology, { lang: "en" })} />
-          <Route path="/en/about" element={lazyRoute(About, { lang: "en" })} />
-          <Route path="/en/privacy" element={lazyRoute(Privacy, { lang: "en" })} />
-          <Route path="/en/accessibility" element={lazyRoute(Accessibility, { lang: "en" })} />
-          <Route path="/en/bidul" element={lazyRoute(BidulEn)} />
-          <Route path="/protocol" element={lazyRoute(Methodology)} />
-          <Route path="/insights" element={lazyRoute(InsightsIndex)} />
-          <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />
-          <Route path="/about" element={lazyRoute(About)} />
-          <Route path="/bidul" element={lazyRoute(Bidul)} />
-          <Route path="/privacy" element={lazyRoute(Privacy)} />
-          <Route path="/accessibility" element={lazyRoute(Accessibility)} />
-          {CASE_INTAKE_ENABLED && CaseIntake && (
-            <Route path="/case-intake" element={lazyRoute(CaseIntake)} />
-          )}
-          {CASE_INTAKE_ENABLED && GuaranteeReview && (
-            <Route path="/guarantee-review" element={lazyRoute(GuaranteeReview)} />
-          )}
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={lazyRoute(NotFound)} />
-        </Routes>
-        {/* Privacy-by-default consent gate. Lives inside BrowserRouter
-            because it links to /privacy. Shows once (until a choice is
-            stored), then inits analytics + Clarity only on accept. */}
-        <ConsentBanner />
-        <WhatsAppFloat />
-      </BrowserRouter>
-    </TooltipProvider>
+    {/* basename is derived from the bundle URL (see routerBasename above),
+        so routes resolve correctly whether the app is served from "/" or a
+        subpath like /groundstate-protocol/ on GitHub Pages. */}
+    <BrowserRouter basename={routerBasename}>
+      <ScrollToTop />
+      <CountPage />
+      {/* Each lazy route carries its own Suspense boundary; the landing page
+          has none above it. That is what lets main.tsx hydrate the
+          prerendered landing page: hydration expects ReactDOMServer's
+          <!--$--> markers around every boundary it passes through, and a
+          browser snapshot has none, so one shared boundary here made every
+          hydration fail (React #418) and re-render the page from scratch. */}
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/en" element={lazyRoute(LandingEn)} />
+        <Route path="/en/insights" element={lazyRoute(InsightsIndexEn)} />
+        <Route path="/en/insights/:slug" element={lazyRoute(InsightArticleEn)} />
+        <Route path="/en/protocol" element={lazyRoute(Methodology, { lang: "en" })} />
+        <Route path="/en/about" element={lazyRoute(About, { lang: "en" })} />
+        <Route path="/en/privacy" element={lazyRoute(Privacy, { lang: "en" })} />
+        <Route path="/en/accessibility" element={lazyRoute(Accessibility, { lang: "en" })} />
+        <Route path="/en/bidul" element={lazyRoute(BidulEn)} />
+        <Route path="/protocol" element={lazyRoute(Methodology)} />
+        <Route path="/insights" element={lazyRoute(InsightsIndex)} />
+        <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />
+        <Route path="/about" element={lazyRoute(About)} />
+        <Route path="/bidul" element={lazyRoute(Bidul)} />
+        <Route path="/privacy" element={lazyRoute(Privacy)} />
+        <Route path="/accessibility" element={lazyRoute(Accessibility)} />
+        {CASE_INTAKE_ENABLED && CaseIntake && (
+          <Route path="/case-intake" element={lazyRoute(CaseIntake)} />
+        )}
+        {CASE_INTAKE_ENABLED && GuaranteeReview && (
+          <Route path="/guarantee-review" element={lazyRoute(GuaranteeReview)} />
+        )}
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={lazyRoute(NotFound)} />
+      </Routes>
+      {/* Privacy-by-default consent gate. Lives inside BrowserRouter
+          because it links to /privacy. Shows once (until a choice is
+          stored), then inits analytics + Clarity only on accept. */}
+      <ConsentBanner />
+      <WhatsAppFloat />
+    </BrowserRouter>
   </ErrorBoundary>
 );
 

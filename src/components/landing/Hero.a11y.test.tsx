@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { MemoryRouter } from "react-router-dom";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import Hero from "./Hero";
 import { DiagnosticFormProvider } from "./DiagnosticFormProvider";
 
@@ -11,11 +10,9 @@ import { DiagnosticFormProvider } from "./DiagnosticFormProvider";
 const renderHero = () =>
   render(
     <MemoryRouter>
-      <TooltipProvider>
-        <DiagnosticFormProvider>
-          <Hero />
-        </DiagnosticFormProvider>
-      </TooltipProvider>
+      <DiagnosticFormProvider>
+        <Hero />
+      </DiagnosticFormProvider>
     </MemoryRouter>
   );
 
