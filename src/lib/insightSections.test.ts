@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-import { marked } from "marked";
 import { insights } from "@/lib/insightsHe";
 import { insightsEn } from "@/lib/insightsEn";
 import { insightSections } from "@/data/insightSections";
@@ -74,17 +73,17 @@ describe("/insights sections", () => {
 
 describe("the clients article opens on the reader's case", () => {
   const a = insights.find((i) => i.slug === "how-to-get-clients-after-going-freelance")!;
-  const html = marked.parse(a.body, { async: false }) as string;
+  const html = a.html;
 
   it("asks first, then gives three cases a step each", () => {
-    const first = a.body.split(/\r?\n\r?\n/)[0];
+    const first = html.match(/^<p>([\s\S]*?)<\/p>/)?.[1];
     expect(first).toBe("חשבו על הפעם האחרונה שניסיתם להגיע ללקוח שמתאים לכם. מה קרה בפועל?");
     for (const said of [
       "עוד לא הגעתי לשיחה עם מישהו מתאים.",
       "מגיעות אליי פניות, אבל הן לא מהסוג שאני רוצה.",
       "ברור לי למי לפנות, אבל קשה לי להסביר מה ההצעה שלי.",
     ]) {
-      expect(a.body).toContain(said);
+      expect(html).toContain(said);
     }
   });
 

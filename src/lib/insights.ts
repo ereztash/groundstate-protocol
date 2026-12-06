@@ -27,8 +27,11 @@ export type Insight = {
    */
   section?: string;
   order?: number;
-  /** Raw markdown body (frontmatter stripped). */
-  body: string;
+  /**
+   * The body as HTML. The file is markdown; articleHtml.ts renders it when the
+   * site is built (6.12), so the page does not carry a markdown library.
+   */
+  html: string;
   /**
    * The page's closing step. Unset: the site's call box. "sentence": a door
    * page (2026-11-23), which opens on the reader's problem and closes on one
@@ -105,7 +108,7 @@ export function load(files: Record<string, string>): Insight[] {
         updated: data.updated || undefined,
         section: data.section || undefined,
         order: data.order ? Number(data.order) : undefined,
-        body,
+        html: body,
         step: data.step === "sentence" ? ("sentence" as const) : undefined,
         listed: data.listed !== "no",
       };
