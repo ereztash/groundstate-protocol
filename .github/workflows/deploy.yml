@@ -29,6 +29,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # Full history: the sitemap's <lastmod> for each article is the date
+          # of the last commit that touched its file (scripts/sitePages.mjs).
+          # A shallow clone would stamp every article with today's date.
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

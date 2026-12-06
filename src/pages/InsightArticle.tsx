@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import { marked } from "marked";
 import { Reveal } from "@/components/landing/Reveal";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -61,8 +60,9 @@ const T = {
 
 /**
  * /insights/:slug, and /en/insights/:slug with `lang="en"` (2.12). The
- * markdown body is rendered to HTML (marked) inside a Tailwind `prose`
- * container styled to the brand. Per-article <title>/description/canonical
+ * body arrives as HTML, rendered from the markdown when the site is built
+ * (articleHtml.ts, 6.12), inside a Tailwind `prose` container styled to the
+ * brand. Per-article <title>/description/canonical
  * come from useDocumentMeta, and an Article JSON-LD block is rendered inline so
  * the prerenderer bakes it into the static HTML for search + AI engines. An
  * article that exists in both languages carries hreflang links to both, and
@@ -102,8 +102,6 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
       </div>
     );
   }
-
-  const html = marked.parse(article.body, { async: false }) as string;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -187,7 +185,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
 
           <div
             className="prose prose-lg max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary"
-            dangerouslySetInnerHTML={{ __html: html }}
+            dangerouslySetInnerHTML={{ __html: article.html }}
           />
         </Reveal>
 

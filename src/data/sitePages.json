@@ -1,0 +1,32 @@
+{
+  "site": "https://corsys.co.il",
+  "pages": [
+    { "path": "/", "changefreq": "weekly", "priority": "1.0" },
+    { "path": "/protocol", "changefreq": "monthly", "priority": "0.8" },
+    {
+      "path": "/insights",
+      "changefreq": "weekly",
+      "priority": "0.7",
+      "articles": { "dir": "content/insights", "changefreq": "monthly", "priority": "0.7", "priorityOutsideSections": "0.6" }
+    },
+    { "path": "/bidul", "lastmod": "2026-11-25", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/about", "changefreq": "monthly", "priority": "0.7" },
+    { "path": "/privacy", "changefreq": "yearly", "priority": "0.3" },
+    { "path": "/accessibility", "changefreq": "yearly", "priority": "0.3" },
+    { "path": "/en", "changefreq": "monthly", "priority": "0.6" },
+    {
+      "path": "/en/insights",
+      "lastmod": "2026-12-03",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "articles": { "dir": "content/en/insights", "changefreq": "monthly", "priority": "0.6", "priorityOutsideSections": "0.4" }
+    },
+    { "path": "/en/protocol", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.7" },
+    { "path": "/en/about", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.5" },
+    { "path": "/en/privacy", "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2" },
+    { "path": "/en/accessibility", "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2" },
+    { "path": "/en/bidul", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/case-intake", "listed": false },
+    { "path": "/guarantee-review", "listed": false }
+  ]
+}
