@@ -100,10 +100,19 @@ per-route `<head>` tags. Asset paths are rewritten per route depth, because a
 page at `/insights/<slug>/` resolves a relative `./assets/index.js` against its
 own directory.
 
-Eleven routes: `/`, `/protocol`, `/insights`, one page per article in
-`content/insights/`, `/about`, `/privacy`, `/accessibility`. Article routes are discovered from
-the filesystem, so adding a markdown file is enough. The one manual step is
-adding the URL to `public/sitemap.xml`.
+The pages are listed once, in `src/data/sitePages.json` (6.12). The prerender's
+routes and `sitemap.xml` are both derived from it by `scripts/sitePages.mjs`,
+and the prerender writes the sitemap into `dist/`. A page with `articles` gets
+one more page per markdown file in its folder, so a new article is just the
+file; its `<lastmod>` is the date of the last commit that touched it, which is
+why the deploy checks out the full history. A new page is one entry in the
+JSON plus its `<Route>` in `src/App.tsx`; `src/lib/sitePages.test.ts` fails
+when the two disagree. `"listed": false` keeps a page routed but out of the
+prerender and the sitemap.
+
+The articles' markdown is rendered to HTML at build time by `articleHtml.ts`
+(a Vite plugin, also loaded by `vitest.config.ts`), so the article page does
+not ship a markdown library.
 
 `src/hooks/useDocumentMeta.ts` is the runtime half of the same job, for
 in-app navigation. It restores the previous tags on unmount, which matters more
@@ -137,7 +146,8 @@ docs/                 Not built. Strategy notes, the site audit, and case
                       records that are not cleared for publication.
 e2e/                  Playwright: prerender output, bundle contents, smoke,
                       Core Web Vitals.
-public/               Static assets, sitemap.xml, robots.txt, llms.txt.
+public/               Static assets, robots.txt, llms.txt. The sitemap is built
+                      from src/data/sitePages.json.
 scripts/              prerender.mjs and check-budget.mjs run in CI. The rest
                       are one-off tools: A/B power simulation, OG image
                       generation, a dash stripper.
