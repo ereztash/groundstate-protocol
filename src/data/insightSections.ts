@@ -79,4 +79,20 @@ export const insightSections: InsightSection[] = [
       to: STAGES,
     },
   },
+  // 8.12: the documents themselves, one page per thing people search for by
+  // name ("דוגמה להצעת מחיר" first, the largest search near the sprint). Last,
+  // so the four questions keep the order of the sprint's stages; an existing
+  // article that already is such a document moves here rather than being
+  // written twice.
+  {
+    id: "howto",
+    question: "איך זה נראה בפועל?",
+    title: "ככה עושים: דוגמאות מלאות",
+    subtitle: "מסמכים שלמים, כמו שהם נשלחים ללקוח, עם הסבר קצר לכל חלק.",
+    more: {
+      question: "רוצים לבנות את שלכם על לקוח אמיתי?",
+      label: "לארבעת שלבי הליווי",
+      to: STAGES,
+    },
+  },
 ];

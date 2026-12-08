@@ -11,7 +11,7 @@ import { ArrowLeft } from "lucide-react";
 
 /**
  * /insights — the article library, in four open sections by the reader's
- * question (28.11), one under the other, with a row of plain anchor links
+ * question (28.11), then the full examples (8.12), one under the other, with a row of plain anchor links
  * under the intro. Each article card links to its own prerendered page. An
  * article joins a section from its frontmatter; see data/insightSections.ts.
  */

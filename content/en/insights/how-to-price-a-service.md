@@ -3,6 +3,7 @@ title: How to price your services as a freelancer, and write a price quote
 description: A guide for freelancers who want to price a service from the receipts and proposals they already have. The difference between hourly, project and value-based pricing, how to work out a minimum, and how to write a price quote, with one example in numbers.
 subtitle: Your next price is already written in your receipts, and in the proposals that did not close
 date: 2026-12-02
+updated: 2026-12-08
 section: pricing
 order: 1
 step: sentence
@@ -106,6 +107,8 @@ In the example above, the proposal could look like this:
 - **How we will know it worked:** today two inquiries come in a month. We count again at the end of the third month.
 
 The fifth question is the easiest to skip, because the second measurement only comes at the end. And it is what shows both sides whether the work succeeded.
+
+A full proposal built this way, as it is sent and with a note on each part, is in [A price quote example for freelancers](../price-quote-example/).
 
 ## What do you say when the client says it is expensive?
 
