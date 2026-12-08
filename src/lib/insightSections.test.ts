@@ -19,11 +19,12 @@ const inSection = (id: string) =>
     .map((a) => a.slug);
 
 describe("/insights sections", () => {
-  it("are the four questions, in this order", () => {
-    expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach"]);
+  it("are the four questions, in this order, then the full examples", () => {
+    // 8.12: "howto" holds the documents themselves, after the sprint's four stages.
+    expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach", "howto"]);
   });
 
-  it("list the ten articles, each once, in the order chosen", () => {
+  it("list the eleven articles, each once, in the order chosen", () => {
     expect(inSection("bidul")).toEqual([
       "what-is-business-differentiation",
       "why-you-cannot-diagnose-yourself",
@@ -42,6 +43,8 @@ describe("/insights sections", () => {
       "why-you-charge-less-than-your-value",
     ]);
     expect(inSection("outreach")).toEqual(["how-to-get-clients-after-going-freelance"]);
+    // 8.12: the first full example, titled with the phrase people search for.
+    expect(inSection("howto")).toEqual(["price-quote-example"]);
   });
 
   it("name only sections that exist, with no two articles in one place", () => {
@@ -66,7 +69,8 @@ describe("/insights sections", () => {
     for (const s of insightSections) {
       expect(s.more?.to.startsWith("/")).toBe(true);
     }
-    expect(insightSections.filter((s) => s.more?.to === "/protocol/#stages-title")).toHaveLength(3);
+    // offer, pricing, outreach, and (8.12) the full examples.
+    expect(insightSections.filter((s) => s.more?.to === "/protocol/#stages-title")).toHaveLength(4);
     expect(insightSections[0].more?.to).toBe("/bidul/");
   });
 });

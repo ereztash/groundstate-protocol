@@ -12,7 +12,8 @@ import { ArrowRight } from "lucide-react";
 /**
  * /en/insights, the English articles (2.12). Since 3.12 every listed Hebrew
  * article but one has an English version, so the page takes the Hebrew
- * library's shape: four open sections by the reader's question (28.11), with
+ * library's shape: four open sections by the reader's question (28.11), and
+ * the full examples after them (8.12), with
  * a row of anchor links under the intro. The one left in Hebrew is a client's
  * case, whose consent covers the Hebrew page.
  */

@@ -1,0 +1,95 @@
+---
+title: A price quote example for freelancers, and why each part is written that way
+description: One full price quote, from a marketing consultant to a small studio, as it is sent. What came up in the call, what you do and what you get, one amount, the first amount with a date, what is not included, and how you will know at the end that it worked. After it, a short note on each part.
+subtitle: One full proposal, from the first line to the day you start
+date: 2026-12-08
+section: howto
+order: 1
+step: sentence
+---
+
+A good price quote for freelancers is one or two pages. It opens with what the client said in the call, names the work after the result they asked for, and gives one amount for the whole job. After the amount come the first amount with a date, what is not included, and how you will know at the end that it worked.
+
+Many of the templates that come up in search are built as a table of items, quantities and prices. A table like that suits someone who sells parts or hours of work on site. If you sell knowledge, guidance or a service, the quote has to show what will change for the client, and a table of items does not show that.
+
+Below is a full proposal, as it is sent. The names, amounts and dates are made up. After it, each part is explained: why it is there, and why it is written that way.
+
+## The full proposal
+
+<div class="article-doc">
+
+**To:** Dana, a Pilates studio<br>
+**From:** Noa, marketing for small businesses<br>
+**Sent:** Tuesday, December 8, 2026
+
+### Knowing what to post each week: a three-month marketing plan
+
+### What came up in the call
+
+In the call on Tuesday, December 1, three things came up:
+
+- The studio posts on Instagram almost every day, and two inquiries a month come from there.
+- Most new members come because a friend brought them.
+- The sentence that came back in the call: "I don't need to post more. I need to know what to post."
+
+### What we do together
+
+- **Month one:** a one-hour meeting at the studio. We go over the posts of the last three months, and over the last ten members who joined: where each one came from, and what she said when she came. At the end of the month there is a plan for each week of month one.
+- **Month two:** a one-hour meeting on Zoom. We check what was posted and what brought inquiries, and update the plan for month two.
+- **Month three:** the same meeting, and at the end of it we count inquiries.
+
+### What you get
+
+- A plan for each week, for three months: the topic, the type of post and the day it goes out.
+- One page with the sentence that explains why a member chooses this studio in particular, for posts and for phone calls.
+- A simple table for counting inquiries by where they came from, which the studio fills in itself.
+
+### What it costs
+
+$2,800 for the whole job, for the three months. The amount includes VAT.
+
+### The first amount
+
+$800 on Sunday, January 3, 2027, the day we start. The balance, $2,000, in two amounts of $1,000: on Monday, February 1, 2027, and on Monday, March 1, 2027.
+
+### What is not included
+
+Writing the posts themselves, the photography and paid ads.
+
+### How we will know it worked
+
+Today two inquiries a month come to the studio from Instagram. On Wednesday, March 31, 2027, at the last meeting, we count again in the same table.
+
+### The next step
+
+This proposal is valid until Thursday, December 17, 2026. To start on January 3, reply to this email with the word "start", and I will send an invitation to the first meeting at the studio.
+
+</div>
+
+## Why each part is written that way
+
+**The name of the proposal.** The proposal is named after the result, in the words Dana used in the call: "knowing what to post". A name like "marketing consulting" describes Noa's work. The name chosen describes what Dana wants to have at the end.
+
+**What came up in the call.** The first part repeats what the client said, with her numbers and in her words. That way the proposal opens in the client's world, and someone who reads it without having been in the call, a partner or an accountant, understands why it was written.
+
+**What we do together.** Each month is written on its own, with what comes out of it. When it says what comes out of each stage, both sides know at any moment where the work stands.
+
+**What you get.** Only things you can hold: a plan, a page and a table. Words like "close support" or "strategy" stay off the list, because there is no way to check at the end whether they were delivered.
+
+**One amount.** No hourly rate, and no breakdown into lines. A breakdown invites the question of what each part costs, and the conversation moves from what will change for the client to the price of each line. If you charge VAT, say whether the amount includes it, so the invoice holds no surprise.
+
+**The first amount, on its own and with a date.** The first amount is smaller than the total, written separately, and tied to the day you start. That way the client decides on the first step, not on the whole amount at once. This is my hypothesis, not something I have measured: almost every proposal I wrote for freelancers was already built this way, so I have nothing to compare it with.
+
+**What is not included.** One line. It saves, in the middle of month two, the conversation that starts with "I thought this also included".
+
+**How we will know it worked.** One number from before the work, and a day when you count again, in the same table. No promise of a particular number at the end. That way, at the end of the three months, both sides have the same count.
+
+**Validity and next step.** A date when the proposal expires, because after it both calendars may change. And the next step is small: one word in an email.
+
+## How to build your own
+
+Start from the numbers: the minimum below which you lose money, the range where deals with new people have already closed, and the proposals that did not close. How to find all three, with one example in numbers, is in [How to price your services as a freelancer, and write a price quote](../how-to-price-a-service/).
+
+Then write the first part, what came up in the call, from what the client said. If you did not write down their words in the call, that is the place to start in the next one.
+
+In my program this is the third session. You leave it with one product, one price, and an explanation of the price that you can say out loud.

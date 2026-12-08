@@ -55,4 +55,15 @@ export const insightSectionsEn: InsightSection[] = [
       to: STAGES_EN,
     },
   },
+  {
+    id: "howto",
+    question: "What does it look like in practice?",
+    title: "How it's done: full examples",
+    subtitle: "Whole documents, as they are sent to a client, with a short note on each part.",
+    more: {
+      question: "Want to build yours on a real client?",
+      label: "To the four stages of the program",
+      to: STAGES_EN,
+    },
+  },
 ];

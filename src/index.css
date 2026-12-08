@@ -1146,3 +1146,22 @@
   color: hsl(var(--primary));
   transform: rotate(-8deg);
 }
+
+/* A whole document inside an article (8.12, the "full examples" section): a
+   quiet frame, so the reader sees where the document starts and ends and the
+   notes after it read as notes. The markdown opens it with
+   <div class="article-doc"> and a blank line, so the content inside is still
+   markdown. Plain CSS, outside the layers, because the class lives only in
+   content/*.md, which Tailwind does not scan. */
+.article-doc {
+  margin-block: 2rem;
+  padding: 0.25rem 1.25rem;
+  border: 1px solid hsl(var(--accent) / 0.25);
+  border-radius: 0.75rem;
+  background: hsl(var(--card) / 0.6);
+}
+@media (min-width: 768px) {
+  .article-doc {
+    padding-inline: 2rem;
+  }
+}
