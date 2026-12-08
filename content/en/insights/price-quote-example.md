@@ -34,9 +34,9 @@ In the call on Tuesday, December 1, three things came up:
 
 ### What we do together
 
-- **Month one:** a one-hour meeting at the studio. We go over the posts of the last three months, and over the last ten members who joined: where each one came from, and what she said when she came. At the end of the month there is a plan for each week of month one.
-- **Month two:** a one-hour meeting on Zoom. We check what was posted and what brought inquiries, and update the plan for month two.
-- **Month three:** the same meeting, and at the end of it we count inquiries.
+- **Month one:** we meet for an hour at the studio. We go over the posts of the last three months, and over the last ten members who joined: where each one came from, and what she said when she came. At the end of the month there is a plan for each week of month one.
+- **Month two:** we meet for an hour on Zoom. We check what was posted and what brought inquiries, and update the plan for month two.
+- **Month three:** we meet again, and at the end of the meeting we count inquiries.
 
 ### What you get
 
@@ -46,15 +46,15 @@ In the call on Tuesday, December 1, three things came up:
 
 ### What it costs
 
-$2,800 for the whole job, for the three months. The amount includes VAT.
+The whole job, for the three months, costs $2,800. The amount includes VAT.
 
 ### The first amount
 
-$800 on Sunday, January 3, 2027, the day we start. The balance, $2,000, in two amounts of $1,000: on Monday, February 1, 2027, and on Monday, March 1, 2027.
+The first amount is $800, on Sunday, January 3, 2027, the day we start. The balance, $2,000, is split into two amounts of $1,000: on Monday, February 1, 2027, and on Monday, March 1, 2027.
 
 ### What is not included
 
-Writing the posts themselves, the photography and paid ads.
+Writing the posts themselves, the photography and paid ads stay with the studio.
 
 ### How we will know it worked
 
@@ -74,17 +74,17 @@ This proposal is valid until Thursday, December 17, 2026. To start on January 3,
 
 **What we do together.** Each month is written on its own, with what comes out of it. When it says what comes out of each stage, both sides know at any moment where the work stands.
 
-**What you get.** Only things you can hold: a plan, a page and a table. Words like "close support" or "strategy" stay off the list, because there is no way to check at the end whether they were delivered.
+**What you get.** The list has only things you can hold in your hand: a plan, a page and a table. Words like "close support" or "strategy" stay off the list, because there is no way to check at the end whether they were delivered.
 
-**One amount.** No hourly rate, and no breakdown into lines. A breakdown invites the question of what each part costs, and the conversation moves from what will change for the client to the price of each line. If you charge VAT, say whether the amount includes it, so the invoice holds no surprise.
+**One amount.** The proposal gives one amount, with no hourly rate and no breakdown into lines. A breakdown invites the question of what each part costs, and the conversation moves from what will change for the client to the price of each line. If you charge VAT, say whether the amount includes it, so the invoice holds no surprise.
 
 **The first amount, on its own and with a date.** The first amount is smaller than the total, written separately, and tied to the day you start. That way the client decides on the first step, not on the whole amount at once. This is my hypothesis, not something I have measured: almost every proposal I wrote for freelancers was already built this way, so I have nothing to compare it with.
 
-**What is not included.** One line. It saves, in the middle of month two, the conversation that starts with "I thought this also included".
+**What is not included.** One line is enough. It saves, in the middle of month two, the conversation that starts with "I thought this also included".
 
-**How we will know it worked.** One number from before the work, and a day when you count again, in the same table. No promise of a particular number at the end. That way, at the end of the three months, both sides have the same count.
+**How we will know it worked.** You write one number from before the work, and a day when you count again in the same table. There is no promise of a particular number at the end. That way, at the end of the three months, both sides have the same count.
 
-**Validity and next step.** A date when the proposal expires, because after it both calendars may change. And the next step is small: one word in an email.
+**Validity and next step.** The proposal gives a date when it expires, because after it both calendars may change. The next step is small: one word in an email.
 
 ## How to build your own
 
