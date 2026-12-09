@@ -8,7 +8,7 @@ order: 2
 step: sentence
 ---
 
-Starting a freelance business has two parts. The first is registration with the tax office and with social security, and in many countries you can do it online in a day.
+You are about to start a freelance business, and you are asking what to do. There are two parts, and the first is registration with the tax office and with social security, which in many countries you can do online in a day.
 
 The second is four decisions that no form asks about: how you are different, what the client gets, how you set the price, and who you contact first.
 
@@ -24,7 +24,7 @@ The steps depend on the country. In Israel, where I work, the tax authority's se
 - The details you fill in decide whether you also need a file with National Insurance. If you do, the request is passed on to them, and you do not apply to them separately.
 - You attach an ID card and a confirmation that you hold a bank account. If the business runs from a rented place, you attach the lease as well.
 - An exempt dealer is someone whose expected yearly turnover stays under an amount set each year. The amount for the year is on the tax authority's page.
-- Some occupations cannot open an exempt dealer file, for example lawyers and accountants.
+- Some occupations cannot open an exempt dealer file even with a small turnover, for example liberal professions such as lawyers and accountants.
 - If you employ workers, or rent a place for the business, you also open a withholding file.
 
 Elsewhere the forms have other names, and the idea is the same: a tax file, a social security file, and a bank account. The full details for Israel are on the [tax authority's service page](https://www.gov.il/he/service/request-open-exempt-dealer-via-internet) and on [National Insurance's page for the self-employed](https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/howtoregister.aspx), both in Hebrew.
@@ -46,7 +46,7 @@ Below is one full page by a made-up freelancer, who left a job as an employee an
 
 ### 1. In one sentence: why me
 
-A small office that gets inquiries by phone, by WhatsApp and by email sees all of them in one place with me, within two weeks. I built a system like that over six years, for forty insurance agents.
+A small office that gets inquiries by phone, by WhatsApp and by email will see all of them in one place, within two weeks. I built a system like that over six years, for forty insurance agents.
 
 ### 2. What the client gets
 
@@ -92,7 +92,7 @@ The name of the offer is what the client wants to have at the end. Each week is 
 
 One line says what is not included, so the question does not come up in the middle of the work. How to word the offer is in [Unique value proposition](../unique-value-proposition/).
 
-### The price has a shape, and the amount is yours
+### The page shows the shape of the price, and you set the amount
 
 Omer's page has no amount, because the amount of a made-up freelancer will not tell you what to charge. What carries over from one freelancer to another is the shape: one amount for the whole job, and a first part on the day you start.
 
@@ -106,10 +106,10 @@ The question Omer writes is about the person's situation, and leaves the offer f
 
 ### The first measure is the messages you sent
 
-In the first month of a business there is not much income to measure yet. You can count the messages you sent and the calls that were set, so Omer writes a number he can check at the end of January.
+In the first month of the business you do not have much income to measure yet. You can count the messages you sent and the calls that were set, so Omer writes a number he can check at the end of January.
+
+A price quote also has one number from before the work, and a day when you count again. What that looks like in a quote sent to a client is in the part "How we will know it worked" of [A price quote example](../price-quote-example/).
 
 ## What to do this week
 
 Write the sentence from part one, even if it is still long. Take one piece of work you did again and again as an employee, and write what the person who received it saw at the end.
-
-In my sprint these are the four meetings, in this order: the sentence, the offer and the price, the list of who to contact, and the message itself.
