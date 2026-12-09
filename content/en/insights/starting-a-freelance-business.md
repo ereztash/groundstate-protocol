@@ -8,7 +8,7 @@ order: 2
 step: sentence
 ---
 
-Starting a freelance business has two parts. The first is registration with the tax office and with social security, and in many countries you can do it online in a day.
+You are about to start a freelance business, and you are asking what to do. There are two parts, and the first is registration with the tax office and with social security, which in many countries you can do online in a day.
 
 The second is four decisions that no form asks about: how you are different, what the client gets, how you set the price, and who you contact first.
 
@@ -46,7 +46,7 @@ Below is one full page by a made-up freelancer, who left a job as an employee an
 
 ### 1. In one sentence: why me
 
-A small office that gets inquiries by phone, by WhatsApp and by email sees all of them in one place with me, within two weeks. I built a system like that over six years, for forty insurance agents.
+A small office that gets inquiries by phone, by WhatsApp and by email will see all of them in one place, within two weeks. I built a system like that over six years, for forty insurance agents.
 
 ### 2. What the client gets
 
@@ -106,7 +106,7 @@ The question Omer writes is about the person's situation, and leaves the offer f
 
 ### The first measure is the messages you sent
 
-In the first month of a business there is not much income to measure yet. You can count the messages you sent and the calls that were set, so Omer writes a number he can check at the end of January.
+In the first month of the business you do not have much income to measure yet. You can count the messages you sent and the calls that were set, so Omer writes a number he can check at the end of January.
 
 A price quote also has one number from before the work, and a day when you count again. What that looks like in a quote sent to a client is in the part "How we will know it worked" of [A price quote example](../price-quote-example/).
 
