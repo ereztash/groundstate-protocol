@@ -24,7 +24,7 @@ describe("/insights sections", () => {
     expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach", "howto"]);
   });
 
-  it("list the eleven articles, each once, in the order chosen", () => {
+  it("list the twelve articles, each once, in the order chosen", () => {
     expect(inSection("bidul")).toEqual([
       "what-is-business-differentiation",
       "why-you-cannot-diagnose-yourself",
@@ -44,7 +44,8 @@ describe("/insights sections", () => {
     ]);
     expect(inSection("outreach")).toEqual(["how-to-get-clients-after-going-freelance"]);
     // 8.12: the first full example, titled with the phrase people search for.
-    expect(inSection("howto")).toEqual(["price-quote-example"]);
+    // 9.12: the second, for the people who search "פתיחת עסק עצמאי".
+    expect(inSection("howto")).toEqual(["price-quote-example", "starting-a-freelance-business"]);
   });
 
   it("name only sections that exist, with no two articles in one place", () => {
