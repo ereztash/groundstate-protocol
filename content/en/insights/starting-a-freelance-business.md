@@ -74,7 +74,7 @@ To each of them I write one question: how inquiries reach them today, and what h
 
 ### How I will know it works
 
-By Sunday, January 31, 2027, five messages went out, and two of them led to a call.
+By Sunday, January 31, 2027, five messages will have gone out, and two of them will have led to a call.
 
 </div>
 
