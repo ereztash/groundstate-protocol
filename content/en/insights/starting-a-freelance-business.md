@@ -8,19 +8,23 @@ order: 2
 step: sentence
 ---
 
-Starting a freelance business has two parts. The first is registration with the tax office and with social security, and in many countries you can do it online in a day. The second is four decisions that no form asks about: how you are different from others who do the same work, what exactly the client gets, how you set the price, and who you contact first.
+Starting a freelance business has two parts. The first is registration with the tax office and with social security, and in many countries you can do it online in a day.
+
+The second is four decisions that no form asks about: how you are different, what the client gets, how you set the price, and who you contact first.
 
 When you were an employee, your employer gave these answers: they decided what to sell, for how much, and to whom. On the day you open your file, they move to you.
 
-The guides that come up in search cover the first part. This page goes over it briefly, then shows the second part: one full example page, where a new freelancer writes the four decisions before the first client.
+The guides that come up in search cover the first part, and this page goes over it briefly. After it comes a full example page, where a new freelancer writes the four decisions.
 
 ## Registration, briefly
 
 The steps depend on the country. In Israel, where I work, the tax authority's service page, as I read it on December 9, 2026, says this:
 
-- A small business that qualifies as an exempt dealer sends one online request, and it opens a file for VAT and for income tax. The details you fill in decide whether you also need a file with National Insurance. If you do, the request is passed on to them, and you do not apply to them separately.
+- A small business that qualifies as an exempt dealer sends one online request. It opens a file for VAT and for income tax.
+- The details you fill in decide whether you also need a file with National Insurance. If you do, the request is passed on to them, and you do not apply to them separately.
 - You attach an ID card and a confirmation that you hold a bank account. If the business runs from a rented place, you attach the lease as well.
-- An exempt dealer is someone whose expected yearly turnover stays under the amount set for that year, and whose occupation is not on the list that requires a licensed dealer. Lawyers and accountants, for example, are on that list. The amount for the year is on the tax authority's page.
+- An exempt dealer is someone whose expected yearly turnover stays under an amount set each year. The amount for the year is on the tax authority's page.
+- Some occupations cannot open an exempt dealer file, for example lawyers and accountants.
 - If you employ workers, or rent a place for the business, you also open a withholding file.
 
 Elsewhere the forms have other names, and the idea is the same: a tax file, a social security file, and a bank account. The full details for Israel are on the [tax authority's service page](https://www.gov.il/he/service/request-open-exempt-dealer-via-internet) and on [National Insurance's page for the self-employed](https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/howtoregister.aspx), both in Hebrew.
@@ -54,7 +58,9 @@ The name of the offer: "Every inquiry in one place, within two weeks".
 
 ### 3. The price
 
-I give one amount for the whole job, and not an hourly rate. The first part of it comes on the day we start, and the rest at the end of week two. I set the amount from the minimum below which I lose money, and test it on the first three proposals.
+I give one amount for the whole job, and not an hourly rate. The first part of it comes on the day we start, and the rest at the end of week two.
+
+I set the amount from the minimum below which I lose money, and test it on the first three proposals.
 
 ### 4. Who I contact first
 
@@ -76,13 +82,15 @@ By Sunday, January 31, 2027, five messages went out, and two of them led to a ca
 
 ### The sentence rests on work you already did
 
-Omer's sentence says what the client will see at the end, and how Omer knows how to do it: six years on one system, with forty people who worked in it every day. Someone who reads it can picture their own office two weeks later.
+Omer's sentence says what the client will see at the end, and why Omer knows how to do it. Someone who reads it can picture their own office two weeks later.
 
 Someone who leaves a job as an employee has already done one piece of work again and again, and the sentence is built from it. How to find it, and turn it into a sentence, is in [What is business differentiation](../what-is-business-differentiation/).
 
 ### The offer is named after the result
 
-The name of the offer is what the client wants to have at the end. Each week is written with what comes out of it, and one line says what is not included, so the question does not come up in the middle of the work. How to word the offer is in [Unique value proposition](../unique-value-proposition/).
+The name of the offer is what the client wants to have at the end. Each week is written with what comes out of it.
+
+One line says what is not included, so the question does not come up in the middle of the work. How to word the offer is in [Unique value proposition](../unique-value-proposition/).
 
 ### The price has a shape, and the amount is yours
 
