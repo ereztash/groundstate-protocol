@@ -108,8 +108,8 @@ The question Omer writes is about the person's situation, and leaves the offer f
 
 In the first month of a business there is not much income to measure yet. You can count the messages you sent and the calls that were set, so Omer writes a number he can check at the end of January.
 
+A price quote also has one number from before the work, and a day when you count again. What that looks like in a quote sent to a client is in the part "How we will know it worked" of [A price quote example](../price-quote-example/).
+
 ## What to do this week
 
 Write the sentence from part one, even if it is still long. Take one piece of work you did again and again as an employee, and write what the person who received it saw at the end.
-
-In my sprint these are the four meetings, in this order: the sentence, the offer and the price, the list of who to contact, and the message itself.
