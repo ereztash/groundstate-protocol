@@ -113,8 +113,11 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
     ...(article.date ? { datePublished: article.date } : {}),
     ...(article.updated ? { dateModified: article.updated } : {}),
     inLanguage: lang,
-    author: { "@type": "Person", name: t.author },
-    publisher: { "@type": "Person", name: t.author },
+    // The same person as the site-wide Person node (index.html, @id #person),
+    // which carries the LinkedIn profile. With a name alone, an engine sees an
+    // author it cannot tie to anyone (11.12).
+    author: { "@type": "Person", "@id": `${SITE_ORIGIN}/#person`, name: t.author },
+    publisher: { "@type": "Person", "@id": `${SITE_ORIGIN}/#person`, name: t.author },
     mainEntityOfPage: `${SITE_ORIGIN}${insightPath(article.slug, lang)}/`,
   };
 

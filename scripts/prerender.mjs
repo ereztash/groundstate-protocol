@@ -22,7 +22,7 @@ import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from "no
 import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
-import { prerenderRoutes, buildSitemap } from "./sitePages.mjs";
+import { prerenderRoutes, buildSitemap, loadSitePages, llmsPages, pageSummary, buildLlmsTxt } from "./sitePages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -301,5 +301,13 @@ for (const [route, html] of Object.entries(pages)) {
 // missing from it, or the other way round. It replaces public/sitemap.xml.
 writeFileSync(join(DIST, "sitemap.xml"), buildSitemap(ROOT));
 console.log("prerender: wrote dist/sitemap.xml");
+
+// llms.txt from the same list and the pages just captured (11.12): the
+// hand-written head in public/llms.txt, then every page by its own title and
+// description. It replaces the copy vite put in dist.
+const summaries = Object.fromEntries(Object.entries(pages).map(([route, html]) => [route, pageSummary(html)]));
+const llmsHead = readFileSync(join(ROOT, "public", "llms.txt"), "utf8");
+writeFileSync(join(DIST, "llms.txt"), buildLlmsTxt(llmsHead, llmsPages(ROOT), summaries, loadSitePages(ROOT).site));
+console.log("prerender: wrote dist/llms.txt");
 
 console.log(`prerender: done (${ROUTES.length} routes, base "${BASE || "/"}").`);

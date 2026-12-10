@@ -123,6 +123,55 @@ export function load(files: Record<string, string>): Insight[] {
     });
 }
 
+/**
+ * The articles an index section shows, in the order it shows them. The index
+ * pages render from this, and so does their JSON-LD, so the structured data
+ * cannot list an article the page does not show.
+ */
+export function articlesIn(sectionId: string, list: Insight[]): Insight[] {
+  return list
+    .filter((a) => a.section === sectionId)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+}
+
+/**
+ * The JSON-LD of an articles index (11.12): a CollectionPage whose ItemList is
+ * every article the page shows, section by section. Until then /insights/
+ * carried only the site-wide nodes, so a machine reading it saw a page with no
+ * stated contents.
+ */
+export function insightsIndexLd(opts: {
+  lang: InsightLang;
+  name: string;
+  description: string;
+  sections: { id: string }[];
+  list: Insight[];
+}) {
+  const origin = "https://corsys.co.il";
+  const shown = opts.sections.flatMap((s) => articlesIn(s.id, opts.list));
+  const url = `${origin}${opts.lang === "en" ? "/en/insights" : "/insights"}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: opts.name,
+    description: opts.description,
+    url,
+    inLanguage: opts.lang,
+    isPartOf: { "@id": `${origin}/#website` },
+    author: { "@id": `${origin}/#person` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: shown.length,
+      itemListElement: shown.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${origin}${insightPath(a.slug, opts.lang)}/`,
+        name: a.title,
+      })),
+    },
+  };
+}
+
 /** The address of an article in one language. */
 export function insightPath(slug: string, lang: InsightLang): string {
   return lang === "en" ? `/en/insights/${slug}` : `/insights/${slug}`;
