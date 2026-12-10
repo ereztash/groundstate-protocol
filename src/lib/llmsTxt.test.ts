@@ -23,7 +23,7 @@ import { articlesIn, insightsIndexLd } from "@/lib/insights";
 const ROOT = process.cwd();
 const data = loadSitePages(ROOT);
 const head = readFileSync(join(ROOT, "public", "llms.txt"), "utf8");
-type LlmsPage = { path: string; article: boolean; lang: "he" | "en" };
+type LlmsPage = { path: string; article: boolean; lang: string };
 const pages: LlmsPage[] = llmsPages(ROOT);
 const fake = Object.fromEntries(pages.map((p) => [p.path, { title: `T ${p.path}`, description: `D ${p.path}` }]));
 
