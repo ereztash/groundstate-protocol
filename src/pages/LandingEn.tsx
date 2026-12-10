@@ -210,6 +210,14 @@ function Offer() {
                 {s.title}
               </h3>
               <p className="mt-2 leading-relaxed text-foreground">{s.deliverable}</p>
+              {"example" in s && (
+                <Link
+                  to={s.example.href}
+                  className="mt-3 self-start text-sm font-bold text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
+                >
+                  {s.example.label}
+                </Link>
+              )}
             </li>
           ))}
         </ol>

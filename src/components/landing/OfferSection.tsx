@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import { Link } from "react-router-dom";
 import { program, stages } from "@/data/sprint-stages";
 import GuaranteeBand from "@/components/GuaranteeBand";
 import { trackCtaClick } from "@/lib/analytics";
@@ -94,6 +95,14 @@ const OfferSection = () => {
               <p className="mt-2 leading-relaxed text-foreground">
                 {s.deliverable}
               </p>
+              {s.example && (
+                <Link
+                  to={s.example.href}
+                  className="mt-3 self-start text-sm font-bold text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
+                >
+                  {s.example.label}
+                </Link>
+              )}
 
             </li>
           ))}
