@@ -87,6 +87,7 @@ export const offer = {
       name: "Product",
       title: "A product with a price you can say out loud",
       deliverable: "A description of the product, with the price and why it is that price.",
+      example: { href: "/en/insights/price-quote-example/", label: "A full price quote example, as it is sent" },
       benefit: "So the client understands what they are buying before they ask what it costs.",
       sample: "A 4-meeting, 30-day track. An asset that still works a year from now.",
       doc: "Product description",

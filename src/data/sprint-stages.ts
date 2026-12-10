@@ -71,6 +71,14 @@ export type Stage = {
   description: string;
   deliverable: string;
   /**
+   * A full worked example of this stage's kind of document, published on the
+   * site. Shown under the deliverable on the home page, so the example page
+   * gets a link from the home page: "הצעת מחיר" is the largest search near
+   * the sprint (1,900 a month, OpenSEO 8.12), and on 10.12 the home page did
+   * not link to its example. Only stages with a public example carry one.
+   */
+  example?: { href: string; label: string };
+  /**
    * What the deliverable is FOR, in the reader's terms. A spec answers
    * "what do I get"; this answers "so what". Kept as a separate field so it
    * cannot drift into the deliverable and quietly turn a description of an
@@ -141,6 +149,10 @@ export const stages: readonly Stage[] = [
     description:
       "פגישה אחת לתרגום הצעת הערך למוצר עם תמחור ורציונל. מהשפה שלכם לשפה שהלקוח שלכם משלם עליה.",
     deliverable: "תיאור של המוצר, עם המחיר ולמה הוא כזה.",
+    example: {
+      href: "/insights/price-quote-example/",
+      label: "דוגמה להצעת מחיר מלאה, כמו שהיא נשלחת",
+    },
     benefit:
       "כדי שהלקוח יבין מה הוא קונה עוד לפני שהוא שואל כמה זה עולה.",
     value: "stage-3",
