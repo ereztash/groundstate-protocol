@@ -1,6 +1,6 @@
 ---
 title: A price quote example for freelancers, and why each part is written that way
-description: One full price quote, from a marketing consultant to a small studio, as it is sent. What came up in the call, what you do and what you get, one amount, the first amount with a date, what is not included, and how you will know at the end that it worked. After it, a short note on each part.
+description: One full price quote, from a marketing consultant to a small studio, and a blank template with the same parts, to copy. What came up in the call, what you do and what you get, one amount, the first amount with a date, what is not included, and how you will know at the end that it worked.
 subtitle: One full proposal, from the first line to the day you start
 date: 2026-12-08
 section: howto
@@ -12,7 +12,7 @@ A good price quote for freelancers is one or two pages. It opens with what the c
 
 Many of the templates that come up in search are built as a table of items, quantities and prices. A table like that suits someone who sells parts or hours of work on site. If you sell knowledge, guidance or a service, the quote has to show what will change for the client, and a table of items does not show that.
 
-Below is a full proposal, as it is sent. The names, amounts and dates are made up. After it, each part is explained: why it is there, and why it is written that way.
+Below is a full proposal, as it is sent. The names, amounts and dates are made up. After it there is [a blank template with the same parts](#blank-template), to copy, and then each part is explained: why it is there, and why it is written that way.
 
 ## The full proposal
 
@@ -63,6 +63,60 @@ Today two inquiries a month come to the studio from Instagram. On Wednesday, Mar
 ### The next step
 
 This proposal is valid until Thursday, December 17, 2026. To start on January 3, reply to this email with the word "start", and I will send an invitation to the first meeting at the studio.
+
+</div>
+
+<h2 id="blank-template" class="scroll-mt-20">A blank price quote template to copy</h2>
+
+This is the same proposal, with an empty space in each part. Copy it into a document or an email, and fill in what is in the square brackets.
+
+<div class="article-doc">
+
+**To:** [the client's name, and their business]<br>
+**From:** [your name, and what you do]<br>
+**Sent:** [day and date]
+
+### [The result the client asked for, in their words]: [what you do, and over how long]
+
+### What came up in the call
+
+In the call on [day and date], three things came up:
+
+- [What is happening for the client today, with a number if one was said]
+- [What already works for them]
+- [The sentence that came back in the call, in their words]
+
+### What we do together
+
+- **[The first stage]:** [where we meet and what we do]. At the end of the stage there is [what comes out of it].
+- **[The second stage]:** [what we do]. At the end of the stage there is [what comes out of it].
+- **[The last stage]:** [what we do, and when we count].
+
+### What you get
+
+- [One thing the client can hold in their hand, and what it is for]
+- [A second thing]
+- [A third thing]
+
+### What it costs
+
+The whole job costs $[one amount]. [Whether the amount includes VAT]
+
+### The first amount
+
+The first amount is $[amount], on [day and date], the day we start. The balance, $[amount], [when, and in how many parts].
+
+### What is not included
+
+[What stays with the client]
+
+### How we will know it worked
+
+Today [the number the client wants to change, as it is today]. On [day and date], at the last meeting, we count again the same way.
+
+### The next step
+
+This proposal is valid until [day and date]. To start on [date], reply to this email with the word "start".
 
 </div>
 
