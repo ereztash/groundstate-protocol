@@ -22,7 +22,7 @@ The definitions that come up first in a search were written about products and b
 
 ## What kinds of differentiation are there, and which one holds for a freelancer?
 
-The same few kinds come up in the guides. This is how they sound for a freelancer who sells a service:
+Four kinds come up in the guides: price, service, experience, and a result for a specific group. For a freelancer who sells a service only the last one holds, because it is the only one a client can check against your past clients. This is how each one sounds:
 
 | Kind of differentiation | How it sounds | What happens for a freelancer |
 |---|---|---|
@@ -31,7 +31,7 @@ The same few kinds come up in the guides. This is how they sound for a freelance
 | Experience | "12 years in the field" | The number of years does not tell the client what will change for them |
 | A result for a specific audience | "Small businesses that post a lot know after three months what to post" | It can be checked with past clients, and a competitor cannot copy what your clients said |
 
-The last row is the differentiation that works for a freelancer. The first three are good to have, but a client will not choose you because of them.
+The first three are good to have, but a client will not choose you because of them.
 
 ## Why is "experience and a personal approach" not differentiation?
 
@@ -43,7 +43,7 @@ Differentiation that works sounds like a result: what changes for the client, an
 
 ## How do you find your differentiation in four steps?
 
-You do not need another branding course for this. The material already exists, with the people you have helped.
+The four steps are: check what you say today, write down what changed for three people you have helped, find what repeats, and write what you give up. You do not need another branding course for this, because the material already exists with the people you have helped.
 
 1. Write down your answer today to the question "what makes you different", as it is. Then delete every word a competitor could also have written.
 2. List three people you have already helped. Next to each one, write what changed for them, in the words they used.
@@ -52,7 +52,7 @@ You do not need another branding course for this. The material already exists, w
 
 ## What does it look like in an example?
 
-Noa is a marketing consultant for small businesses. She is made up, and so are her clients. She is the same Noa as in the [price quote example](../price-quote-example/) on this site. This is how she went through the four steps.
+In this example a marketing consultant finds that her differentiation is not her 12 years of experience. After working with her, her clients know what brings them clients, and that is her differentiation. Her name is Noa. She is made up, and so are her clients. She is the same Noa who wrote the [price quote example](../price-quote-example/) on this site. This is how she went through the four steps.
 
 **Step one.** Her answer until now was "12 years in marketing, a personal approach and results". She deleted every word a competitor would also write, and nothing was left.
 
@@ -60,7 +60,7 @@ Noa is a marketing consultant for small businesses. She is made up, and so are h
 
 | Client | What changed, in her words |
 |---|---|
-| A Pilates studio | "I don't post every day anymore. I know what brings in new members" |
+| A beautician | "I don't post every day anymore. I know what brings in clients" |
 | A physiotherapy clinic | "For the first time I know where this month's patients came from" |
 | A flower shop | "I finally have a logo I like" |
 
@@ -68,7 +68,7 @@ Noa is a marketing consultant for small businesses. She is made up, and so are h
 
 **Step four.** Noa wrote what she gives up: she does not design logos, and she is not a fit for someone who wants a person to post for them every day. She would not take on the flower shop today.
 
-From the differentiation she got one sentence: "Small businesses that post a lot and don't know what brings clients: after three months they know what to post each week". That is the sentence that opens her proposal to the Pilates studio.
+From that, Noa wrote one sentence: "I work with small businesses that post a lot and don't know what brings them clients, and after three months they know what to post each week." When a Pilates studio came to her later, she named its proposal "Knowing what to post each week". You can read the whole proposal in the [price quote example](../price-quote-example/).
 
 ## What is the difference between differentiation and a value proposition?
 
