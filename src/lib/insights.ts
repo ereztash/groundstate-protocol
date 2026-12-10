@@ -134,6 +134,20 @@ export function articlesIn(sectionId: string, list: Insight[]): Insight[] {
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
+/** The glossary's slug (11.12), the same in both languages. */
+export const GLOSSARY_SLUG = "glossary";
+
+/**
+ * The glossary's terms in page order (11.12), read from its own headings
+ * (<h2 id="...">term</h2>). The index's "by term" section renders from this,
+ * so it cannot name a term the glossary does not define, or miss one it does.
+ */
+export function glossaryTerms(list: Insight[]): { id: string; term: string }[] {
+  const g = list.find((a) => a.slug === GLOSSARY_SLUG);
+  if (!g) return [];
+  return [...g.html.matchAll(/<h2 id="([^"]+)"[^>]*>([^<]+)<\/h2>/g)].map((m) => ({ id: m[1], term: m[2] }));
+}
+
 /**
  * The JSON-LD of an articles index (11.12): a CollectionPage whose ItemList is
  * every article the page shows, section by section. Until then /insights/
