@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
-import { formatDate } from "@/lib/insights";
+import { articlesIn, formatDate, insightsIndexLd } from "@/lib/insights";
 import { insights } from "@/lib/insightsHe";
 import { insightSections } from "@/data/insightSections";
 import { ArrowLeft } from "lucide-react";
@@ -15,11 +15,22 @@ import { ArrowLeft } from "lucide-react";
  * under the intro. Each article card links to its own prerendered page. An
  * article joins a section from its frontmatter; see data/insightSections.ts.
  */
+const DESCRIPTION =
+  "מאמרים על בידול, תמחור, וסנכרון בין מה שאתם יודעים לבין מה שהלקוח משלם עליו. המתודולוגיה של COR-SYS, בכתב.";
+
+// The list of articles as structured data, built from what the page renders.
+const LIST_LD = insightsIndexLd({
+  lang: "he",
+  name: "תובנות, COR-SYS",
+  description: DESCRIPTION,
+  sections: insightSections,
+  list: insights,
+});
+
 const InsightsIndex = () => {
   useDocumentMeta({
     title: "תובנות, COR-SYS | ארז טל-שיר",
-    description:
-      "מאמרים על בידול, תמחור, וסנכרון בין מה שאתם יודעים לבין מה שהלקוח משלם עליו. המתודולוגיה של COR-SYS, בכתב.",
+    description: DESCRIPTION,
     path: "/insights",
   });
   // The English library (2.12) is the other side of this page.
@@ -30,6 +41,7 @@ const InsightsIndex = () => {
       <a href="#insights-main" className="skip-to-content">
         דילוג לתוכן
       </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LIST_LD) }} />
 
       <SiteHeader otherTo="/en/insights" />
 
@@ -57,9 +69,7 @@ const InsightsIndex = () => {
         </Reveal>
 
         {insightSections.map((s) => {
-          const articles = insights
-            .filter((a) => a.section === s.id)
-            .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+          const articles = articlesIn(s.id, insights);
           return (
             <section
               key={s.id}

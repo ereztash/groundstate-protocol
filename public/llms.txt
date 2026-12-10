@@ -83,25 +83,7 @@
 
 The site is in English too, under the same address with /en in front of it. Every article has an English version but one client's case, which stays in Hebrew.
 
-- Home page in English: https://corsys.co.il/en/
-- About Erez Tal-Shir: https://corsys.co.il/en/about/
-- The method: a fit call, then four stages in a fixed order, what you leave each one with, and what is still being checked: https://corsys.co.il/en/protocol/
-- Business differentiation for freelancers in five questions, an interactive page you fill in and keep: https://corsys.co.il/en/bidul/
-- Articles in English, by the question the reader comes with: https://corsys.co.il/en/insights/
-- What is business differentiation, and how a freelancer finds theirs: https://corsys.co.il/en/insights/what-is-business-differentiation/
-- Why is it easier to solve other people's problems than your own?: https://corsys.co.il/en/insights/why-you-cannot-diagnose-yourself/
-- Freelance imposter syndrome: what it is, and what to do about it: https://corsys.co.il/en/insights/impostor-syndrome-for-freelancers/
-- Unique value proposition: what it is, and how a freelancer writes theirs: https://corsys.co.il/en/insights/unique-value-proposition/
-- Business consulting for AI automation freelancers: one offer, and how to price it: https://corsys.co.il/en/insights/business-consulting-for-ai-automation-builders/
-- How to price your services as a freelancer, and write a price quote: https://corsys.co.il/en/insights/how-to-price-a-service/
-- A price quote example for freelancers, and why each part is written that way: https://corsys.co.il/en/insights/price-quote-example/
-- Starting a freelance business: what to decide after the paperwork, before the first client: https://corsys.co.il/en/insights/starting-a-freelance-business/
-- How to raise rates on existing clients: https://corsys.co.il/en/insights/how-to-raise-prices-for-regular-clients/
-- Why you don't charge what you're worth: https://corsys.co.il/en/insights/why-you-charge-less-than-your-value/
-- How to get clients as a freelancer, after going out on your own: https://corsys.co.il/en/insights/how-to-get-clients-after-going-freelance/
-- Anatomy of a mistake: why your results lie, and your management thinking needs emergency surgery: https://corsys.co.il/en/insights/anatomy-of-a-mistake/
-- Why prompt engineering fails, and how a good story changes the output of both people and AI: https://corsys.co.il/en/insights/why-prompt-engineering-fails/
-- Erez's journeys, the leprosy colony and the concentration camp: https://corsys.co.il/en/insights/one-source-of-meaning/
+The lists below, of every page and article in both languages, are rebuilt from the pages themselves each time the site is published.
 
 ## Contact
 

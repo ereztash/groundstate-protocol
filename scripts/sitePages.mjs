@@ -92,6 +92,80 @@ export function gitLastmod(root) {
   };
 }
 
+/**
+ * llms.txt (11.12). Until then public/llms.txt was kept by hand, and it listed
+ * the English articles and none of the Hebrew ones, though Hebrew is the site's
+ * main language. Now the hand-written part stays in public/llms.txt (who, what,
+ * price, contact), and the prerender adds a list of every page, built from the
+ * <title> and description of the page it has just captured. A new article is
+ * listed the day it is published, in the words its own page uses. Pages marked
+ * "llms": false in sitePages.json (privacy, accessibility) are left out.
+ */
+const LLMS_GROUPS = [
+  { lang: "he", article: false, heading: "Pages in Hebrew" },
+  { lang: "he", article: true, heading: "Articles in Hebrew" },
+  { lang: "en", article: false, heading: "Pages in English" },
+  { lang: "en", article: true, heading: "Articles in English" },
+];
+
+/** The pages llms.txt lists: every listed page but those marked "llms": false. */
+export function llmsPages(root, data = loadSitePages(root)) {
+  const skip = new Set(data.pages.filter((p) => p.llms === false).map((p) => p.path));
+  return listedPages(root, data)
+    .filter((p) => !skip.has(p.path))
+    .map((p) => ({
+      path: p.path,
+      article: Boolean(p.file),
+      lang: p.path === "/en" || p.path.startsWith("/en/") ? "en" : "he",
+    }));
+}
+
+const decodeHtml = (s) =>
+  s
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+/** A captured page's title, without the brand after the bar, and its description. */
+export function pageSummary(html) {
+  const title = /<title>([\s\S]*?)<\/title>/.exec(html)?.[1];
+  const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+  const clean = (s) => decodeHtml(s).replace(/\s+/g, " ").trim();
+  return {
+    // "<title> | COR-SYS": the part after the bar is the same on every page.
+    title: title ? clean(title).replace(/\s\|\s[^|]*$/, "") : "",
+    description: description ? clean(description) : "",
+  };
+}
+
+/**
+ * The served llms.txt: the hand-written head, with the page lists put in
+ * before its "## Contact" section. `summaries` maps a path to its title and
+ * description. A page with neither fails the build, rather than shipping an
+ * empty line that tells an engine nothing.
+ */
+export function buildLlmsTxt(head, pages, summaries, site) {
+  // public/llms.txt is checked out with CRLF; the served file is LF throughout.
+  head = head.replace(/\r\n/g, "\n");
+  const at = head.indexOf("\n## Contact");
+  if (at < 0) throw new Error("llms.txt: the head has no '## Contact' section to put the page lists before");
+  const blocks = [];
+  for (const g of LLMS_GROUPS) {
+    const rows = pages.filter((p) => p.lang === g.lang && p.article === g.article);
+    if (!rows.length) continue;
+    const lines = rows.map((p) => {
+      const s = summaries[p.path];
+      if (!s || !s.title || !s.description) throw new Error(`llms.txt: no title or description for ${p.path}`);
+      const url = `${site}${p.path === "/" ? "/" : `${p.path}/`}`;
+      return `- [${s.title}](${url}): ${s.description}`;
+    });
+    blocks.push(`## ${g.heading}\n\n${lines.join("\n")}\n`);
+  }
+  return `${head.slice(0, at).trimEnd()}\n\n${blocks.join("\n")}${head.slice(at)}`;
+}
+
 const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** The sitemap XML for every listed page. */

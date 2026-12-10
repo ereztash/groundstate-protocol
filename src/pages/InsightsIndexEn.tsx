@@ -4,7 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
-import { formatDate } from "@/lib/insights";
+import { articlesIn, formatDate, insightsIndexLd } from "@/lib/insights";
 import { insightsEn } from "@/lib/insightsEn";
 import { insightSectionsEn } from "@/data/insightSectionsEn";
 import { ArrowRight } from "lucide-react";
@@ -17,11 +17,22 @@ import { ArrowRight } from "lucide-react";
  * a row of anchor links under the intro. The one left in Hebrew is a client's
  * case, whose consent covers the Hebrew page.
  */
+const DESCRIPTION =
+  "Articles for freelancers on business differentiation, the value proposition, pricing a service and reaching clients, from the method Erez Tal-Shir uses with clients.";
+
+// The list of articles as structured data, built from what the page renders.
+const LIST_LD = insightsIndexLd({
+  lang: "en",
+  name: "Articles, COR-SYS",
+  description: DESCRIPTION,
+  sections: insightSectionsEn,
+  list: insightsEn,
+});
+
 const InsightsIndexEn = () => {
   useDocumentMeta({
     title: "Articles, COR-SYS | Erez Tal-Shir",
-    description:
-      "Articles for freelancers on business differentiation, the value proposition, pricing a service and reaching clients, from the method Erez Tal-Shir uses with clients.",
+    description: DESCRIPTION,
     path: "/en/insights",
   });
   usePageLanguage("en", pairOf("insights"));
@@ -31,6 +42,7 @@ const InsightsIndexEn = () => {
       <a href="#insights-main" className="skip-to-content">
         Skip to content
       </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LIST_LD) }} />
 
       <SiteHeader lang="en" otherTo="/insights" />
 
@@ -58,9 +70,7 @@ const InsightsIndexEn = () => {
         </Reveal>
 
         {insightSectionsEn.map((s) => {
-          const articles = insightsEn
-            .filter((a) => a.section === s.id)
-            .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+          const articles = articlesIn(s.id, insightsEn);
           return (
             <section
               key={s.id}
