@@ -102,7 +102,7 @@ In your receipts, separate by type of work, for example a logo on its own versus
 
 ### How to price translation
 
-In translation it is common to calculate per word or per page. Here that calculation does what the hours do in the minimum: it is a check, not the price the client sees.
+In translation it is common to calculate per word or per page. Use that calculation to check the sum is not too low, the way hours check the minimum. The client does not see it.
 
 The client sees one amount for the whole document.
 
@@ -112,11 +112,9 @@ That way the client sees where the amount comes from.
 
 ### How to price a talk
 
-In a talk the client sees one hour on stage, but the work also includes preparation, adapting it to the audience, a coordination call and travel.
+Price a talk by all the work, not by the hour on stage. In the minimum, count preparation, adapting it to the audience, a coordination call and travel.
 
-When you work out the minimum, count all of those hours.
-
-A talk you have given before needs less preparation than a new one, but the audience gets the same result. So the price comes from the range where talks have closed, not from the hours you saved.
+A talk you have given before needs less preparation, but the audience gets the same result. So the price stays within the range where your past talks closed.
 
 In your receipts, separate a talk for an organization from a talk for a community or a conference. These are different buyers, and each has its own range.
 
