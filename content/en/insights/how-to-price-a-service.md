@@ -1,9 +1,9 @@
 ---
 title: How to price your services as a freelancer, and write a price quote
-description: A guide for freelancers who want to price a service from the receipts and proposals they already have. The difference between hourly, project and value-based pricing, how to work out a minimum, and how to write a price quote, with one example in numbers.
+description: A guide for freelancers who want to price a service from the receipts and proposals they already have. The difference between hourly, project and value-based pricing, how to work out a minimum, what it looks like in graphic design, translation and talks, and how to write a price quote, with one example in numbers.
 subtitle: Your next price is already written in your receipts, and in the proposals that did not close
 date: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-20
 section: pricing
 order: 1
 step: sentence
@@ -87,6 +87,38 @@ But only people who had already worked with you paid it. The three proposals tha
 And if the range had come out below the minimum? Then the work, as it is defined today, does not pay off for you.
 
 In that case you cut down what the job includes, until the hours fit the amount.
+
+## How to price by profession
+
+The method is the same in every profession: a minimum, a range from your receipts, and one amount for the whole job. What changes is what goes into the job, and where the hours hide.
+
+### How to price graphic design
+
+In design, the hours hide in rounds of revisions. Write in the quote how many rounds are included, and give each extra round its own price.
+
+Also write where the client may use the design: on a website, in print or on a sign. Wider use is worth more to the client, even when the hours are the same.
+
+In your receipts, separate by type of work, for example a logo on its own versus a full brand identity. These are different products, and each has its own range.
+
+### How to price translation
+
+In translation it is common to calculate per word or per page. Here that calculation does what the hours do in the minimum: it is a check, not the price the client sees.
+
+The client sees one amount for the whole document.
+
+Anything that adds work goes on its own line in the quote. For example a field such as law or medicine, an urgent deadline, or a document that needs editing before translation.
+
+That way the client sees where the amount comes from.
+
+### How to price a talk
+
+In a talk the client sees one hour on stage, but the work also includes preparation, adapting it to the audience, a coordination call and travel.
+
+When you work out the minimum, count all of those hours.
+
+A talk you have given before needs less preparation than a new one, but the audience gets the same result. So the price comes from the range where talks have closed, not from the hours you saved.
+
+In your receipts, separate a talk for an organization from a talk for a community or a conference. These are different buyers, and each has its own range.
 
 ## How do you write a price quote?
 
