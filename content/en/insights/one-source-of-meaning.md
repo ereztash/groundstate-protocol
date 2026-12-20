@@ -33,7 +33,7 @@ The Western ikigai diagram, the four circles everyone knows, makes this worse. I
 
 What I do is take that one vector and help turn it into a business. Over time this settled into four actions, in a fixed order. You cannot mix them up, because each one builds the foundation for the next.
 
-First, extraction. You bring out the differentiation the expert already has. The only question: what does this person do that no one else does, or no one else does in the same way? The output is a narrative document, three to five wordings of the differentiation.
+First, extraction. You bring out the [differentiation](../what-is-business-differentiation/) the expert already has. The only question: what does this person do that no one else does, or no one else does in the same way? The output is a narrative document, three to five wordings of the differentiation.
 
 Second, highlighting. You shine a light on the part of the differentiation that end clients pay for. It is a choice of where the light falls, and the rest stays where it is. The question: which part of the differentiation do clients already pay for, and write about in their own words?
 

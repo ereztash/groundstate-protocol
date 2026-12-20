@@ -34,7 +34,7 @@ And almost always I find that under it sits an assumption nobody has checked: th
 
 ## Second move: drawing out the differentiation from inside
 
-I got this move in my theater major, from Laban. In Laban's theater you build a character from the inside out: you start from the inner impulse and let it move outward. It is the same with differentiation. Most consulting looks for it in the market, among competitors. I look for it inside you, in something you already do and do not see, because you are standing inside it.
+I got this move in my theater major, from Laban. In Laban's theater you build a character from the inside out: you start from the inner impulse and let it move outward. It is the same with [differentiation](../what-is-business-differentiation/). Most consulting looks for it in the market, among competitors. I look for it inside you, in something you already do and do not see, because you are standing inside it.
 
 I learned early that what looks like a lack is sometimes exactly the right place. At six I told my mother I had no friends, so I needed a team sport. I went to basketball, and by sixth grade I was team captain. The lack chose for me exactly the path nobody else would have chosen for me.
 
