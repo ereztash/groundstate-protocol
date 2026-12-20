@@ -18,7 +18,7 @@ Business differentiation is the reason a client chooses you and not someone else
 
 Differentiation is the difference between you and others who do the same work, as the client sees it. It helps the client choose only when it matters to them, and they can check it before buying.
 
-The definitions that come up first in a search were written about products and brands. A freelancer sells what they know how to do, so for a freelancer differentiation sounds different.
+Most definitions that show up in a search were written about products and brands. A freelancer sells what they know how to do, so for a freelancer differentiation sounds different.
 
 ## What kinds of differentiation are there, and which one holds for a freelancer?
 
@@ -78,7 +78,7 @@ That is Noa's differentiation. She thought it was obvious, because she does it i
 
 She would not take on the flower shop today.
 
-From that, Noa wrote: "I work with small businesses that post a lot and don't know what brings in clients. After three months they know what to post each week."
+Noa wrote: "I work with small businesses that post a lot and don't know what brings in clients. After three months they know what to post each week."
 
 Later a Pilates studio came to her, and she named its proposal "Knowing what to post each week". You can read it in the [price quote example](../price-quote-example/).
 
