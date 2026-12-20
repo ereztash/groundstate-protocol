@@ -1,8 +1,8 @@
 ---
 title: What is business differentiation, and how a freelancer finds theirs
-description: What business differentiation is, which kinds there are, and which one holds for a freelancer who sells a service. Four steps to find yours, and one full example of a marketing consultant.
+description: What business differentiation is, which kinds there are, and which one holds for a freelancer who sells a service. Four steps to find yours, examples from several professions, and the difference between differentiation, positioning and branding.
 date: 2026-12-02
-updated: 2026-12-10
+updated: 2026-12-20
 section: bidul
 order: 1
 step: sentence
@@ -69,6 +69,28 @@ In this example a marketing consultant finds that her differentiation is not her
 **Step four.** Noa wrote what she gives up: she does not design logos, and she is not a fit for someone who wants a person to post for them every day. She would not take on the flower shop today.
 
 From that, Noa wrote one sentence: "I work with small businesses that post a lot and don't know what brings them clients, and after three months they know what to post each week." When a Pilates studio came to her later, she named its proposal "Knowing what to post each week". You can read the whole proposal in the [price quote example](../price-quote-example/).
+
+## More examples of differentiation for service providers
+
+In the table, the "What everyone writes" column is what every competitor says. The last column is differentiation a client can check.
+
+The professions and wordings here are made up.
+
+| Profession | What everyone writes | Differentiation you can check |
+|---|---|---|
+| Accountant | "Personal service and availability" | "Small restaurant owners know every month what is left after VAT" |
+| Graphic designer | "Creative, professional design" | "Online shops get one look across the site, the packaging and Instagram" |
+| Fitness trainer | "Close guidance and results" | "People over 50 who had not trained in years are still training after six months" |
+
+Each one has a specific audience and a result you can see. And a new client can ask a past client whether it really happened.
+
+## What is the difference between differentiation, positioning and branding?
+
+Differentiation is the reason people choose you. Positioning is the place that reason takes in the client's mind, compared with competitors.
+
+Branding is how you look and sound: name, logo, colors and tone. Branding expresses the differentiation, but it does not replace it.
+
+So the order is differentiation first, then positioning, and branding last. A new logo does not give a client a reason to choose you.
 
 ## What is the difference between differentiation and a value proposition?
 

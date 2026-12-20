@@ -36,6 +36,8 @@ As long as the offer is unclear, every post and every message has to explain it 
 3. Look for what repeats. What repeats for two out of three is your offer.
 4. Write one sentence: who it is for, what situation they are in, and what changes for them at the end. If you cannot say it in one breath, shorten it.
 
+What repeats for two out of three is also your differentiation. I wrote about it in [What is business differentiation, and how a freelancer finds theirs](../what-is-business-differentiation/).
+
 Once you have a sentence, you can set one price for the whole job, with no hourly rate. I wrote about that in [How to price your services as a freelancer, and write a price quote](../how-to-price-a-service/).
 
 Then the first message can stay short: it asks one person whether this fits them, or someone they know.
