@@ -116,7 +116,7 @@ Once you have a sentence like that, you can also set one price for the whole job
 
 To see what it looks like when it is sent to a client, read the [price quote example](../price-quote-example/).
 
-## And what if it seems you have nothing to be different in?
+## What if you have nothing to be different in?
 
 What looks obvious to you in your work is sometimes exactly what others do not know how to do. It is hard to see from the inside.
 
