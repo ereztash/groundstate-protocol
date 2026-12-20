@@ -110,7 +110,7 @@ Differentiation is the reason clients choose you. A value proposition says that 
 
 You find the differentiation first, and then you write the sentence from it.
 
-Writing that sentence in your clients' own words is in [Unique value proposition: what it is, and how a freelancer writes theirs](../unique-value-proposition/). Building an offer from it is in [the article on getting clients](../how-to-get-clients-after-going-freelance/).
+Writing that sentence in your clients' words is in [the article on value propositions](../unique-value-proposition/). Building an offer from it is in [the article on getting clients](../how-to-get-clients-after-going-freelance/).
 
 Once you have a sentence like that, you can also set one price for the whole job. I wrote about that in [How to price your services as a freelancer, and write a price quote](../how-to-price-a-service/).
 
