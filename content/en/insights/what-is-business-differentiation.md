@@ -12,11 +12,11 @@ Someone asks what makes you different from everyone else who does the same work.
 
 And halfway through the sentence you hear that your competitors say exactly the same thing. So the client compares on price.
 
-Business differentiation is the reason a client chooses you and not someone else. For a freelancer who sells a service, that reason is in what changed for the people you have already helped.
+Business differentiation is the reason a client chooses you and not someone else. For a freelancer, that reason is in what changed for people you have already helped.
 
 ## What is differentiation, in one sentence?
 
-Differentiation is the difference between you and others who do the same work, as the client sees it. The difference helps the client choose only when it matters to them, and when they can check it before they buy.
+Differentiation is the difference between you and others who do the same work, as the client sees it. It helps the client choose only when it matters to them, and they can check it before buying.
 
 The definitions that come up first in a search were written about products and brands. A freelancer sells what they know how to do, so for a freelancer differentiation sounds different.
 
@@ -80,7 +80,7 @@ She would not take on the flower shop today.
 
 From that, Noa wrote: "I work with small businesses that post a lot and don't know what brings in clients. After three months they know what to post each week."
 
-Later a Pilates studio came to her. She named its proposal "Knowing what to post each week", and you can read it in the [price quote example](../price-quote-example/).
+Later a Pilates studio came to her, and she named its proposal "Knowing what to post each week". You can read it in the [price quote example](../price-quote-example/).
 
 ## More examples of differentiation for service providers
 
@@ -106,11 +106,11 @@ So the order is differentiation first, then positioning, and branding last. A ne
 
 ## What is the difference between differentiation and a value proposition?
 
-Differentiation is the reason clients choose you. A value proposition is the sentence that tells the client that reason: who it is for, and what changes for them.
+Differentiation is the reason clients choose you. A value proposition says that reason to the client: who it is for, and what changes for them.
 
 You find the differentiation first, and then you write the sentence from it.
 
-Writing that sentence in your clients' own words is in [Unique value proposition: what it is, and how a freelancer writes theirs](../unique-value-proposition/). Building an offer from it is in [How to get clients as a freelancer, after going out on your own](../how-to-get-clients-after-going-freelance/).
+Writing that sentence in your clients' own words is in [Unique value proposition: what it is, and how a freelancer writes theirs](../unique-value-proposition/). Building an offer from it is in [the article on getting clients](../how-to-get-clients-after-going-freelance/).
 
 Once you have a sentence like that, you can also set one price for the whole job. I wrote about that in [How to price your services as a freelancer, and write a price quote](../how-to-price-a-service/).
 
@@ -120,4 +120,4 @@ To see what it looks like when it is sent to a client, read the [price quote exa
 
 What looks obvious to you in your work is sometimes exactly what others do not know how to do. It is hard to see from the inside.
 
-So you start from what other people said, and not from what you think about yourself. And if the thought "who am I to say that" comes up, I wrote about it in [Freelance imposter syndrome: what it is, and what to do about it](../impostor-syndrome-for-freelancers/).
+So you start from what other people said, and not from what you think about yourself. If you think "who am I to say that", read [the article on imposter syndrome](../impostor-syndrome-for-freelancers/).
