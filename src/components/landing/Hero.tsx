@@ -59,7 +59,27 @@ const Hero = () => {
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
         <div>
-          <p className="cor-overline-he !text-base">ליווי עסקי לעצמאים, 30 יום</p>
+          {/* On a phone the byline below lands on the second screen, so the
+              first screen showed an offer with no person behind it. In a
+              reading test on 5.12, the readers who came from Erez's profile
+              said they saw no name and no face. The face and the name come up
+              here on a phone; wider screens already show the byline beside
+              the headline. */}
+          <div className="flex items-center gap-4">
+            <img
+              src={portrait}
+              alt=""
+              width={40}
+              height={40}
+              loading="eager"
+              decoding="async"
+              className="h-10 w-10 shrink-0 rounded-full border border-border object-cover md:hidden"
+            />
+            <div>
+              <p className="text-sm font-bold text-foreground md:hidden">ארז טל-שיר</p>
+              <p className="cor-overline-he !text-base">ליווי עסקי לעצמאים, 30 יום</p>
+            </div>
+          </div>
 
           <h1 id="hero-title" className="cor-display mt-5 text-foreground">
             אתם יודעים את העבודה, והקושי הוא למכור אותה
