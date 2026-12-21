@@ -59,7 +59,13 @@ const Hero = () => {
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
         <div>
-          <p className="cor-overline-he !text-base">ליווי עסקי לעצמאים, 30 יום</p>
+          {/* Role line (21.12): in a fixed panel of 6 category questions on
+              ChatGPT, Perplexity and Gemini, the site was named 0 of 18 times,
+              and the consultant sites the engines cited say the role in their
+              first line. The 30-day frame stays in the title and the subtitle. */}
+          <p className="cor-overline-he !text-base">
+            ארז טל-שיר, יועץ עסקי לעצמאים: בידול, הצעת ערך ותמחור
+          </p>
 
           <h1 id="hero-title" className="cor-display mt-5 text-foreground">
             אתם יודעים את העבודה, והקושי הוא למכור אותה
