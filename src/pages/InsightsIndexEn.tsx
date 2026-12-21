@@ -7,6 +7,7 @@ import { pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 import { articlesIn, formatDate, insightsIndexLd } from "@/lib/insights";
 import { insightsEn } from "@/lib/insightsEn";
 import { insightSectionsEn } from "@/data/insightSectionsEn";
+import GlossaryIndex from "@/components/GlossaryIndex";
 import { ArrowRight } from "lucide-react";
 
 /**
@@ -65,6 +66,11 @@ const InsightsIndexEn = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="#terms" className="ld-link">
+                  By term
+                </a>
+              </li>
             </ul>
           </nav>
         </Reveal>
@@ -131,6 +137,8 @@ const InsightsIndexEn = () => {
             </section>
           );
         })}
+
+        <GlossaryIndex lang="en" list={insightsEn} />
       </main>
 
       <SiteFooter lang="en" callLine={false} otherTo="/insights" />

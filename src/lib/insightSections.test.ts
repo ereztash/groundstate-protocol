@@ -11,6 +11,8 @@ import { insightSectionsEn } from "@/data/insightSectionsEn";
 
 /** Live at their addresses and in the sitemap, out of the list on purpose (28.11). */
 const LEFT_OUT = ["one-source-of-meaning", "anatomy-of-a-mistake", "why-prompt-engineering-fails"];
+/** 11.12: no section either; it is the index's second way in, by term (glossary.test.tsx). */
+const GLOSSARY = "glossary";
 
 const inSection = (id: string) =>
   insights
@@ -62,7 +64,7 @@ describe("/insights sections", () => {
 
   it("leave out only the three chosen, so a new article cannot drop out of the list unseen", () => {
     const unlisted = insights.filter((a) => !a.section).map((a) => a.slug).sort();
-    expect(unlisted).toEqual([...LEFT_OUT].sort());
+    expect(unlisted).toEqual([...LEFT_OUT, GLOSSARY].sort());
   });
 
   it("send their way-on links inside the site, to targets that exist", () => {
@@ -127,7 +129,7 @@ describe("/en/insights sections", () => {
 
   it("leave out the same three essays as the Hebrew library", () => {
     const unlisted = insightsEn.filter((a) => !a.section).map((a) => a.slug).sort();
-    expect(unlisted).toEqual([...LEFT_OUT].sort());
+    expect(unlisted).toEqual([...LEFT_OUT, GLOSSARY].sort());
     for (const slug of LEFT_OUT) expect(insightsEn.find((a) => a.slug === slug)?.listed).toBe(false);
   });
 
