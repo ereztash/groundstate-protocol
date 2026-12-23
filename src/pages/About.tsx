@@ -328,7 +328,7 @@ const About = ({ lang = "he" }: { lang?: "he" | "en" }) => {
         </section>
 
         {/* Single CTA — the whole site funnels to the fit call. */}
-        <section dir={en ? "ltr" : "rtl"} className="mx-auto max-w-3xl px-6 pb-20">
+        <section dir={en ? "ltr" : "rtl"} className="mx-auto max-w-3xl px-6 pb-20 pt-16">
           <div className="rounded-xl border border-accent/25 bg-card/60 p-6 text-start md:p-8">
             <p className="cor-heading text-foreground">{t.ctaTitle}</p>
             <p className="mt-3 text-sm leading-relaxed text-foreground">{t.ctaBody}</p>
