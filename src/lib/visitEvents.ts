@@ -53,6 +53,10 @@ const STEPS: Record<string, string> = {
   form_submit: "form-sent",
   calendar_open: "calendar",
   weekly_signup: "weekly", // the weekly question, from the footer (23.12)
+  bidul_complete: "bidul-done", // the five questions finished: who sees the send step (23.12)
+  bidul_one_complete: "bidul-one-done", // the one-question sheet finished (23.12)
+  bidul_en_complete: "bidul-done", // the same in English; the page tells them apart
+  bidul_en_one_complete: "bidul-one-done",
 };
 
 /** Counts an analytics event when it is one of those; any other name is dropped. */
