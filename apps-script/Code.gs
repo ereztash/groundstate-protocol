@@ -63,6 +63,16 @@ const MAX_CONFIRMATIONS_PER_DAY = 20;
 // alerts. Leads are still written to the sheet regardless of this cap.
 const MAX_NOTIFICATIONS_PER_DAY = 50;
 
+// The weekly question (23.12.2026): a small sign up in the footer, kept apart
+// from the leads. It gets no reply promise and no lead alert. One plain mail to
+// the owner per sign up, with this subject, is what his newsletter list reads;
+// change the subject or the "email:" line only together with that reader.
+const WEEKLY_SHEET = "Weekly";
+const WEEKLY_SUBJECT = "נרשם לשאלה השבועית [corsys-weekly]";
+const WEEKLY_WORDS =
+  "שלחו לי פעם בשבוע במייל שאלה אחת ששאלו את ארז בשיחה, והתשובה שלו";
+const MAX_WEEKLY_PER_DAY = 40;
+
 // Appending to this list is safe: existing sheets keep their columns and the
 // new ones fill from the next submission onward. Do NOT reorder — rows are
 // written by mapping this array, so a reorder shifts historical columns.
@@ -246,7 +256,7 @@ function getLeadsSheet() {
   if (!sheet) {
     var all = ss.getSheets();
     for (var i = 0; i < all.length; i++) {
-      if (all[i].getName() !== CONFIG_SHEET) {
+      if (all[i].getName() !== CONFIG_SHEET && all[i].getName() !== WEEKLY_SHEET) {
         sheet = all[i];
         break;
       }
@@ -376,6 +386,37 @@ function confirmToLead(row) {
   }
 }
 
+/**
+ * One sign up to the weekly question. Returns false when nothing was kept, so
+ * the page never says "signed up" to someone who was not.
+ */
+function weeklySignup(data) {
+  var email = String(data.email || "").trim();
+  if (!NOTIFY_EMAIL || email.length > 120 || !isEmail(email)) return false;
+  var page = /^\/[a-z0-9\/_-]{0,80}$/i.test(String(data.page || "")) ? String(data.page) : "/";
+
+  // Runs inside doPost's lock, so the read-increment is safe.
+  var props = PropertiesService.getScriptProperties();
+  var dayKey = "weeklyCount_" + Utilities.formatDate(
+    new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");
+  var today = Number(props.getProperty(dayKey) || "0");
+  if (today >= MAX_WEEKLY_PER_DAY) return false;
+  props.setProperty(dayKey, String(today + 1));
+
+  var at = new Date().toISOString();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(WEEKLY_SHEET) || ss.insertSheet(WEEKLY_SHEET, ss.getNumSheets());
+  if (sheet.getLastRow() === 0) sheet.appendRow(["at", "email", "page", "words"]);
+  sheet.appendRow([at, sheetCell(email), sheetCell(page), WEEKLY_WORDS]);
+
+  MailApp.sendEmail(
+    NOTIFY_EMAIL,
+    WEEKLY_SUBJECT,
+    "email: " + email + "\npage: " + page + "\nat: " + at + "\nwords: " + WEEKLY_WORDS + "\n"
+  );
+  return true;
+}
+
 function doPost(e) {
   // Serialize writes so two near-simultaneous submits can't collide.
   var lock = LockService.getScriptLock();
@@ -397,6 +438,10 @@ function doPost(e) {
     // adds the hidden field.
     if (data.company) {
       return jsonOut({ success: true });
+    }
+
+    if (data.kind === "weekly") {
+      return jsonOut({ success: weeklySignup(data) });
     }
 
     // Defence in depth — the client also caps these.

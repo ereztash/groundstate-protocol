@@ -9,7 +9,7 @@ export const APPS_SCRIPT_URL =
   (import.meta.env.VITE_APPS_SCRIPT_URL as string | undefined) ||
   "https://script.google.com/macros/s/AKfycbzzm6oH7_rc1VhJPj8o_lHz3fcho6IkFsqJ0wVOdlVZPOHCQ2F_MajUnBDoxHAdglii/exec";
 
-const SECRET_TOKEN =
+export const SECRET_TOKEN =
   (import.meta.env.VITE_APPS_SCRIPT_SECRET as string | undefined) ||
   "5e197f8f78d12cdd1e2bb77cc1dd44e9";
 
