@@ -15,6 +15,7 @@ import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
+import { replyWhen } from "@/lib/replyPromise";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import {
   routeExamples,
@@ -774,25 +775,10 @@ const Bidul = () => {
     </div>
   );
 
-  /** The step to Erez, the copy, print and edit links, and the status line. */
-  const sendRow = (
+  /** The copy, print and edit links, and the status line. */
+  const sheetTools = (
     <>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          {...keepToLink(onOne ? "whatsapp_bidul_one" : "whatsapp_bidul_sheet", waHref)}
-          className="ld-cta w-full shrink-0 sm:w-auto"
-        >
-          <WhatsAppIcon className="h-5 w-5 shrink-0" />
-          לשלוח את הדף לארז בוואטסאפ
-          <span className="sr-only"> (נפתח בוואטסאפ)</span>
-        </a>
-        <p className="text-sm leading-relaxed text-foreground">
-          הדף נפתח אצלכם בוואטסאפ כהודעה מוכנה, ואתם שולחים.
-        </p>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-5">
+      <div className="flex flex-wrap items-center gap-x-5">
         <button type="button" className="bd-textbtn" onClick={onCopy}>
           להעתיק את הדף
         </button>
@@ -811,6 +797,41 @@ const Bidul = () => {
             : ""}
       </p>
     </>
+  );
+
+  /* Erez's own two lines on the finished sheet, still blank: what comes back
+     to whoever sends it, seen before the button and not two sections below it
+     (23.12). They stand right under the reader's words, and stay off paper. */
+  const erezLines = (
+    <div className="bd-erez bd-noprint">
+      <div className="bd-erez__n">
+        <img src={pub(portrait)} alt="" width={160} height={160} decoding="async" className="bd-erez__face" />
+      </div>
+      <div className="bd-erez__lines">
+        <p className="text-xs font-bold text-primary">ארז טל-שיר, אחרי שתשלחו</p>
+        <p className="bd-erez__line">מה אני שומע בדף</p>
+        <p className="bd-erez__line">מה חסר כדי שלקוח יגיד "זה בשבילי"</p>
+      </div>
+      <div className="bd-erez__send">
+        <p className="leading-relaxed text-foreground">
+          שלחו לי את הדף, ואכתוב לכם את שתי השורות {replyWhen()}. אם נקבע
+          שיחה, נתחיל מהן.
+        </p>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          {...keepToLink(onOne ? "whatsapp_bidul_one" : "whatsapp_bidul_sheet", waHref)}
+          className="ld-cta mt-4 w-full sm:w-auto"
+        >
+          <WhatsAppIcon className="h-5 w-5 shrink-0" />
+          לשלוח את הדף לארז בוואטסאפ
+          <span className="sr-only"> (נפתח בוואטסאפ)</span>
+        </a>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          הדף נפתח אצלכם בוואטסאפ כהודעה מוכנה, ואתם שולחים.
+        </p>
+      </div>
+    </div>
   );
 
   /* The break a page cannot give: the sheet goes to the reader's own chat,
@@ -1085,11 +1106,12 @@ const Bidul = () => {
                       </p>
                     </div>
                   </div>
+                  {erezLines}
                   {sheetFoot("answer")}
                 </article>
 
-                <div className="bd-noprint mt-8">
-                  {sendRow}
+                <div className="bd-noprint mt-6">
+                  {sheetTools}
 
                   {/* The long way, with this answer already in its place. */}
                   <div className="mt-6 max-w-xl border-t border-foreground/15 pt-5 text-sm leading-relaxed text-foreground">
@@ -1236,6 +1258,7 @@ const Bidul = () => {
                       <span className="cor-point">.</span>
                     </h2>
                   </div>
+                  {erezLines}
 
                   <ol className="bd-rows">
                     {lines.map((line, i) => (
@@ -1256,8 +1279,8 @@ const Bidul = () => {
                   {sheetFoot("sentence")}
                 </article>
 
-                <div className="bd-noprint mt-8">
-                  {sendRow}
+                <div className="bd-noprint mt-6">
+                  {sheetTools}
                   {selfBlock()}
                 </div>
               </>

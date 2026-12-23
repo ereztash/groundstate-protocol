@@ -155,6 +155,25 @@ describe("Bidul, the five-question sheet", () => {
     expect(marked).toEqual(["מקצועי", "אישי"]);
   });
 
+  it("says what comes back, and when, right above the one button that sends", () => {
+    const { container } = renderPage();
+    chooseFive();
+    fillAll();
+
+    const erez = container.querySelector(".bd-erez")!;
+    const text = erez.textContent!;
+    const back = text.indexOf("מה חסר כדי שלקוח יגיד");
+    const when = text.search(/עד סוף יום העבודה|ביום העבודה הבא/);
+    const button = text.indexOf("לשלוח את הדף לארז בוואטסאפ");
+    expect(back).toBeGreaterThan(-1);
+    expect(when).toBeGreaterThan(back);
+    expect(button).toBeGreaterThan(when);
+    // Under the reader's sentence and above the answers, and never on paper.
+    const rows = container.querySelector(".bd-rows")!;
+    expect(erez.compareDocumentPosition(rows) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(erez).toHaveClass("bd-noprint");
+  });
+
   it("sends the sheet in a chat that opens with the counted line", () => {
     renderPage();
     chooseFive();

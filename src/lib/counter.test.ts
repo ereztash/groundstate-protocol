@@ -167,6 +167,15 @@ describe("cookieless events", () => {
     expect(events(count)).toEqual(["calendar:/"]);
   });
 
+  it("counts a finished sheet once, and the one-question sheet apart from it", async () => {
+    const { count, countStep } = await started();
+    countStep("bidul_complete");
+    countStep("bidul_complete");
+    countStep("bidul_one_complete");
+    await flush();
+    expect(events(count)).toEqual(["bidul-done:/", "bidul-one-done:/"]);
+  });
+
   it("counts a click to the five questions, and not to other pages", async () => {
     const { count } = await started();
     const links = ["/bidul", "/bidul-old", "/protocol", "/en/bidul/", "/en/bidul-old"].map((href) => {

@@ -508,6 +508,73 @@
   font-size: 1.0625rem;
 }
 
+/* ── Erez's two lines, blank until the sheet is sent ───────────────────── */
+
+/* The same margin and rule as the rows below, with his face where they have a
+   number, so the two blank lines read as the part of the sheet still missing. */
+.bd-erez {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  border-top: 1.5px solid hsl(var(--foreground) / 0.7);
+  background: hsl(var(--primary) / 0.05);
+}
+.bd-erez__n {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  border-inline-end: 1.5px solid hsl(var(--primary) / 0.4);
+}
+.bd-erez__lines {
+  padding: 1rem 1rem 0;
+}
+/* On a phone the step takes the whole width of the sheet, so the button stays
+   on one line and above the consent bar. */
+.bd-erez__send {
+  grid-column: 1 / -1;
+  padding: 1rem 1.25rem 1.25rem;
+  text-wrap: pretty;
+}
+.bd-erez__send .ld-cta {
+  padding-inline: 0.75rem;
+}
+.bd-erez__face {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+.bd-erez__line {
+  padding-top: 0.5rem;
+  padding-bottom: 1.625rem;
+  border-bottom: 1px solid hsl(var(--primary) / 0.7);
+  font-family: 'Frank Ruhl Libre', 'Heebo', serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: hsl(var(--foreground));
+}
+@media (min-width: 640px) {
+  .bd-erez__lines {
+    padding: 1.125rem 1.5rem 0 1.5rem;
+    padding-inline-start: 1.75rem;
+  }
+  .bd-erez__line {
+    padding-bottom: 2.25rem;
+    font-size: 1.25rem;
+  }
+  .bd-erez__send {
+    grid-column: 2;
+    padding: 1.25rem 1.5rem 1.5rem;
+    padding-inline-start: 1.75rem;
+  }
+  .bd-erez__send .ld-cta {
+    padding-inline: 1.75rem;
+  }
+  .bd-erez__n {
+    grid-row: 1 / span 2;
+  }
+}
+
 /* ── Print: the sheet alone, on the paper in the printer ───────────────── */
 
 @media print {
