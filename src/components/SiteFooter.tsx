@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CorMark, CorSeal } from "@/components/brand/CorMark";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
@@ -19,6 +20,32 @@ import { LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/co
  * link goes to `otherTo`, the same page in the other language, where the page
  * passes it.
  */
+
+const WeeklyQuestion = lazy(() => import("@/components/WeeklyQuestion"));
+
+/**
+ * The sign up to the weekly question (23.12, Erez asked for it on the site).
+ * At the end of the page, for a reader who is not ready to pick a time. It
+ * loads after the page and stays out of the prerendered HTML, as in
+ * CoherenceVisual: the landing page is hydrated, and a lazy part inside it
+ * would not match. The wrapper holds the place and the #weekly address.
+ */
+const WeeklySlot = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if ((window as unknown as { __PRERENDER__?: boolean }).__PRERENDER__) return;
+    setReady(true);
+  }, []);
+  return (
+    <div id="weekly" className="mb-10 border-b border-[#3A3A52] pb-8" style={{ minHeight: 224 }}>
+      {ready && (
+        <Suspense fallback={null}>
+          <WeeklyQuestion />
+        </Suspense>
+      )}
+    </div>
+  );
+};
 
 type FooterLink = { to: string; label: string; lang?: string };
 
@@ -70,6 +97,7 @@ const T = {
  * `callLine={false}` drops the free-call line above the footer. A door page
  * (2026-11-23) closes on one small step and carries no word on payment, since
  * the fear of paying for help is its own barrier in the map of the sprint buyer.
+ * The weekly question goes with it, so the small step stays the only one.
  */
 const SiteFooter = ({
   lang = "he",
@@ -97,6 +125,7 @@ const SiteFooter = ({
             </a>
           </p>
         )}
+        {lang === "he" && callLine && <WeeklySlot />}
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-1.5">
             <p className="flex items-center gap-2.5 font-heading text-lg font-black">

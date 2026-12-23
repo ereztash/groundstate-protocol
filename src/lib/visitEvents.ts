@@ -52,6 +52,7 @@ const STEPS: Record<string, string> = {
   booking_scheduled: "booked",
   form_submit: "form-sent",
   calendar_open: "calendar",
+  weekly_signup: "weekly", // the weekly question, from the footer (23.12)
 };
 
 /** Counts an analytics event when it is one of those; any other name is dropped. */
