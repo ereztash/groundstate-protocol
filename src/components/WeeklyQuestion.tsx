@@ -66,6 +66,7 @@ const WeeklyQuestion = () => {
               inputMode="email"
               autoComplete="email"
               dir="ltr"
+              placeholder="name@example.com"
               required
               value={email}
               onChange={(e) => {

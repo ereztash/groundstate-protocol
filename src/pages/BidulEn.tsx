@@ -1353,7 +1353,7 @@ const BidulEn = () => {
                 height={160}
                 loading="lazy"
                 decoding="async"
-                className="bd-portrait rounded-sm border border-border object-cover"
+                className="bd-portrait rounded-full border border-border object-cover"
               />
               <Voice voice={worksheetVoicesEn.alreadyThere} className="border-t border-foreground/15 pt-6" />
             </div>
