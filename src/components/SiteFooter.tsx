@@ -37,7 +37,7 @@ const WeeklySlot = () => {
     setReady(true);
   }, []);
   return (
-    <div id="weekly" className="mb-10 border-b border-[#3A3A52] pb-8" style={{ minHeight: 224 }}>
+    <div id="weekly" className="mb-10 min-h-80 border-b border-[#3A3A52] pb-8 sm:min-h-56">
       {ready && (
         <Suspense fallback={null}>
           <WeeklyQuestion />

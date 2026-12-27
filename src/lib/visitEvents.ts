@@ -35,6 +35,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/calendly\.com\//i, "calendar"],
   [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
   [/^\/en\/bidul(?:[/?#]|$)/, "bidul-en"], // the same in English (3.12), counted apart
+  [/^https:\/\/www\.linkedin\.com\/newsletters\//i, "newsletter"], // the weekly question on LinkedIn (28.12)
   [/^tel:/i, "phone"],
   [/^mailto:/i, "mail"],
 ];
