@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { trackCtaClick } from "@/lib/analytics";
+import { NEWSLETTER_SUBSCRIBERS_HE, NEWSLETTER_URL } from "@/lib/contact";
 import SectionHead from "./SectionHead";
 
 const portrait = `${import.meta.env.BASE_URL}portrait.webp`;
@@ -101,9 +103,26 @@ const FitSection = () => (
           <p className="cor-body-lg mt-4 text-foreground">
             היה לי ידע וניסיון מתחומים מגוונים, ולא הבנתי איך אני גוזר את כולם למשהו אחד שמגיע לו כסף. ניסיתי המון זמן להבין את זה, ומשם יצא התהליך שאני עושה היום.
           </p>
-          <Link to="/about" className="ld-link mt-4 inline-block">
-            עוד עליי
-          </Link>
+          {/* A way to judge him before giving him half an hour: his own
+              answers, and how many people chose to get them (28.12). */}
+          <p className="cor-body-lg mt-4 text-foreground">
+            לפני שמדברים איתי אפשר לראות איך אני חושב. פעם בשבוע אני עונה בניוזלטר שלי על שאלה אחת ששאלו אותי בשיחה, ויש לו {NEWSLETTER_SUBSCRIBERS_HE}.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
+            <a
+              href={NEWSLETTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCtaClick("newsletter_fit")}
+              className="ld-link"
+            >
+              לקרוא את הניוזלטר
+              <span className="sr-only"> (נפתח בלינקדאין)</span>
+            </a>
+            <Link to="/about" className="ld-link">
+              עוד עליי
+            </Link>
+          </div>
         </div>
       </div>
     </div>
