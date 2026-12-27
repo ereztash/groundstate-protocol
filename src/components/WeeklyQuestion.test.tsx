@@ -24,7 +24,7 @@ describe("weekly question sign up", () => {
     vi.stubGlobal("fetch", f);
     show();
     send(" dana@example.com ");
-    await screen.findByText(/נרשמתם/);
+    await screen.findByText(/כמעט סיימנו/);
     const body = JSON.parse(f.mock.calls[0][1].body);
     expect(body).toMatchObject({ kind: "weekly", email: "dana@example.com", company: "" });
     expect(body).not.toHaveProperty("fullName");
@@ -35,7 +35,7 @@ describe("weekly question sign up", () => {
     show();
     send("dana@example.com");
     await screen.findByText(/לא נקלטה/);
-    expect(screen.queryByText(/נרשמתם/)).toBeNull();
+    expect(screen.queryByText(/כמעט סיימנו/)).toBeNull();
   });
 
   it("stops a broken address before it is sent", async () => {

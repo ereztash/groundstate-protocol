@@ -48,7 +48,7 @@ const WeeklyQuestion = () => {
       <div role="status">
         {state === "done" && (
           <p className="mt-2 text-base leading-relaxed">
-            נרשמתם. בקרוב יגיע אליכם מייל קצר שמאשר את זה.
+            כמעט סיימנו. בקרוב יגיע אליכם מייל קצר, וההרשמה נכנסת כשעונים עליו ״כן״.
           </p>
         )}
       </div>
