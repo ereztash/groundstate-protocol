@@ -1,3 +1,4 @@
+import { LINKEDIN_NEWSLETTER_URL, LINKEDIN_URL } from "./contact";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -126,9 +127,15 @@ describe("cookieless events", () => {
   const events = (count: ReturnType<typeof vi.fn>) =>
     count.mock.calls.map((c) => c[0]).filter((v) => v?.event).map((v) => v.path);
 
-  it("counts a chat with Erez, a share, and the calendar apart, once each per page", async () => {
+  it("counts a chat with Erez, a share, the calendar and the newsletter apart, once each per page", async () => {
     const { count } = await started();
-    const links = ["https://wa.me/972500000000?text=hi", "https://wa.me/?text=hi", "https://calendly.com/x/y"].map(
+    const links = [
+      "https://wa.me/972500000000?text=hi",
+      "https://wa.me/?text=hi",
+      "https://calendly.com/x/y",
+      LINKEDIN_NEWSLETTER_URL,
+      LINKEDIN_URL, // the profile is not counted here
+    ].map(
       (href) => {
         const a = document.createElement("a");
         a.href = href;
@@ -142,7 +149,7 @@ describe("cookieless events", () => {
       links.forEach((a) => a.querySelector("span")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
       links[0].dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
       await flush();
-      expect(events(count)).toEqual(["whatsapp:/", "whatsapp-share:/", "calendar:/"]);
+      expect(events(count)).toEqual(["whatsapp:/", "whatsapp-share:/", "calendar:/", "newsletter:/"]);
       expect(count).toHaveBeenCalledWith({ event: true, path: "whatsapp:/", title: "whatsapp" });
     } finally {
       links.forEach((a) => a.remove());
