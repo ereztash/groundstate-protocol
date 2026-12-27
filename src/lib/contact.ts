@@ -146,28 +146,16 @@ export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
 };
 
 /**
- * The weekly question as a LinkedIn newsletter: the second channel of the same
- * newsletter as the mail sign up in WeeklyQuestion. 811 subscribers on
- * 2026-12-28, from the newsletter's own page. They subscribed on LinkedIn, not
- * by mail, so every line that uses the number says LinkedIn. A floor, as above.
+ * Erez's newsletter, "השאלה השבועית": one newsletter that people get by mail or
+ * through LinkedIn, so the copy says "newsletter" and names no channel (Erez,
+ * 28.12). 811 subscribers on 2026-12-28, from the newsletter's own page. A
+ * floor, as above. The page opens without a LinkedIn account.
+ *
+ * Each number stands where the reader has the question it answers: followers
+ * beside the name at the top (who is this), subscribers where the page says who
+ * is on the call and above the sign-up field. The yearly reach (128,000 people)
+ * answered none of them and left the page on 28.12.
  */
-export const LINKEDIN_NEWSLETTER_URL = "https://www.linkedin.com/newsletters/7542732295082958848/";
+export const NEWSLETTER_URL = "https://www.linkedin.com/newsletters/7542732295082958848/";
 
-export const LINKEDIN_SUBSCRIBERS_HE = "מעל 800 מנויים";
-
-export const LINKEDIN_NEWSLETTER: Record<Lang, string> = {
-  he: `${LINKEDIN_SUBSCRIBERS_HE} לניוזלטר שלי בלינקדאין`,
-  en: "800+ subscribers to my LinkedIn newsletter, in Hebrew",
-};
-
-/**
- * "Members reached" in the same export, 2025-12-03 to 2026-12-02: 128,777
- * distinct LinkedIn members saw at least one post (624,499 impressions).
- * This is the content signal; the follower count mostly tracks connections.
- * It covers a rolling year, so it can go down: refresh it from each yearly
- * export, and change the wording if it does.
- */
-export const LINKEDIN_REACH: Record<Lang, string> = {
-  he: "128 אלף אנשים ראו את הפוסטים שלי בשנה האחרונה",
-  en: "128,000 people saw my posts in the past year",
-};
+export const NEWSLETTER_SUBSCRIBERS_HE = "מעל 800 מנויים";

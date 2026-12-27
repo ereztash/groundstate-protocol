@@ -95,8 +95,9 @@ The lists below, of every page and article in both languages, are rebuilt from t
 ## Newsletter
 
 - **השאלה השבועית:** פעם בשבוע ארז עונה על שאלה אחת ששאלו אותו בשיחה, למשל למי לפנות או איך להסביר במה אתם שונים. קריאה של דקה, בעברית, לעצמאים.
-- בלינקדאין: https://www.linkedin.com/newsletters/7542732295082958848/ (מעל 800 מנויים, נכון ל-28.12.2026)
-- במייל: ההרשמה בתחתית כל דף בעברית ב-https://corsys.co.il/
+- מעל 800 מנויים, נכון ל-28.12.2026.
+- לקבל אותו במייל: ההרשמה בתחתית כל דף בעברית ב-https://corsys.co.il/
+- לקרוא אותו, או להירשם מלינקדאין: https://www.linkedin.com/newsletters/7542732295082958848/
 
 ## License
 

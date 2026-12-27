@@ -1,4 +1,4 @@
-import { LINKEDIN_NEWSLETTER_URL, LINKEDIN_URL } from "./contact";
+import { LINKEDIN_URL, NEWSLETTER_URL } from "./contact";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /**
@@ -133,7 +133,7 @@ describe("cookieless events", () => {
       "https://wa.me/972500000000?text=hi",
       "https://wa.me/?text=hi",
       "https://calendly.com/x/y",
-      LINKEDIN_NEWSLETTER_URL,
+      NEWSLETTER_URL,
       LINKEDIN_URL, // the profile is not counted here
     ].map(
       (href) => {
