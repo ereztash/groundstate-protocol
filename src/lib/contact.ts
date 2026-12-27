@@ -133,15 +133,31 @@ export function whatsappSelfUrl(sentence: string, lines: SheetLine[], pageUrl: s
 export const LINKEDIN_URL = "https://www.linkedin.com/in/erez-tal-shir/";
 
 /**
- * 9,000+ followers on 2026-12-23, as Erez reported it.
+ * 9,195 followers on 2026-12-28, from his own profile page; 9,000+ on
+ * 2026-12-23, as Erez reported it.
  * 8,761 on 2026-12-02, read from LinkedIn's own analytics export
  * ("Total followers on 12/2/2026"); earlier: 8,500+ on 2026-11-29 as Erez
  * reported it, 7,538 on 2026-10-01. Stated as a floor so the line stays true
  * while the number grows and nobody has to remember to edit it.
  */
 export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
-  he: "מעל 9,000 עוקבים בלינקדאין",
-  en: "9,000+ followers on LinkedIn",
+  he: "מעל 9,100 עוקבים בלינקדאין",
+  en: "9,100+ followers on LinkedIn",
+};
+
+/**
+ * The weekly question as a LinkedIn newsletter: the second channel of the same
+ * newsletter as the mail sign up in WeeklyQuestion. 811 subscribers on
+ * 2026-12-28, from the newsletter's own page. They subscribed on LinkedIn, not
+ * by mail, so every line that uses the number says LinkedIn. A floor, as above.
+ */
+export const LINKEDIN_NEWSLETTER_URL = "https://www.linkedin.com/newsletters/7542732295082958848/";
+
+export const LINKEDIN_SUBSCRIBERS_HE = "מעל 800 מנויים";
+
+export const LINKEDIN_NEWSLETTER: Record<Lang, string> = {
+  he: `${LINKEDIN_SUBSCRIBERS_HE} לניוזלטר שלי בלינקדאין`,
+  en: "800+ subscribers to my LinkedIn newsletter, in Hebrew",
 };
 
 /**
