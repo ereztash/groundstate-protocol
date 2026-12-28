@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { trackCtaClick } from "@/lib/analytics";
 import { outreachCount, program } from "@/data/sprint-stages";
 import { videoTestimonial } from "@/lib/clients";
-import { LINKEDIN_FOLLOWERS, LINKEDIN_NEWSLETTER, LINKEDIN_NEWSLETTER_URL, LINKEDIN_REACH, LINKEDIN_URL, whatsappUrl } from "@/lib/contact";
+import { LINKEDIN_FOLLOWERS, LINKEDIN_URL, whatsappUrl } from "@/lib/contact";
 import { LinkedInIcon } from "@/components/brand/SocialIcons";
 import { useDiagnosticForm } from "./DiagnosticFormProvider";
 
@@ -197,19 +197,6 @@ const Hero = () => {
                 {LINKEDIN_FOLLOWERS.he}
                 <span className="sr-only"> (נפתח בלינקדאין)</span>
               </a>
-              <p className="text-muted-foreground">
-                <a
-                  href={LINKEDIN_NEWSLETTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackCtaClick("newsletter_hero")}
-                  className="font-semibold text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-primary"
-                >
-                  {LINKEDIN_NEWSLETTER.he}
-                  <span className="sr-only"> (נפתח בלינקדאין)</span>
-                </a>
-              </p>
-              <p className="text-muted-foreground">{LINKEDIN_REACH.he}</p>
             </div>
           </div>
         </div>

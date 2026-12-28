@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
-import { LINKEDIN_NEWSLETTER_URL, LINKEDIN_SUBSCRIBERS_HE } from "@/lib/contact";
+import { NEWSLETTER_SUBSCRIBERS_HE } from "@/lib/contact";
 import { isEmail, signUpWeekly, WEEKLY_WORDS } from "@/lib/weekly";
 
 /**
@@ -55,6 +55,9 @@ const WeeklyQuestion = () => {
       </div>
       {state !== "done" && (
         <form onSubmit={onSubmit} noValidate className="mt-2">
+          <p className="mb-2 text-base font-bold leading-relaxed">
+            לניוזלטר שלי יש כבר {NEWSLETTER_SUBSCRIBERS_HE}.
+          </p>
           <label htmlFor="weekly-email" className="block text-base leading-relaxed">
             {WEEKLY_WORDS}.
           </label>
@@ -99,20 +102,6 @@ const WeeklyQuestion = () => {
           </div>
           <p role="alert" className="mt-2 text-sm font-bold">
             {error}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed">
-            השאלה יוצאת גם בלינקדאין, ושם יש לה{" "}
-            <a
-              href={LINKEDIN_NEWSLETTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("cta_click", { cta_name: "newsletter_footer" })}
-              className="underline underline-offset-4"
-            >
-              {LINKEDIN_SUBSCRIBERS_HE}
-              <span className="sr-only"> (נפתח בלינקדאין)</span>
-            </a>
-            .
           </p>
           <p id="weekly-note" className="mt-2 text-xs leading-relaxed text-[#D2D0DB]">
             להפסקה מספיק לענות למייל ״הסר״.{" "}

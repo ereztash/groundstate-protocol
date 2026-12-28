@@ -16,9 +16,6 @@ import { trackCtaClick } from "@/lib/analytics";
 import { testimonials, videoTestimonial } from "@/lib/clients";
 import {
   LINKEDIN_FOLLOWERS,
-  LINKEDIN_NEWSLETTER,
-  LINKEDIN_NEWSLETTER_URL,
-  LINKEDIN_REACH,
   LINKEDIN_URL,
   WHATSAPP_DISPLAY,
   whatsappUrl,
@@ -160,18 +157,6 @@ function Hero() {
                 {LINKEDIN_FOLLOWERS.en}
                 <span className="sr-only">{proof.opensLinkedIn}</span>
               </a>
-              <p className="text-muted-foreground">
-                <a
-                  href={LINKEDIN_NEWSLETTER_URL}
-                  {...ext}
-                  onClick={onCta("newsletter_en_hero")}
-                  className="font-semibold text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-primary"
-                >
-                  {LINKEDIN_NEWSLETTER.en}
-                  <span className="sr-only">{proof.opensLinkedIn}</span>
-                </a>
-              </p>
-              <p className="text-muted-foreground">{LINKEDIN_REACH.en}</p>
             </div>
           </div>
         </div>
