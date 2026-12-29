@@ -6,6 +6,7 @@ import { useOptionalDiagnosticForm } from "@/components/landing/DiagnosticFormPr
 import { CorMark } from "@/components/brand/CorMark";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import ThemeToggle from "@/components/ThemeToggle";
+import WebinarStrip from "@/components/WebinarStrip";
 import { WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/contact";
 
 /**
@@ -122,10 +123,11 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
     }
   };
 
+  // Keyboard focus on a link in the bar brings the bar back: on a phone it
+  // has slid away on scroll down, and the focused link sat off-screen
+  // (measured 5.12: 18 tab stops on five pages at 390, 0 with this).
   return (
-    // Keyboard focus on a link in the bar brings the bar back: on a phone it
-    // has slid away on scroll down, and the focused link sat off-screen
-    // (measured 5.12: 18 tab stops on five pages at 390, 0 with this).
+    <>
     <header
       onFocus={() => setHidden(false)}
       className={`fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/95 backdrop-blur-md transition-transform duration-[320ms] ${
@@ -263,6 +265,8 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
         </nav>
       )}
     </header>
+    {lang === "he" && <WebinarStrip />}
+    </>
   );
 };
 

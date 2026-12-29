@@ -6,7 +6,7 @@ import { articleHtml } from "./articleHtml";
 
 export default defineConfig({
   plugins: [articleHtml(), react()],
-  define: insightSlugsDefine,
+  define: { ...insightSlugsDefine, __BUILT_AT__: Date.now() },
   test: {
     environment: "jsdom",
     globals: true,

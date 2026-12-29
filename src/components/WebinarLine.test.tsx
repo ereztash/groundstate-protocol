@@ -16,25 +16,30 @@ describe("the webinar lines", () => {
       const at = new Date(w.start);
       const il = (o: Intl.DateTimeFormatOptions) =>
         new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", ...o }).format(at);
-      expect(w.text).toContain(`${il({ weekday: "long" })}, ${il({ day: "numeric", month: "numeric" })}, `);
-      expect(w.text).toContain(`בשעה ${il({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`);
-      expect(w.url).toMatch(/^https:\/\/maapes-events\.vercel\.app\/[a-z0-9-]+\/\?src=site$/);
+      expect(w.when).toBe(
+        `${il({ weekday: "long" })}, ${il({ day: "numeric", month: "numeric" })}, ` +
+          `בשעה ${il({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`,
+      );
+      expect(w.url).toMatch(/^https:\/\/maapes-events\.vercel\.app\/[a-z0-9-]+\/$/);
     }
   });
 
   it("shows every coming webinar with its own sign up link, nearest first", () => {
     vi.setSystemTime(START - 60_000);
     const { container } = render(<WebinarLine />);
-    for (const w of [first, second]) expect(container.textContent).toContain(w.text);
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([first.url, second.url]);
+    for (const w of [first, second]) expect(container.textContent).toContain(`ב${w.when}, ${w.about}`);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      `${first.url}?src=site`,
+      `${second.url}?src=site`,
+    ]);
   });
 
   it("drops each line at its own start, also on a page that was left open", () => {
     vi.setSystemTime(START - 60_000);
     const { container } = render(<WebinarLine />);
     act(() => void vi.advanceTimersByTime(60_000));
-    expect(container.textContent).not.toContain(first.text);
-    expect(container.textContent).toContain(second.text);
+    expect(container.textContent).not.toContain(first.about);
+    expect(container.textContent).toContain(second.about);
     act(() => void vi.advanceTimersByTime(Date.parse(second.start) - START));
     expect(container).toBeEmptyDOMElement();
   });
