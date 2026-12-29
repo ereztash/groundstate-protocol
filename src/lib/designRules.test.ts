@@ -130,6 +130,12 @@ describe("design rules (the operator's blind spot, 29.11)", () => {
     expect(off, `replace with <ArrowLeft /> or <ArrowRight />:\n${off.join("\n")}`).toEqual([]);
   });
 
+  // On /protocol the charcoal bands stay charcoal in both themes. Their text took the page's background colour, so in the dark theme it was charcoal on charcoal (29.12).
+  it("does not colour text with the page's background, which turns over in the dark theme", () => {
+    const off = code.filter(({ text }) => text.includes("text-[hsl(var(--background))]")).map(({ file }) => file);
+    expect(off).toEqual([]);
+  });
+
   it("does not add a new corner radius", () => {
     const used = [...new Set(collect((base) => RADIUS.test(base)).map((l) => l.split(/\s+/).pop()!.split(":").pop()!))];
     const added = used.filter((r) => !RADII_IN_USE.includes(r));

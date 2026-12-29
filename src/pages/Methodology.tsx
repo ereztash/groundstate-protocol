@@ -98,7 +98,7 @@ const PRINCIPLES = [
 // `.dark`, so the booking button kept the light page's ink and sat charcoal on
 // charcoal (28.11). `cor-ink` (index.css) gives it the `.dark` button: clinical
 // white with charcoal text, as on the home page's dark bands.
-const DARK = "bg-[#1C1C2E] text-[hsl(var(--background))] cor-ink";
+const DARK = "bg-[#1C1C2E] text-[#EBEAF0] cor-ink";
 
 const HE_PAGE = {
   title: "המתודולוגיה, הפרוטוקול של COR-SYS | ארז טל-שיר",
@@ -214,10 +214,10 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
               <p className="text-xs font-semibold text-[#D39A62]">
                 {t.heroOverline}
               </p>
-              <h1 className="cor-display mt-4 text-[hsl(var(--background))]">
+              <h1 className="cor-display mt-4 text-[#EBEAF0]">
                 {t.heroTitle}
               </h1>
-              <p className="cor-body-lg mt-5 max-w-md text-[hsl(var(--background))]/75">
+              <p className="cor-body-lg mt-5 max-w-md text-[#EBEAF0]/75">
                 {t.heroBody}
               </p>
               <div className="mt-8">
@@ -293,7 +293,7 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
             <Reveal className="max-w-2xl">
               <h2
                 id="why-title"
-                className="cor-title text-[hsl(var(--background))]"
+                className="cor-title text-[#EBEAF0]"
               >
                 {t.whyTitle}
               </h2>
@@ -303,10 +303,10 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
               {t.principles.map((p) => (
                 <RevealItem key={p.title} as="li" className="flex flex-col">
                   <div className="mb-4 h-px w-10 bg-accent" />
-                  <h3 className="cor-subheading text-[hsl(var(--background))]">
+                  <h3 className="cor-subheading text-[#EBEAF0]">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--background))]/70">
+                  <p className="mt-2 text-sm leading-relaxed text-[#EBEAF0]/70">
                     {p.body}
                   </p>
                 </RevealItem>
@@ -355,10 +355,10 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
         {/* Closing CTA — dark bookend. */}
         <section dir={dir} className={`${DARK} py-20 md:py-28`}>
           <Reveal className="mx-auto max-w-2xl px-6 text-center">
-            <h2 className="cor-title text-[hsl(var(--background))]">
+            <h2 className="cor-title text-[#EBEAF0]">
               {t.closingTitle}
             </h2>
-            <p className="cor-body-lg mt-4 text-[hsl(var(--background))]/75">
+            <p className="cor-body-lg mt-4 text-[#EBEAF0]/75">
               {t.closingBody}
             </p>
             <div className="mt-8">

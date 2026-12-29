@@ -49,7 +49,7 @@ const CoherenceField = ({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   // Copper is the aligned direction in both variants. The other vectors are
   // teal on light, cream on dark (so they read against charcoal).
-  const baseColor = variant === "dark" ? "hsl(var(--background))" : "hsl(var(--primary))";
+  const baseColor = variant === "dark" ? "#EBEAF0" : "hsl(var(--primary))";
   const accentColor = "hsl(var(--accent))";
   const baseOpacity = variant === "dark" ? 0.7 : 0.55;
 
