@@ -840,6 +840,14 @@
   font-size: 0.875rem;
 }
 
+/* The webinar strip (29.12): it starts under the fixed header, and hands the
+   header's height back to the page, whose first block already clears it. */
+.cor-webinar {
+  --head: 3.8125rem;
+  padding-top: var(--head);
+  margin-bottom: calc(-1 * var(--head));
+}
+
 /* Secondary action: teal text with a ruled underline. */
 .ld-link {
   color: hsl(var(--primary));

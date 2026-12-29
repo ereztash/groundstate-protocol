@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every evening, after a webinar's usual start (20:00 in Israel): the
+  # prerendered pages carry the coming webinar, and one that has started
+  # should not be what a visitor sees first.
+  schedule:
+    - cron: "10 18 * * *"
 
 permissions:
   contents: read
@@ -118,6 +123,7 @@ jobs:
     # under the site root. A failed ping never fails the deploy.
     name: Ping IndexNow
     needs: deploy
+    if: github.event_name != 'schedule' # nothing a search engine should read again
     runs-on: ubuntu-24.04
     continue-on-error: true
     env:

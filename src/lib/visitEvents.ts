@@ -36,6 +36,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
   [/^\/en\/bidul(?:[/?#]|$)/, "bidul-en"], // the same in English (3.12), counted apart
   [/^https:\/\/www\.linkedin\.com\/newsletters\//i, "newsletter"], // the weekly question on LinkedIn (28.12)
+  [/^https:\/\/maapes-events\.vercel\.app\/.*[?&]src=site-top\b/i, "webinar-top"], // from the strip under the header (29.12)
   [/^https:\/\/maapes-events\.vercel\.app\//i, "webinar"], // to the webinar's sign up page (29.12)
   [/^tel:/i, "phone"],
   [/^mailto:/i, "mail"],

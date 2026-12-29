@@ -26,7 +26,8 @@ export default defineConfig(({ command, mode }) => ({
     },
   },
   plugins: [articleHtml(), react(), mode === "development" && componentTagger()].filter(Boolean),
-  define: insightSlugsDefine,
+  // The webinar strip: what the prerendered page and the first render agree on.
+  define: { ...insightSlugsDefine, __BUILT_AT__: Date.now() },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

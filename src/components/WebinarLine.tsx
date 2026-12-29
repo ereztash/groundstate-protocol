@@ -23,9 +23,9 @@ const WebinarLine = () => {
     <div className="mb-10 max-w-2xl space-y-4 text-lg leading-relaxed">
       {webinars.map((webinar) => (
         <p key={webinar.url}>
-          {webinar.text}{" "}
+          ב{webinar.when}, {webinar.about}{" "}
           <a
-            href={webinar.url}
+            href={`${webinar.url}?src=site`}
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap font-bold underline decoration-[#F5F2ED]/40 underline-offset-4 hover:decoration-[#F5F2ED]"
