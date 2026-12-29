@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import WebinarLine from "@/components/WebinarLine";
 import { trackEvent } from "@/lib/analytics";
 import { NEWSLETTER_SUBSCRIBERS_HE } from "@/lib/contact";
 import { isEmail, signUpWeekly, WEEKLY_WORDS } from "@/lib/weekly";
@@ -42,76 +43,79 @@ const WeeklyQuestion = () => {
   };
 
   return (
-    <section aria-labelledby="weekly-title" className="max-w-2xl">
-      <h2 id="weekly-title" className="font-heading text-lg font-black">
-        השאלה השבועית
-      </h2>
-      <div role="status">
-        {state === "done" && (
-          <p className="mt-2 text-base leading-relaxed">
-            נרשמתם. בקרוב יגיע אליכם מייל קצר שמאשר את זה.
-          </p>
-        )}
-      </div>
-      {state !== "done" && (
-        <form onSubmit={onSubmit} noValidate className="mt-2">
-          <p className="mb-2 text-base font-bold leading-relaxed">
-            לניוזלטר שלי יש כבר {NEWSLETTER_SUBSCRIBERS_HE}.
-          </p>
-          <label htmlFor="weekly-email" className="block text-base leading-relaxed">
-            {WEEKLY_WORDS}.
-          </label>
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <input
-              ref={input}
-              id="weekly-email"
-              name="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              dir="ltr"
-              placeholder="name@example.com"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (error) setState("idle");
-              }}
-              aria-invalid={state === "invalid"}
-              aria-describedby="weekly-note"
-              className="h-12 w-full rounded-md border px-4 text-base"
-              style={FIELD}
-            />
-            <button
-              type="submit"
-              disabled={state === "sending"}
-              className="h-12 whitespace-nowrap rounded-md px-6 font-bold"
-              style={BUTTON}
-            >
-              {state === "sending" ? "נשלח..." : "להירשם"}
-            </button>
-          </div>
-          <div
-            aria-hidden="true"
-            className="sr-only"
-          >
-            <label>
-              אל תמלאו שדה זה
-              <input type="text" name="company" tabIndex={-1} autoComplete="off" ref={trap} defaultValue="" />
+    <>
+      <WebinarLine />
+      <section aria-labelledby="weekly-title" className="max-w-2xl">
+        <h2 id="weekly-title" className="font-heading text-lg font-black">
+          השאלה השבועית
+        </h2>
+        <div role="status">
+          {state === "done" && (
+            <p className="mt-2 text-base leading-relaxed">
+              נרשמתם. בקרוב יגיע אליכם מייל קצר שמאשר את זה.
+            </p>
+          )}
+        </div>
+        {state !== "done" && (
+          <form onSubmit={onSubmit} noValidate className="mt-2">
+            <p className="mb-2 text-base font-bold leading-relaxed">
+              לניוזלטר שלי יש כבר {NEWSLETTER_SUBSCRIBERS_HE}.
+            </p>
+            <label htmlFor="weekly-email" className="block text-base leading-relaxed">
+              {WEEKLY_WORDS}.
             </label>
-          </div>
-          <p role="alert" className="mt-2 text-sm font-bold">
-            {error}
-          </p>
-          <p id="weekly-note" className="mt-2 text-xs leading-relaxed text-[#D2D0DB]">
-            להפסקה מספיק לענות למייל ״הסר״.{" "}
-            <Link to="/privacy" className="underline underline-offset-4">
-              מה נשמר ולמה
-            </Link>
-          </p>
-        </form>
-      )}
-    </section>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <input
+                ref={input}
+                id="weekly-email"
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                dir="ltr"
+                placeholder="name@example.com"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setState("idle");
+                }}
+                aria-invalid={state === "invalid"}
+                aria-describedby="weekly-note"
+                className="h-12 w-full rounded-md border px-4 text-base"
+                style={FIELD}
+              />
+              <button
+                type="submit"
+                disabled={state === "sending"}
+                className="h-12 whitespace-nowrap rounded-md px-6 font-bold"
+                style={BUTTON}
+              >
+                {state === "sending" ? "נשלח..." : "להירשם"}
+              </button>
+            </div>
+            <div
+              aria-hidden="true"
+              className="sr-only"
+            >
+              <label>
+                אל תמלאו שדה זה
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" ref={trap} defaultValue="" />
+              </label>
+            </div>
+            <p role="alert" className="mt-2 text-sm font-bold">
+              {error}
+            </p>
+            <p id="weekly-note" className="mt-2 text-xs leading-relaxed text-[#D2D0DB]">
+              להפסקה מספיק לענות למייל ״הסר״.{" "}
+              <Link to="/privacy" className="underline underline-offset-4">
+                מה נשמר ולמה
+              </Link>
+            </p>
+          </form>
+        )}
+      </section>
+    </>
   );
 };
 
