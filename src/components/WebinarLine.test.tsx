@@ -2,12 +2,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import WebinarLine from "@/components/WebinarLine";
-import { nextWebinar, WEBINARS } from "@/lib/webinar";
+import { comingWebinars, WEBINARS } from "@/lib/webinar";
 
-const first = WEBINARS[0];
+const [first, second] = WEBINARS;
 const START = Date.parse(first.start);
 
-describe("the webinar line", () => {
+describe("the webinar lines", () => {
   beforeEach(() => vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] }));
   afterEach(() => vi.useRealTimers());
 
@@ -22,25 +22,28 @@ describe("the webinar line", () => {
     }
   });
 
-  it("shows the line and its sign up link until the webinar starts", () => {
+  it("shows every coming webinar with its own sign up link, nearest first", () => {
     vi.setSystemTime(START - 60_000);
     const { container } = render(<WebinarLine />);
-    expect(container.textContent).toContain(first.text);
-    expect(screen.getByRole("link")).toHaveAttribute("href", first.url);
+    for (const w of [first, second]) expect(container.textContent).toContain(w.text);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([first.url, second.url]);
   });
 
-  it("is gone from the start on, also on a page that was left open", () => {
+  it("drops each line at its own start, also on a page that was left open", () => {
     vi.setSystemTime(START - 60_000);
-    const open = render(<WebinarLine />);
+    const { container } = render(<WebinarLine />);
     act(() => void vi.advanceTimersByTime(60_000));
-    expect(open.container.textContent).not.toContain(first.text);
-    expect(nextWebinar(START, [first])).toBeUndefined();
+    expect(container.textContent).not.toContain(first.text);
+    expect(container.textContent).toContain(second.text);
+    act(() => void vi.advanceTimersByTime(Date.parse(second.start) - START));
+    expect(container).toBeEmptyDOMElement();
   });
 
-  it("takes the nearest one that has not started", () => {
+  it("lists what has not started, nearest first", () => {
     const later = { ...first, start: "2027-02-02T20:00:00+02:00" };
-    expect(nextWebinar(START - 1, [later, first])).toBe(first);
-    expect(nextWebinar(START, [later, first])).toBe(later);
+    expect(comingWebinars(START - 1, [later, first])).toEqual([first, later]);
+    expect(comingWebinars(START, [later, first])).toEqual([later]);
+    expect(comingWebinars(Date.parse(later.start), [later, first])).toEqual([]);
   });
 
   it("has no accessibility violations", async () => {
