@@ -148,8 +148,8 @@ export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
 /**
  * Erez's newsletter, "השאלה השבועית": one newsletter that people get by mail or
  * through LinkedIn, so the copy says "newsletter" and names no channel (Erez,
- * 28.12). 811 subscribers on 2026-12-28, from the newsletter's own page. A
- * floor, as above. The page opens without a LinkedIn account.
+ * 28.12). 1,124 subscribers on 2026-12-29, from the newsletter's own page (811
+ * on 2026-12-28), before the people who get it by mail. A floor, as above. The page opens without a LinkedIn account.
  *
  * Each number stands where the reader has the question it answers: followers
  * beside the name at the top (who is this), subscribers where the page says who
@@ -158,4 +158,4 @@ export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
  */
 export const NEWSLETTER_URL = "https://www.linkedin.com/newsletters/7542732295082958848/";
 
-export const NEWSLETTER_SUBSCRIBERS_HE = "מעל 800 מנויים";
+export const NEWSLETTER_SUBSCRIBERS_HE = "מעל 1,100 מנויים";
