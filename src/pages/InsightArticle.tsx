@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ProofStrip from "@/components/ProofStrip";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
-import { insightPair, insightPath, formatDate, type Insight, type InsightLang } from "@/lib/insights";
+import { insightPair, insightPath, formatDate, nextInLibrary, type Insight, type InsightLang } from "@/lib/insights";
 import { israelDay } from "@/lib/israelDay";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
@@ -154,7 +154,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
 
   // The same article in the other language, for the header's language link.
   const otherTo = pair ? (en ? pair.he : pair.en) : undefined;
-  const others = list.filter((i) => i.listed && i.slug !== article.slug);
+  const others = nextInLibrary(article, list);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -236,13 +236,14 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
           </Reveal>
         )}
 
-        {/* Keep readers who aren't conversion-ready inside the library: up to
-            two other articles (newest first) before the CTA dead-ends them. */}
+        {/* Keep readers who aren't conversion-ready inside the library: the
+            next two articles in its order (nextInLibrary), before the CTA
+            dead-ends them. */}
         {others.length > 0 && (
           <Reveal className="mt-14">
             <p className="cor-overline-he">{t.more}</p>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {others.slice(0, 2).map((i) => (
+              {others.map((i) => (
                 <li key={i.slug}>
                   <Link
                     to={insightPath(i.slug, lang)}

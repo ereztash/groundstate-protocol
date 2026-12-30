@@ -56,7 +56,6 @@ const MIN_LINKING_PAGES = 2;
  * empty when the round is done, and stays empty.
  */
 const PENDING = new Set([
-  "links-inbound", // seo/related-articles
   "title-length", // seo/titles
 ]);
 
