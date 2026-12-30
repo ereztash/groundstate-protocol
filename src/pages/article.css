@@ -16,3 +16,173 @@
     padding-inline: 2rem;
   }
 }
+
+/* The quote the reader fills in (31.12, QuoteBuilder), inside the same frame.
+   Each blank of the template is a line to write on: a rule and no box, as on
+   the five-questions sheet, so the frame still reads as a document. The text
+   after it opens with a heading whose own space the split takes away, so the
+   space is given here. */
+.qb {
+  margin-block: 2rem 3.5rem;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+.qb-lines {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: 1.25rem;
+}
+.qb-title {
+  margin-block: 1.5rem 0.5rem;
+}
+/* 44px high, a size a thumb can hit, and the text at the article's own size,
+   so a phone does not zoom the page when a blank takes focus. */
+.qb-field {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.25rem 0.125rem;
+  border: 0;
+  border-bottom: 2px solid hsl(var(--primary) / 0.55);
+  border-radius: 0;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font: inherit;
+  line-height: 1.6;
+}
+.qb-field::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+/* Focus is drawn on the line: pencil to ink, and a wash behind the words. */
+.qb-field:focus {
+  outline: none;
+  border-bottom-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.07);
+}
+.qb-field--long {
+  display: block;
+  flex-basis: 100%;
+  resize: none;
+  overflow: hidden;
+}
+.qb-field--sum {
+  flex: 0 1 7rem;
+}
+/* A width, not a flex basis: the date and the day's name beside it are sized
+   as one piece, and a basis wider than the field's own width pushed the name
+   to a line of its own. */
+.qb-field--day {
+  flex: 0 1 auto;
+  width: 11rem;
+}
+.qb-field--bold,
+.qb-calc {
+  font-weight: 700;
+}
+.qb-day {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+.qb-note,
+.qb-quiet {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+.qb-note {
+  white-space: nowrap;
+}
+/* A note on a word in the list: a hand mark in the margin, in copper. */
+.qb-soft {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid hsl(var(--accent));
+  font-size: 0.9375rem;
+}
+.qb-soft:empty,
+.qb-status:empty {
+  margin: 0;
+  border: 0;
+}
+.qb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.qb-ask {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+  font-size: 0.9375rem;
+}
+.qb-status {
+  margin-block: 1rem 0;
+  font-weight: 700;
+}
+.qb-quiet {
+  margin-block: 0.75rem 0;
+}
+/* The secondary action, as on the five-questions sheet (bidul.css). */
+.qb-textbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  color: hsl(var(--primary));
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: hsl(var(--primary) / 0.45);
+  cursor: pointer;
+}
+.qb-textbtn:hover {
+  text-decoration-color: hsl(var(--primary));
+}
+.qb-textbtn:focus-visible,
+.qb-astext summary:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.qb-astext {
+  margin-block: 0.5rem 0;
+}
+.qb-astext summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: hsl(var(--primary));
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qb-pre {
+  margin-block: 0.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid hsl(var(--accent) / 0.25);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  .qb-field:focus {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}
