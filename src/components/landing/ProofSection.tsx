@@ -29,7 +29,7 @@ function QuoteCard({ t }: { t: Testimonial }) {
 
   return (
     <figure className="ld-plain ld-edge flex flex-col p-6 sm:p-7">
-      <blockquote>{body}</blockquote>
+      <blockquote className="pb-6">{body}</blockquote>
       <figcaption className="mt-auto flex items-center gap-3 border-t border-border pt-5">
         {t.photo ? (
           <img

@@ -37,6 +37,7 @@ import {
   sessionMomentsEn,
   worksheetVoicesEn,
 } from "@/data/en/bidul";
+import "@/components/worksheet.css";
 import "./bidul.css";
 
 /**

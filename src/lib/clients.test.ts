@@ -5,6 +5,7 @@ import {
   routeExamples,
   sessionMoments,
   testimonials,
+  videoTestimonial,
   worksheetVoices,
 } from "./clients";
 
@@ -46,6 +47,21 @@ describe("client testimonials", () => {
       expect(t.pullQuote!.length).toBeLessThan(t.quote.length);
     });
   }
+});
+
+/**
+ * The video card shows one sentence and keeps the rest behind a click
+ * (30.12), so the same rule holds for it.
+ */
+describe("video testimonial", () => {
+  it.each([videoTestimonial.pullQuote, videoTestimonial.proofQuote])(
+    "%s is verbatim from what he says in the video",
+    (line) => {
+      expect(line).toBeTruthy();
+      expect(videoTestimonial.quote.includes(line!)).toBe(true);
+      expect(line!.length).toBeLessThan(videoTestimonial.quote.length);
+    },
+  );
 });
 
 /**

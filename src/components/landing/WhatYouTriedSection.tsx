@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { trackCtaClick } from "@/lib/analytics";
+import FirstQuestion from "./FirstQuestion";
 import SectionHead from "./SectionHead";
 
 /**
@@ -18,10 +17,10 @@ import SectionHead from "./SectionHead";
  * not present it as a problem, so the note described the coach's exercise,
  * not the reader.
  *
- * Under the list, a way in for the reader who recognised themselves and is not
- * ready for a call (2026-11-26): the five questions at /bidul, said as what
- * they get and how small the first step is. A plain link, so the booking
- * button stays the one strong action on the page.
+ * Beside the list, a way in for the reader who recognised themselves and is
+ * not ready for a call (2026-11-26). Since 30.12 it is the first of the five
+ * questions itself and not a link to it: they write here and get something
+ * back here (FirstQuestion). The booking button stays the one strong action.
  *
  * The heading is the ICP line in the plural the site uses since 2026-09-30,
  * with "נתקעים" rather than the banned "מגמגמים". The notes keep main's plural
@@ -66,27 +65,15 @@ const WhatYouTriedSection = () => (
         מספיק.
       </p>
 
-      <ul className="mt-10 grid max-w-5xl gap-x-14 md:grid-cols-2">
-        {NOTES.map((note, i) => (
-          <li key={i} className="border-t border-foreground/15 py-5 text-lg leading-relaxed text-foreground">
-            {note}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-8 max-w-2xl border-s-2 border-primary ps-5">
-        <p className="text-lg leading-relaxed text-foreground">
-          רוצים להתחיל לבד? יש כאן חמש שאלות שאני שואל בפגישת בידול, ובסוף
-          כותבים משפט אחד במילים שלכם, למה לבחור דווקא בכם. אפשר להתחיל בשאלה
-          אחת.
-        </p>
-        <Link
-          to="/bidul"
-          onClick={() => trackCtaClick("bidul_home")}
-          className="ld-link mt-2 inline-block text-lg font-semibold"
-        >
-          לחמש השאלות
-        </Link>
+      <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+        <ul>
+          {NOTES.map((note, i) => (
+            <li key={i} className="border-t border-foreground/15 py-4 text-lg leading-relaxed text-foreground">
+              {note}
+            </li>
+          ))}
+        </ul>
+        <FirstQuestion />
       </div>
     </div>
   </section>

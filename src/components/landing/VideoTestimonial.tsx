@@ -1,6 +1,7 @@
 import { videoTestimonial } from "@/lib/clients";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import FullQuote from "./FullQuote";
 
 const VIDEO_SRC = `${import.meta.env.BASE_URL}media/testimonial-guy.mp4`;
 const POSTER_SRC = `${import.meta.env.BASE_URL}media/testimonial-guy-poster.webp`;
@@ -84,9 +85,8 @@ const VideoTestimonial = () => {
 
       <figcaption className="space-y-4">
         <blockquote className="pull-quote ps-8 md:ps-10">
-          <p>
-            {videoTestimonial.quote}
-          </p>
+          <p>{videoTestimonial.proofQuote}</p>
+          <FullQuote quote={videoTestimonial.quote} more="כל מה שהוא אומר בסרטון" less="לסגור" />
         </blockquote>
 
         <div className="flex items-center gap-3 border-t border-border pt-4">
