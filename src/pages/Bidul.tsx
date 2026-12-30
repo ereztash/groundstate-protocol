@@ -1353,7 +1353,7 @@ const Bidul = () => {
                 על לקוח אחד, ואחר כך על מה שהיה שונה אצלו עם איש מקצוע אחר,
                 או כשביקשתי להגיד את זה ללקוח שלא מאמין.
               </p>
-              <Link to="/about" className="ld-link mt-6 inline-block">
+              <Link to="/about/" className="ld-link mt-6 inline-block">
                 עוד על הדרך שלי
               </Link>
             </div>

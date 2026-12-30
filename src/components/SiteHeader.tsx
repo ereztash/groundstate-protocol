@@ -36,18 +36,18 @@ import { WHATSAPP_DISPLAY, whatsappUrl, type Lang } from "@/lib/contact";
 const NAV = [
   // The five questions (2026-11-26): the one page that gives something before
   // any contact, so it sits first, before the pages that explain.
-  { to: "/bidul", label: "חמש השאלות" },
-  { to: "/protocol", label: "הפרוטוקול" },
-  { to: "/insights", label: "תובנות" },
-  { to: "/about", label: "אודות" },
+  { to: "/bidul/", label: "חמש השאלות" },
+  { to: "/protocol/", label: "הפרוטוקול" },
+  { to: "/insights/", label: "תובנות" },
+  { to: "/about/", label: "אודות" },
 ];
 
 /** The same nav in English (3.12). */
 const NAV_EN = [
-  { to: "/en/bidul", label: "Five questions" },
-  { to: "/en/protocol", label: "Protocol" },
-  { to: "/en/insights", label: "Articles" },
-  { to: "/en/about", label: "About" },
+  { to: "/en/bidul/", label: "Five questions" },
+  { to: "/en/protocol/", label: "Protocol" },
+  { to: "/en/insights/", label: "Articles" },
+  { to: "/en/about/", label: "About" },
 ];
 
 const T = {
@@ -59,11 +59,11 @@ const T = {
     close: "סגירת תפריט",
     whatsapp: "וואטסאפ",
     opensWhatsapp: " (נפתח בוואטסאפ)",
-    other: { to: "/en", label: "English", lang: "en" },
+    other: { to: "/en/", label: "English", lang: "en" },
   },
   en: {
     home: "COR-SYS, home",
-    homeTo: "/en",
+    homeTo: "/en/",
     cta: "Fit call, 30 min",
     open: "Open menu",
     close: "Close menu",

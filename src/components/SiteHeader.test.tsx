@@ -16,10 +16,10 @@ describe("SiteHeader", () => {
     const { getByLabelText, getAllByRole, getByRole } = renderAt("/about");
     expect(getByLabelText(/COR-SYS/)).toBeInTheDocument();
     const links = getAllByRole("link").map((a) => a.getAttribute("href") || "");
-    expect(links.some((h) => h.endsWith("/bidul"))).toBe(true);
-    expect(links.some((h) => h.endsWith("/protocol"))).toBe(true);
-    expect(links.some((h) => h.endsWith("/insights"))).toBe(true);
-    expect(links.some((h) => h.endsWith("/about"))).toBe(true);
+    expect(links.some((h) => h.endsWith("/bidul/"))).toBe(true);
+    expect(links.some((h) => h.endsWith("/protocol/"))).toBe(true);
+    expect(links.some((h) => h.endsWith("/insights/"))).toBe(true);
+    expect(links.some((h) => h.endsWith("/about/"))).toBe(true);
     // CTA deep-links to the booking block.
     expect(getByRole("link", { name: /שיחת התאמה, 30 דקות/ }).getAttribute("href")).toContain(
       "#book"
@@ -42,8 +42,8 @@ describe("SiteHeader", () => {
     // page, then WhatsApp (2026-10-01).
     const panelLinks = within(panel as HTMLElement).getAllByRole("link");
     expect(panelLinks.length).toBe(6);
-    expect(panelLinks[0].getAttribute("href")).toMatch(/\/bidul$/);
-    expect(panelLinks[4].getAttribute("href")).toMatch(/\/en$/);
+    expect(panelLinks[0].getAttribute("href")).toMatch(/\/bidul\/$/);
+    expect(panelLinks[4].getAttribute("href")).toMatch(/\/en\/$/);
     expect(panelLinks[4].getAttribute("lang")).toBe("en");
     expect(panelLinks[5].getAttribute("href")).toMatch(/^https:\/\/wa\.me\/972524545963\?text=/);
     // The dark-mode switch is in the menu on phones, as a toggle button.
@@ -62,7 +62,7 @@ describe("SiteHeader", () => {
       </MemoryRouter>
     );
     expect(queryByRole("link", { name: "הפרוטוקול" })).toBeNull();
-    expect(getByRole("link", { name: "Articles" }).getAttribute("href")).toMatch(/\/en\/insights$/);
+    expect(getByRole("link", { name: "Articles" }).getAttribute("href")).toMatch(/\/en\/insights\/$/);
     const back = getByRole("link", { name: "עברית" });
     expect(back.getAttribute("lang")).toBe("he");
     expect(getByRole("link", { name: "Fit call, 30 min" }).getAttribute("href")).toBe("#book");
@@ -84,7 +84,7 @@ describe("SiteHeader", () => {
       ["he", "/en/about/", "/en/about/"],
       ["en", "/about/", "/about/"],
       // A page with no English version passes nothing: the English home page.
-      ["he", undefined, "/en"],
+      ["he", undefined, "/en/"],
     ] as const) {
       const { getAllByRole, unmount } = render(
         <MemoryRouter initialEntries={["/x"]}>
@@ -107,12 +107,12 @@ describe("SiteHeader", () => {
     );
     const hrefs = getAllByRole("link").map((a) => a.getAttribute("href") || "");
     expect(hrefs.filter((h) => h.startsWith("/en/")).sort()).toEqual(
-      expect.arrayContaining(["/en/about", "/en/bidul", "/en/insights", "/en/protocol"])
+      expect.arrayContaining(["/en/about/", "/en/bidul/", "/en/insights/", "/en/protocol/"])
     );
     // /en/protocol and /en/bidul exist from 3.12. The five questions come
     // first, as they do in Hebrew: the one page that gives before any contact.
-    const nav = hrefs.filter((h) => ["/en/about", "/en/bidul", "/en/insights", "/en/protocol"].includes(h));
-    expect(nav[0]).toBe("/en/bidul");
+    const nav = hrefs.filter((h) => ["/en/about/", "/en/bidul/", "/en/insights/", "/en/protocol/"].includes(h));
+    expect(nav[0]).toBe("/en/bidul/");
   });
 
   it("has no detectable a11y violations (axe)", async () => {

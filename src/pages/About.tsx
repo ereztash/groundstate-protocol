@@ -82,7 +82,7 @@ const STEPS_HE: Step[] = [
   {
     lead: "מאיפה הרעיון",
     body: "על הרעיון של מקור משמעות אחד, ולמה דווקא אני, כתבתי בנפרד.",
-    link: { to: "/insights/one-source-of-meaning", label: "מסעותיו של ארז" },
+    link: { to: "/insights/one-source-of-meaning/", label: "מסעותיו של ארז" },
   },
 ];
 
@@ -121,7 +121,7 @@ const STEPS_EN: Step[] = [
   {
     lead: "Where the idea came from",
     body: "I wrote separately about the idea of one source of meaning, and why it is me who does this.",
-    link: { to: "/en/insights/one-source-of-meaning", label: "Erez's journeys" },
+    link: { to: "/en/insights/one-source-of-meaning/", label: "Erez's journeys" },
   },
 ];
 

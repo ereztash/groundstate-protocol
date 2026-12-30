@@ -1341,7 +1341,7 @@ const BidulEn = () => {
                 different for that client with another professional, or when I
                 asked them to say it to a client who doesn't believe it.
               </p>
-              <Link to="/en/about" className="ld-link mt-6 inline-block">
+              <Link to="/en/about/" className="ld-link mt-6 inline-block">
                 More about how I work
               </Link>
             </div>

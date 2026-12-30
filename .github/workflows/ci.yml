@@ -49,6 +49,33 @@ jobs:
       - run: bun install
       - run: bun run test
 
+  seo:
+    # Every search criterion that depends on this repo's code, measured on the
+    # pages as they are published (scripts/seo-check.mjs): the sitemap, the
+    # canonical addresses, the links between pages, titles, structured data.
+    # Its own build, with the base the deploy uses: the e2e job builds with a
+    # relative base, and a prerender of that build bakes the error boundary's
+    # heading into the nested pages, which is not what goes live.
+    name: Search checks (SEO)
+    runs-on: ubuntu-24.04
+    env:
+      VITE_BASE_PATH: /
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Full history: the sitemap dates each page by its last commit.
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+      - name: Build the pages as the deploy does
+        run: bun run build:ssg && cp dist/index.html dist/404.html
+      - name: Search checks
+        run: bun run check:seo
+
   e2e:
     # Production-bundle smoke tests in a real browser. This is the layer
     # that catches the kind of runtime crash a green `bun run build` can

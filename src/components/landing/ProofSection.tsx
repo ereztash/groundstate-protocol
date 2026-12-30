@@ -92,7 +92,7 @@ const ProofSection = () => (
 
       <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
         מה אני יודע ומה עוד לא,{" "}
-        <Link to="/protocol#evidence" className="ld-link">
+        <Link to="/protocol/#evidence" className="ld-link">
           בעמוד הפרוטוקול
         </Link>
       </p>

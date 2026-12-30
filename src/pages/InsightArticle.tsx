@@ -80,7 +80,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
   const t = T[lang];
   const en = lang === "en";
   const dir = en ? "ltr" : "rtl";
-  const indexPath = en ? "/en/insights" : "/insights";
+  const indexPath = en ? "/en/insights/" : "/insights/";
   const pair = article ? insightPair(article.slug) : null;
   const Arrow = en ? ArrowRight : ArrowLeft;
 
@@ -119,7 +119,7 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
     // author it cannot tie to anyone (11.12).
     author: { "@type": "Person", "@id": `${SITE_ORIGIN}/#person`, name: t.author },
     publisher: { "@type": "Person", "@id": `${SITE_ORIGIN}/#person`, name: t.author },
-    mainEntityOfPage: `${SITE_ORIGIN}${insightPath(article.slug, lang)}/`,
+    mainEntityOfPage: `${SITE_ORIGIN}${insightPath(article.slug, lang)}`,
   };
 
   // Breadcrumb trail (בית › תובנות › <article>) so Google can render a
@@ -129,18 +129,18 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: t.home, item: `${SITE_ORIGIN}${en ? "/en/" : "/"}` },
-      { "@type": "ListItem", position: 2, name: t.index, item: `${SITE_ORIGIN}${indexPath}/` },
+      { "@type": "ListItem", position: 2, name: t.index, item: `${SITE_ORIGIN}${indexPath}` },
       {
         "@type": "ListItem",
         position: 3,
         name: article.title,
-        item: `${SITE_ORIGIN}${insightPath(article.slug, lang)}/`,
+        item: `${SITE_ORIGIN}${insightPath(article.slug, lang)}`,
       },
     ],
   };
 
   // The same article in the other language, for the header's language link.
-  const otherTo = pair ? (en ? pair.he : pair.en).replace(/\/$/, "") : undefined;
+  const otherTo = pair ? (en ? pair.he : pair.en) : undefined;
   const others = list.filter((i) => i.listed && i.slug !== article.slug);
 
   return (

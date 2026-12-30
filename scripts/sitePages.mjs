@@ -10,6 +10,16 @@
  * A page with "articles" has one more page per markdown file in that folder,
  * at <path>/<file name>. Pages with "listed": false are routed in the app but
  * are neither prerendered nor in the sitemap.
+ *
+ * A page's "files" are the sources it is built from. The sitemap dates the
+ * page by the last commit that touched any of them (31.12); "lastmod" is the
+ * date used where there is no history. Until then seven pages, the home page
+ * among them, went out with no date at all.
+ *
+ * An article whose front matter says "listed: no" is prerendered, so its
+ * address keeps working, and is left out of the sitemap (31.12): the site
+ * does not link to it from its lists, so the sitemap should not offer it to a
+ * search engine as a page worth finding.
  */
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -46,7 +56,7 @@ export function listedPages(root, data = loadSitePages(root)) {
   const out = [];
   for (const page of data.pages) {
     if (page.listed === false) continue;
-    out.push({ path: page.path, lastmod: page.lastmod, changefreq: page.changefreq, priority: page.priority });
+    out.push({ path: page.path, files: page.files, lastmod: page.lastmod, changefreq: page.changefreq, priority: page.priority });
     if (!page.articles) continue;
     const a = page.articles;
     for (const slug of articleSlugs(root, a.dir)) {
@@ -56,6 +66,7 @@ export function listedPages(root, data = loadSitePages(root)) {
         path: `${page.path}/${slug}`,
         file,
         frontMatterDate: fm.updated || fm.date || undefined,
+        sitemap: fm.listed !== "no",
         changefreq: a.changefreq,
         priority: fm.section ? a.priority : a.priorityOutsideSections ?? a.priority,
       });
@@ -70,9 +81,10 @@ export function prerenderRoutes(root) {
 }
 
 /**
- * When each article last changed: the date of the last commit that touched its
- * file. A shallow clone (CI's default) has no history, so there it falls back to
- * the article's own `updated` or `date`. Returns a function from file to date.
+ * When a file or folder last changed: the date of the last commit that touched
+ * it. A shallow clone (CI's default) has no history, so there an article falls
+ * back to its own `updated` or `date`, and a page to its "lastmod". Returns a
+ * function from path to date.
  */
 export function gitLastmod(root) {
   let shallow = true;
@@ -168,12 +180,22 @@ export function buildLlmsTxt(head, pages, summaries, site) {
 
 const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** The sitemap XML for every listed page. */
+/** The pages the sitemap names: every listed page but the articles marked "listed: no". */
+export function sitemapPages(root, data = loadSitePages(root)) {
+  return listedPages(root, data).filter((p) => p.sitemap !== false);
+}
+
+/** The latest of several YYYY-MM-DD dates, or undefined when there is none. */
+const latest = (dates) => dates.filter(Boolean).sort().pop();
+
+/** The sitemap XML: one address per page, dated by the last change to its sources. */
 export function buildSitemap(root, lastmodOf = gitLastmod(root), data = loadSitePages(root)) {
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-  for (const p of listedPages(root, data)) {
+  for (const p of sitemapPages(root, data)) {
     const loc = `${data.site}${p.path === "/" ? "/" : `${p.path}/`}`;
-    const lastmod = p.file ? lastmodOf(p.file) || p.frontMatterDate : p.lastmod;
+    const lastmod = p.file
+      ? lastmodOf(p.file) || p.frontMatterDate
+      : latest((p.files ?? []).map((f) => lastmodOf(f))) || p.lastmod;
     lines.push("  <url>", `    <loc>${escapeXml(loc)}</loc>`);
     if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
     if (p.changefreq) lines.push(`    <changefreq>${p.changefreq}</changefreq>`);

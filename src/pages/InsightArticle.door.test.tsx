@@ -74,7 +74,7 @@ describe("English articles, rendered", () => {
     expect(alt("he")).toBe(`https://corsys.co.il/insights/${slug}/`);
     // The header's language link goes to the same article in Hebrew.
     const hebrew = getAllByRole("link", { name: "עברית" }).map((a) => a.getAttribute("href"));
-    expect(hebrew).toContain(`/insights/${slug}`);
+    expect(hebrew).toContain(`/insights/${slug}/`);
     unmount();
     // Leaving the page puts the document back to the site's default.
     expect(document.documentElement.lang).toBe("he");
@@ -84,7 +84,7 @@ describe("English articles, rendered", () => {
     const slug = insightsEn[0].slug;
     const { getAllByRole, unmount } = renderAt(slug);
     const english = getAllByRole("link", { name: "English" }).map((a) => a.getAttribute("href"));
-    expect(english).toContain(`/en/insights/${slug}`);
+    expect(english).toContain(`/en/insights/${slug}/`);
     expect(
       document.head.querySelector('link[rel="alternate"][hreflang="en"]')?.getAttribute("href")
     ).toBe(`https://corsys.co.il/en/insights/${slug}/`);

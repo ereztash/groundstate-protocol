@@ -1,31 +1,31 @@
 {
   "site": "https://corsys.co.il",
   "pages": [
-    { "path": "/", "changefreq": "weekly", "priority": "1.0" },
-    { "path": "/protocol", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/", "files": ["src/pages/Landing.tsx", "src/components/landing"], "changefreq": "weekly", "priority": "1.0" },
+    { "path": "/protocol", "files": ["src/pages/Methodology.tsx", "src/data/sprint-stages.ts"], "changefreq": "monthly", "priority": "0.8" },
     {
-      "path": "/insights",
+      "path": "/insights", "files": ["src/pages/InsightsIndex.tsx", "src/data/insightSections.ts", "content/insights"],
       "changefreq": "weekly",
       "priority": "0.7",
       "articles": { "dir": "content/insights", "changefreq": "monthly", "priority": "0.7", "priorityOutsideSections": "0.6" }
     },
-    { "path": "/bidul", "lastmod": "2026-11-25", "changefreq": "monthly", "priority": "0.8" },
-    { "path": "/about", "changefreq": "monthly", "priority": "0.7" },
-    { "path": "/privacy", "changefreq": "yearly", "priority": "0.3", "llms": false },
-    { "path": "/accessibility", "changefreq": "yearly", "priority": "0.3", "llms": false },
-    { "path": "/en", "changefreq": "monthly", "priority": "0.6" },
+    { "path": "/bidul", "files": ["src/pages/Bidul.tsx"], "lastmod": "2026-11-25", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/about", "files": ["src/pages/About.tsx", "src/components/about"], "changefreq": "monthly", "priority": "0.7" },
+    { "path": "/privacy", "files": ["src/pages/Privacy.tsx"], "changefreq": "yearly", "priority": "0.3", "llms": false },
+    { "path": "/accessibility", "files": ["src/pages/Accessibility.tsx"], "changefreq": "yearly", "priority": "0.3", "llms": false },
+    { "path": "/en", "files": ["src/pages/LandingEn.tsx"], "changefreq": "monthly", "priority": "0.6" },
     {
-      "path": "/en/insights",
+      "path": "/en/insights", "files": ["src/pages/InsightsIndexEn.tsx", "src/data/insightSectionsEn.ts", "content/en/insights"],
       "lastmod": "2026-12-03",
       "changefreq": "monthly",
       "priority": "0.6",
       "articles": { "dir": "content/en/insights", "changefreq": "monthly", "priority": "0.6", "priorityOutsideSections": "0.4" }
     },
-    { "path": "/en/protocol", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.7" },
-    { "path": "/en/about", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.5" },
-    { "path": "/en/privacy", "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
-    { "path": "/en/accessibility", "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
-    { "path": "/en/bidul", "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/en/protocol", "files": ["src/pages/Methodology.tsx", "src/data/sprint-stages.ts"], "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.7" },
+    { "path": "/en/about", "files": ["src/pages/About.tsx", "src/components/about"], "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.5" },
+    { "path": "/en/privacy", "files": ["src/pages/Privacy.tsx"], "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
+    { "path": "/en/accessibility", "files": ["src/pages/Accessibility.tsx"], "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
+    { "path": "/en/bidul", "files": ["src/pages/BidulEn.tsx"], "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.8" },
     { "path": "/case-intake", "listed": false },
     { "path": "/guarantee-review", "listed": false }
   ]

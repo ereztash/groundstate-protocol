@@ -9,7 +9,7 @@ import { insightSectionsEn } from "@/data/insightSectionsEn";
  * the decision; each article says in its own frontmatter where it sits.
  */
 
-/** Live at their addresses and in the sitemap, out of the list on purpose (28.11). */
+/** Live at their addresses, out of the list on purpose (28.11) and out of the sitemap (31.12). */
 const LEFT_OUT = ["one-source-of-meaning", "anatomy-of-a-mistake", "why-prompt-engineering-fails"];
 
 const inSection = (id: string) =>

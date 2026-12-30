@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { loadSitePages, listedPages, prerenderRoutes, buildSitemap } from "../../scripts/sitePages.mjs";
+import { loadSitePages, listedPages, sitemapPages, prerenderRoutes, buildSitemap } from "../../scripts/sitePages.mjs";
 
 /**
  * 6.12: the site keeps one list of pages, src/data/sitePages.json. The prerender
@@ -60,8 +60,8 @@ describe("the sitemap", () => {
   const xml = buildSitemap(ROOT, fixed);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-  it("has one address per listed page, with a trailing slash", () => {
-    const listed = listedPages(ROOT);
+  it("has one address per page it names, with a trailing slash", () => {
+    const listed = sitemapPages(ROOT);
     expect(locs).toHaveLength(listed.length);
     expect(new Set(locs).size).toBe(locs.length);
     expect(locs).toContain(`${data.site}/`);
@@ -72,6 +72,40 @@ describe("the sitemap", () => {
   it("leaves out the pages marked listed: false", () => {
     expect(locs.some((l) => l.includes("/case-intake"))).toBe(false);
     expect(locs.some((l) => l.includes("/guarantee-review"))).toBe(false);
+  });
+
+  // 31.12: the articles Erez took out of the lists on 28.11 keep their
+  // addresses, so they are still prerendered, and leave the sitemap.
+  it("leaves out the articles marked listed: no, which are still prerendered", () => {
+    const hidden = listedPages(ROOT).filter((p: { sitemap?: boolean }) => p.sitemap === false);
+    expect(hidden.length).toBeGreaterThan(0);
+    const routes = prerenderRoutes(ROOT);
+    for (const p of hidden) {
+      expect(routes).toContain(p.path);
+      expect(locs).not.toContain(`${data.site}${p.path}/`);
+    }
+  });
+
+  // 31.12: seven pages, the home page among them, had no date in the sitemap.
+  it("dates every address", () => {
+    expect(xml.match(/<lastmod>/g)).toHaveLength(locs.length);
+  });
+
+  it("names, for every page, the files it is built from, and they exist", () => {
+    for (const p of data.pages.filter((x: { listed?: boolean }) => x.listed !== false)) {
+      expect(p.files?.length, p.path).toBeGreaterThan(0);
+      for (const f of p.files) expect(existsSync(join(ROOT, f)), `${p.path}: ${f}`).toBe(true);
+    }
+  });
+
+  it("dates a page by the latest change to any of its files, and by its lastmod when there is no history", () => {
+    const home = data.pages.find((p: { path: string }) => p.path === "/");
+    const byFile = (f: string) => (f === home.files[0] ? "2026-02-01" : f === home.files[1] ? "2026-03-01" : "2026-01-01");
+    const block = buildSitemap(ROOT, byFile).split("</url>").find((u) => u.includes(`<loc>${data.site}/</loc>`));
+    expect(block).toContain("<lastmod>2026-03-01</lastmod>");
+    const dated = data.pages.find((p: { lastmod?: string }) => p.lastmod);
+    const noHistory = buildSitemap(ROOT, () => undefined).split("</url>").find((u) => u.includes(`<loc>${data.site}${dated.path}/</loc>`));
+    expect(noHistory).toContain(`<lastmod>${dated.lastmod}</lastmod>`);
   });
 
   it("dates an article by its last change, and by its own date when there is no history", () => {

@@ -50,7 +50,7 @@ describe("the first question on the home page", () => {
     expect(saved?.step).toBe(1);
     expect(saved?.answers[0]).toBe("אני תופרת שמלות כלה");
     const next = screen.getByRole("link", { name: "לשאלה השנייה" });
-    expect(next.getAttribute("href")).toBe("/bidul#sheet");
+    expect(next.getAttribute("href")).toBe("/bidul/#sheet");
     // The filled button on this page is the booking's alone.
     expect(next).toHaveClass("ld-cta--quiet");
   });

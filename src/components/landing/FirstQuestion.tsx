@@ -84,7 +84,7 @@ const FirstQuestion = () => {
         <h3 className="bd-q">התחלתם כבר את חמש השאלות.</h3>
         <p className="mt-2 leading-relaxed text-foreground">מה שכתבתם מחכה לכם בדפדפן הזה.</p>
         <Link
-          to="/bidul#sheet"
+          to="/bidul/#sheet"
           onClick={() => trackCtaClick("bidul_home")}
           className="ld-cta ld-cta--quiet mt-6 w-full sm:w-auto"
         >
@@ -148,7 +148,7 @@ const FirstQuestion = () => {
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
         {text.trim() === "" ? (
           <Link
-            to="/bidul"
+            to="/bidul/"
             onClick={() => trackCtaClick("bidul_home")}
             className="ld-link inline-block font-semibold"
           >
@@ -156,7 +156,7 @@ const FirstQuestion = () => {
           </Link>
         ) : (
           <Link
-            to="/bidul#sheet"
+            to="/bidul/#sheet"
             onClick={() => trackCtaClick("bidul_home")}
             className="ld-cta ld-cta--quiet w-full sm:w-auto"
           >
