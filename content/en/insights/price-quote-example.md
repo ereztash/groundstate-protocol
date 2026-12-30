@@ -1,5 +1,6 @@
 ---
 title: A price quote example for freelancers, and why each part is written that way
+seoTitle: A price quote example for freelancers, and a blank template to copy
 description: One full price quote, from a marketing consultant to a small studio, and a blank template with the same parts, to copy. What came up in the call, what you do and what you get, one amount, the first amount with a date, what is not included, and how you will know at the end that it worked.
 subtitle: One full proposal, from the first line to the day you start
 date: 2026-12-08

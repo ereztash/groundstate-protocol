@@ -7,6 +7,7 @@ import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
 import { insightPair, insightPath, formatDate, nextInLibrary, type Insight, type InsightLang } from "@/lib/insights";
 import { israelDay } from "@/lib/israelDay";
+import { pageTitle } from "@/lib/pageTitle";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
@@ -92,7 +93,11 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
   const Arrow = en ? ArrowRight : ArrowLeft;
 
   useDocumentMeta({
-    title: article ? `${article.title} | COR-SYS` : t.notFoundTitle,
+    // The tab and the search result: the title, cut short where it is set,
+    // with the site's name when both fit (pageTitle). The share card keeps
+    // the full title, as before.
+    title: article ? pageTitle(article.seoTitle ?? article.title) : t.notFoundTitle,
+    ogTitle: article ? `${article.title} | COR-SYS` : undefined,
     description: article?.description,
     path: article ? insightPath(article.slug, lang) : indexPath,
   });

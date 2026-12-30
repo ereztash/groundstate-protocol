@@ -276,6 +276,7 @@ export const book = {
 } as const;
 
 export const meta = {
-  title: "Business mentoring for freelancers: message, offer and pricing in 30 days | Erez Tal-Shir",
+  // 31.12: was 89 characters, and a search result cut it before the name.
+  title: "Business mentoring for freelancers in 30 days | Erez Tal-Shir",
   description: `For freelancers who know their craft and don't know how to sell it. 30 days, 4 meetings, and at the end: a clear message, a price you can say out loud, and ${outreachCount} messages to real people.`,
 } as const;
