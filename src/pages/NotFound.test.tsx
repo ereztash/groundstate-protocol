@@ -28,6 +28,18 @@ describe("404 in the language of the address", () => {
     expect(document.documentElement.lang).toBe("he");
   });
 
+  it("names itself in the tab and asks to stay out of the index (31.12)", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/no-such-page"]}>
+        <NotFound />
+      </MemoryRouter>
+    );
+    expect(document.title).toBe("הדף לא נמצא | COR-SYS");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    unmount();
+    expect(document.title).not.toBe("הדף לא נמצא | COR-SYS");
+  });
+
   it("/english is not under /en/", () => {
     const { getByRole } = render(
       <MemoryRouter initialEntries={["/english"]}>
