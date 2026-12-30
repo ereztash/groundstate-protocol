@@ -44,7 +44,7 @@ const InsightsIndexEn = () => {
       </a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LIST_LD) }} />
 
-      <SiteHeader lang="en" otherTo="/insights" />
+      <SiteHeader lang="en" otherTo="/insights/" />
 
       <main id="insights-main" dir="ltr" className="mx-auto max-w-4xl px-6 pt-28 pb-16 md:pt-36">
         <Reveal className="max-w-2xl">
@@ -89,7 +89,7 @@ const InsightsIndexEn = () => {
                 {articles.map((a) => (
                   <RevealItem key={a.slug} as="li">
                     <Link
-                      to={`/en/insights/${a.slug}`}
+                      to={`/en/insights/${a.slug}/`}
                       className="cor-card group flex h-full flex-col p-6 md:p-8"
                     >
                       {a.date && (
@@ -133,7 +133,7 @@ const InsightsIndexEn = () => {
         })}
       </main>
 
-      <SiteFooter lang="en" callLine={false} otherTo="/insights" />
+      <SiteFooter lang="en" callLine={false} otherTo="/insights/" />
     </div>
   );
 };

@@ -24,7 +24,7 @@ describe("ConsentBanner speaks the page's language", () => {
     expect(screen.getByRole("button", { name: "Accept" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Decline" })).toBeInTheDocument();
     const policy = screen.getByRole("link", { name: "Privacy policy" });
-    expect(policy.getAttribute("href")).toBe("/en/privacy");
+    expect(policy.getAttribute("href")).toBe("/en/privacy/");
     expect(region.textContent).not.toMatch(/[֐-׿]/);
   });
 
@@ -34,7 +34,7 @@ describe("ConsentBanner speaks the page's language", () => {
       const region = screen.getByRole("region", { name: "הסכמה לשימוש בכלי ניתוח" });
       expect(region.getAttribute("dir")).toBe("rtl");
       expect(screen.getByRole("button", { name: "אישור" })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "מדיניות הפרטיות" }).getAttribute("href")).toBe("/privacy");
+      expect(screen.getByRole("link", { name: "מדיניות הפרטיות" }).getAttribute("href")).toBe("/privacy/");
       unmount();
     }
   });

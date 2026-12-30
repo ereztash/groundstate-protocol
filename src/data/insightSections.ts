@@ -7,9 +7,10 @@
  * An article joins a section from its own frontmatter ("section: offer",
  * "order: 2"), so a new piece is added to a section without touching this file
  * or the page. The article's title, description and address stay in its own
- * markdown file. An article with no section stays live at its address and in
- * the sitemap, and is not listed here (insightSections.test.ts names the ones
- * left out on purpose, so a new article cannot drop out of the list unseen).
+ * markdown file. An article with no section stays live at its address and is
+ * not listed here (insightSections.test.ts names the ones left out on purpose,
+ * so a new article cannot drop out of the list unseen). From 31.12 an article
+ * marked "listed: no" is also out of the sitemap (scripts/sitePages.mjs).
  *
  * The protocol links go to the stages heading. The stage tabs on /protocol
  * open on stage 1 whatever the address says (checked in a browser on 28.11:

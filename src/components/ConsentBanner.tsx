@@ -125,7 +125,7 @@ const ConsentBanner = () => {
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-foreground">
           {text}{" "}
-          <Link to={en ? "/en/privacy" : "/privacy"} className="text-link">
+          <Link to={en ? "/en/privacy/" : "/privacy/"} className="text-link">
             {policy}
           </Link>
           .

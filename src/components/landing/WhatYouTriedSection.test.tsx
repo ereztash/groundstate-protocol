@@ -13,7 +13,7 @@ describe("WhatYouTriedSection", () => {
       </MemoryRouter>,
     );
     const link = screen.getByRole("link", { name: "לחמש השאלות" });
-    expect(link.getAttribute("href")).toBe("/bidul");
+    expect(link.getAttribute("href")).toBe("/bidul/");
     // A plain link, not a second booking-weight button.
     expect(link.className).not.toMatch(/ld-cta/);
     expect(screen.getByText(/אפשר לענות כאן/)).toBeInTheDocument();

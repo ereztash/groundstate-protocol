@@ -149,7 +149,7 @@ export function insightsIndexLd(opts: {
 }) {
   const origin = "https://corsys.co.il";
   const shown = opts.sections.flatMap((s) => articlesIn(s.id, opts.list));
-  const url = `${origin}${opts.lang === "en" ? "/en/insights" : "/insights"}/`;
+  const url = `${origin}${opts.lang === "en" ? "/en/insights/" : "/insights/"}`;
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -165,16 +165,19 @@ export function insightsIndexLd(opts: {
       itemListElement: shown.map((a, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        url: `${origin}${insightPath(a.slug, opts.lang)}/`,
+        url: `${origin}${insightPath(a.slug, opts.lang)}`,
         name: a.title,
       })),
     },
   };
 }
 
-/** The address of an article in one language. */
+/**
+ * The address of an article in one language, in the form the host serves: with
+ * the closing slash. A link without it works, but only through a redirect.
+ */
 export function insightPath(slug: string, lang: InsightLang): string {
-  return lang === "en" ? `/en/insights/${slug}` : `/insights/${slug}`;
+  return lang === "en" ? `/en/insights/${slug}/` : `/insights/${slug}/`;
 }
 
 /**

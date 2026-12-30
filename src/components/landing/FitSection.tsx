@@ -119,7 +119,7 @@ const FitSection = () => (
               לקרוא את הניוזלטר
               <span className="sr-only"> (נפתח בלינקדאין)</span>
             </a>
-            <Link to="/about" className="ld-link">
+            <Link to="/about/" className="ld-link">
               עוד עליי
             </Link>
           </div>

@@ -108,7 +108,7 @@ const WeeklyQuestion = () => {
             </p>
             <p id="weekly-note" className="mt-2 text-xs leading-relaxed text-[#D2D0DB]">
               להפסקה מספיק לענות למייל ״הסר״.{" "}
-              <Link to="/privacy" className="underline underline-offset-4">
+              <Link to="/privacy/" className="underline underline-offset-4">
                 מה נשמר ולמה
               </Link>
             </p>
