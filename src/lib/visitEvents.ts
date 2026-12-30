@@ -61,6 +61,9 @@ const STEPS: Record<string, string> = {
   bidul_home_answer: "bidul-home", // the first question answered on the home page itself (30.12)
   bidul_en_complete: "bidul-done", // the same in English; the page tells them apart
   bidul_en_one_complete: "bidul-one-done",
+  quote_start: "quote-start", // the quote on the example page: a first blank written (31.12)
+  quote_copy: "quote-copy", // copied with something written in it
+  quote_copy_blank: "quote-copy-blank", // copied as the blank template, as before the fields
 };
 
 /** Counts an analytics event when it is one of those; any other name is dropped. */

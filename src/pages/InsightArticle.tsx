@@ -11,8 +11,14 @@ import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import "./article.css";
+import QuoteBuilder from "@/components/QuoteBuilder";
+import { articleParts } from "@/lib/articleParts";
 
 const SITE_ORIGIN = "https://corsys.co.il";
+
+/** The article's text, styled to the brand; each part of a text cut by a tool wears it. */
+const PROSE =
+  "prose prose-lg max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary";
 
 /**
  * The page's words in each language. English (2.12) is for the articles that
@@ -187,10 +193,16 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
 
           <div className="hairline my-8" />
 
-          <div
-            className="prose prose-lg max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-headings:tracking-tight prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary"
-            dangerouslySetInnerHTML={{ __html: article.html }}
-          />
+          {/* The text, and a tool where the markdown marks one (articleParts, 31.12). */}
+          {articleParts(article.html).map((part, i) =>
+            "tool" in part ? (
+              <div key={i} className={PROSE}>
+                {part.tool === "quote" && <QuoteBuilder />}
+              </div>
+            ) : (
+              <div key={i} className={PROSE} dangerouslySetInnerHTML={{ __html: part.html }} />
+            ),
+          )}
         </Reveal>
 
         {/* A door page (2026-11-23) closes on its one small step, right after

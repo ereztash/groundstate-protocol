@@ -150,6 +150,7 @@ const PrivacyHe = () => (
               האתר סופר כל דף שנפתח, ומאיפה הגיעו אליו: האתר המפנה, הקמפיין,
               המדינה, סוג המכשיר והדפדפן. הוא סופר גם כמה זמן הדף היה פתוח, עד
               איפה גללו בו, והאם לחצו על וואטסאפ, על היומן או על שליחת הטופס,
+              והאם מילאו או העתיקו את אחד הכלים שבדפים,
               בלי שום דבר ממה שנכתב בהם. הספירה נעשית דרך GoatCounter, לא שומרת
               עוגייה ולא שומרת לאורך זמן מידע שמזהה אתכם, ולכן היא לא מחכה
               לאישור.
@@ -216,7 +217,8 @@ const PrivacyHe = () => (
               ההתקדמות בשאלון נשארת במכשיר עד ששולחים את הטופס, ואז היא נשלחת
               איתו, כמתואר למעלה. גם מה שכותבים בחמש השאלות, בדף הבית או
               בדף שלהן, נשמר בדפדפן,
-              ויוצא ממנו רק אם בוחרים לשלוח אותו.
+              ויוצא ממנו רק אם בוחרים לשלוח אותו. מה שכותבים בתבנית של הצעת
+              המחיר נשמר בדפדפן, ולא נשלח.
             </p>
           </section>
 
@@ -295,8 +297,8 @@ const PrivacyEn = () => (
           <span className="font-semibold text-foreground">Visit counting (every visitor, no cookies):</span>{" "}
           the site counts every page that is opened, and where the visit came from: the referring site, the
           campaign, the country, the type of device and the browser. It also counts how long the page was open,
-          how far down it was scrolled, and whether WhatsApp, the calendar or the form button was clicked,
-          with nothing of what was written in them. The counting is done through GoatCounter, keeps no cookie
+          how far down it was scrolled, whether WhatsApp, the calendar or the form button was clicked, and
+          whether one of the tools on the pages was filled in or copied, with nothing of what was written in them. The counting is done through GoatCounter, keeps no cookie
           and keeps no information that identifies you over time, so it does not wait for consent.
         </p>
       </section>
@@ -349,7 +351,8 @@ const PrivacyEn = () => (
           that is not linked to a name or any details, and your progress in the questionnaire. The choice and
           the identifier stay on the device. Progress in the questionnaire stays on the device until you send
           the form, and then it is sent with it, as described above. What you write in the five questions is
-          kept in the browser too, and leaves it only if you choose to send it.
+          kept in the browser too, and leaves it only if you choose to send it. What you write in the price
+          quote template is kept in the browser, and is not sent.
         </p>
       </section>
 
