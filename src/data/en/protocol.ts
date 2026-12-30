@@ -112,8 +112,6 @@ export const pageEn = {
     "Thirty minutes. I ask two questions. Do you already have clients? And is there something you do differently, even if you haven't put it into words yet? If the answer to either one is no, I'll tell you in the call that this process isn't for you yet.",
   stagesOverline: "The sequence",
   stagesTitle: "Four stages, always in the same order",
-  stagesScroll: "Scroll down and see how it builds.",
-  stagesClick: "Click a stage to see its details.",
   whyTitle: "Why I work this way",
   principles: [
     {

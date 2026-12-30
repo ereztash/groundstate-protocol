@@ -107,6 +107,29 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // One full button on a screen (30.12): while a booking button of the page
+  // itself is in view, the bar's is an outline; once it scrolls away, the bar's
+  // fills again. The three pages that open on such a button start quiet, so the
+  // prerendered bar is already right.
+  const [quiet, setQuiet] = useState(isLanding || isLandingEn || /\/protocol\/?$/.test(pathname));
+  useEffect(() => {
+    const look = () =>
+      setQuiet(
+        [...document.querySelectorAll("main .ld-cta")].some((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+        }),
+      );
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    window.addEventListener("resize", look);
+    return () => {
+      window.removeEventListener("scroll", look);
+      window.removeEventListener("resize", look);
+    };
+  }, [pathname]);
+  const ctaClass = `ld-cta cor-head-cta !min-h-0 h-9 !px-3.5 !text-sm md:!px-4 ${quiet ? "ld-cta--quiet" : ""}`;
+
   // Close the mobile menu whenever the route changes.
   useEffect(() => {
     setOpen(false);
@@ -183,7 +206,7 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
             <a
               href={isLandingEn ? "#book" : "/en/#book"}
               onClick={() => trackCtaClick("en_header_book")}
-              className="ld-cta cor-head-cta !min-h-0 h-9 !px-3.5 !text-sm md:!px-4"
+              className={ctaClass}
             >
               {t.cta}
             </a>
@@ -193,7 +216,7 @@ const SiteHeader = ({ lang = "he", otherTo }: { lang?: Lang; otherTo?: string })
             <Link
               to="/?src=header#book"
               onClick={onCta}
-              className="ld-cta cor-head-cta !min-h-0 h-9 !px-3.5 !text-sm md:!px-4"
+              className={ctaClass}
             >
               {t.cta}
             </Link>

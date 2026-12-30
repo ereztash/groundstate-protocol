@@ -32,8 +32,8 @@ export const hero = {
   ctaNote: "30 minutes. Pick a time on the calendar, in English or Hebrew, or",
   ctaNoteWhatsapp: "message me on WhatsApp",
   priceTerm: "The whole program",
-  meetingsTerm: "Meetings",
-  meetingsValue: "4, one a week",
+  meetingsValue: "4 meetings",
+  meetingsNote: "one a week",
   guaranteeLabel: "My commitment, in writing",
   guarantee: `If by the end of meeting 4 you don't have one product with a duration and a fixed price, and ${outreachCount} outreach messages actually sent with it to the target audience we defined, I refund the payment in full.`,
   guaranteeLink: "Full wording",
@@ -63,7 +63,6 @@ export const offer = {
   label: "What you leave with",
   title: "Four meetings, one a week.",
   intro: "At the end of every week you leave with a finished document, and the wording in it is yours. I'm careful not to put words in your mouth.",
-  swipe: "Four documents, swipe between them",
   week: "Week",
   sampleNote: "Example, not a client",
   stages: [
@@ -128,9 +127,11 @@ export const offer = {
 export const day31 = {
   label: "After",
   title: "What happens after a month",
+  /** One line per document: the sentence, the price, the messages. */
   lines: [
     "Someone asks what you do, and you have one sentence you can say without first explaining your whole philosophy.",
-    `When they ask what it costs, you answer with the number written in your document. By then you've already sent ${outreachCount} messages to people you chose.`,
+    "When they ask what it costs, you answer with the number written in your document.",
+    `By then you've already sent ${outreachCount} messages to people you chose.`,
   ],
   caveat: "I can't promise it will happen; it also depends on who you approach.",
 } as const;

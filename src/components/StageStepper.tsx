@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { stages as heStages, type Stage } from "@/data/sprint-stages";
+import { StageGlyph } from "@/components/StageSheet";
 
 /**
  * Interactive stepper for the four stages. Instead of stacking four long cards
@@ -11,7 +12,7 @@ import { stages as heStages, type Stage } from "@/data/sprint-stages";
  * four stages' text for crawlers — the shorter page costs nothing in SEO.
  */
 /** The fields a tab and its panel read, so the English page can pass its own text. */
-type StepperStage = Pick<Stage, "number" | "verb" | "name" | "description" | "deliverable">;
+type StepperStage = Pick<Stage, "number" | "verb" | "name" | "buyerTitle" | "description" | "deliverable">;
 
 const HE_LABELS = {
   list: "שלבי הרצף",
@@ -76,7 +77,7 @@ const StageStepper = ({
         role="tablist"
         aria-label={labels.list}
         onKeyDown={onKeyDown}
-        className="flex flex-wrap gap-2 sm:gap-3"
+        className="grid grid-cols-4"
       >
         {stages.map((s, i) => {
           const selected = i === active;
@@ -92,20 +93,18 @@ const StageStepper = ({
               aria-controls={`stage-panel-${s.number}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex flex-1 items-center gap-3 rounded-lg border px-4 py-3 text-start transition-colors sm:flex-initial ${
+              className={`group flex flex-col items-center gap-2 rounded-t-lg border px-1 py-4 transition-colors ${
                 selected
-                  ? "border-accent/50 bg-accent/[0.06]"
-                  : "border-border hover:border-primary/40"
+                  ? "border-border border-b-card bg-card text-foreground"
+                  : "border-transparent border-b-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span
-                className={`text-lg font-light tabular-nums ${
-                  selected ? "text-accent" : "text-muted-foreground/60"
-                }`}
-              >
-                {s.number}
-              </span>
-              <span className="text-sm font-semibold text-foreground">
+              <StageGlyph
+                n={i}
+                className={`h-14 transition-opacity sm:h-16 ${selected ? "" : "opacity-60 group-hover:opacity-100"}`}
+              />
+              <span className="flex items-baseline gap-1.5 text-sm font-semibold">
+                <span className="text-xs tabular-nums text-muted-foreground">{i + 1}</span>
                 {s.verb}
               </span>
             </button>
@@ -120,12 +119,13 @@ const StageStepper = ({
           id={`stage-panel-${s.number}`}
           aria-labelledby={`stage-tab-${s.number}`}
           hidden={i !== active}
-          className="ld-in mt-8 rounded-xl border border-border bg-card p-6 md:p-8"
+          className="ld-in rounded-b-xl border border-t-0 border-border bg-card p-6 md:p-8"
         >
           {/* The stage price that sat opposite the name came out on
               2026-09-29, when the programme became one unit. */}
           <div className="border-b border-border pb-4">
-            <h3 className="cor-heading text-foreground">{s.name}</h3>
+            <p className="text-xs font-bold text-muted-foreground">{s.name}</p>
+            <h3 className="cor-heading mt-1 text-foreground">{s.buyerTitle}</h3>
           </div>
 
           <p className="mt-5 cor-body-lg text-foreground">{s.description}</p>
@@ -159,7 +159,7 @@ const StageStepper = ({
 
           {/* Compact input → mechanism → output chain, so the transformation
               is scannable without reading all three fields above. */}
-          <p className="mt-6 border-t border-border pt-4 text-start text-xs leading-relaxed text-primary sm:text-sm">
+          <p className="mt-6 border-t border-border pt-4 text-start text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {transformations[s.number]}
           </p>
         </div>
