@@ -6,7 +6,7 @@ import { makeRng } from "@/lib/rng";
  * a scattered, tilted "noise" arrangement into aligned, parallel rows —
  * "coherence" — as an ancestor's `--p` custom property runs 0 → 1.
  *
- * All motion lives in CSS transforms (`.about-shard` in index.css) driven by a
+ * All motion lives in CSS transforms (`.about-shard` in about.css) driven by a
  * single `--p` the scroll handler writes on the sticky container each frame, so
  * there is no per-frame React re-render. With no `--p` set (prerender / no-JS)
  * shards fall back to the noise state; reduced-motion pins the coherent state.

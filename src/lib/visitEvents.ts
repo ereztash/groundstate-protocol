@@ -58,6 +58,7 @@ const STEPS: Record<string, string> = {
   weekly_signup: "weekly", // the weekly question, from the footer (23.12)
   bidul_complete: "bidul-done", // the five questions finished: who sees the send step (23.12)
   bidul_one_complete: "bidul-one-done", // the one-question sheet finished (23.12)
+  bidul_home_answer: "bidul-home", // the first question answered on the home page itself (30.12)
   bidul_en_complete: "bidul-done", // the same in English; the page tells them apart
   bidul_en_one_complete: "bidul-one-done",
 };

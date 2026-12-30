@@ -10,6 +10,7 @@ import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import "./article.css";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 

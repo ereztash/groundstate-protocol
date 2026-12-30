@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import "./about.css";
 
 const SITE_ORIGIN = "https://corsys.co.il";
 
@@ -17,7 +18,7 @@ const SITE_ORIGIN = "https://corsys.co.il";
  * becoming one shape" the copy describes).
  *
  * The scroll handler writes a 0→1 progress to `--p` on the pinned container
- * (rAF-throttled, GPU transforms only — see `.about-shard` in index.css) and
+ * (rAF-throttled, GPU transforms only — see `.about-shard` in about.css) and
  * tracks the active step for text emphasis. Under prefers-reduced-motion the
  * visual is pinned to its coherent end-state and no scroll animation runs; the
  * prerenderer captures the static (noise) top-of-page state. A Person JSON-LD

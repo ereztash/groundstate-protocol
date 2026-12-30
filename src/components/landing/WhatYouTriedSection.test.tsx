@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import WhatYouTriedSection from "./WhatYouTriedSection";
+
+beforeEach(() => window.localStorage.clear());
 
 describe("WhatYouTriedSection", () => {
   it("offers the five questions to the reader who is not ready for a call", () => {
@@ -14,6 +16,6 @@ describe("WhatYouTriedSection", () => {
     expect(link.getAttribute("href")).toBe("/bidul");
     // A plain link, not a second booking-weight button.
     expect(link.className).not.toMatch(/ld-cta/);
-    expect(screen.getByText(/אפשר להתחיל בשאלה/)).toBeInTheDocument();
+    expect(screen.getByText(/אפשר לענות כאן/)).toBeInTheDocument();
   });
 });

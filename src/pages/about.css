@@ -1,0 +1,36 @@
+/* About page — noise → coherence scroll motif. Each shard interpolates from a
+   scattered, tilted "noise" position (--p:0) to an aligned parallel row (--p:1).
+   The About page's scroll handler writes --p on the pinned container each frame
+   (GPU transforms only, no per-frame React). The default lives on .about-scene
+   so the reduced-motion query can pin the coherent end-state even without JS;
+   the prerenderer captures the static noise (top-of-page) state. */
+.about-scene {
+  --p: 0;
+}
+.about-shard {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform:
+    translate(
+      calc((var(--cx) + var(--nx) * (1 - var(--p, 0))) * 1px),
+      calc((var(--cy) + var(--ny) * (1 - var(--p, 0))) * 1px)
+    )
+    rotate(calc(var(--na) * (1 - var(--p, 0)) * 1deg));
+  opacity: calc(0.2 + 0.8 * var(--p, 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-scene {
+    --p: 1;
+  }
+}
+
+/* Inactive story steps de-emphasize BODY text only — never the whole panel.
+   Panel-level opacity would dilute the teal overline/link below WCAG AA
+   (measured 2.72:1 at 60%); foreground at 65% alpha on the cream background
+   still clears 4.5:1, and brand-teal accents stay full strength. */
+.about-step p {
+  transition: color 0.5s ease;
+}
+.about-step[data-dim] p:not(.cor-overline-he) {
+  color: hsl(var(--foreground) / 0.65);
+}
