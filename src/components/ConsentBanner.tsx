@@ -141,7 +141,9 @@ const ConsentBanner = () => {
           <button
             type="button"
             onClick={() => decide(true)}
-            className="ld-cta ld-cta--sm"
+            // Same weight as declining (30.12): the filled button on a screen is
+            // the page's own, and neither answer is pushed.
+            className="cta-ghost inline-flex h-10 items-center justify-center rounded-md px-4 text-sm"
           >
             {accept}
           </button>

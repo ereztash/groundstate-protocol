@@ -70,7 +70,7 @@ export const BUDGETS = {
    * manualChunks pulled the library into the landing page's initial payload
    * (vite.config.ts records an earlier breakage from manual chunking), so the
    * honest fix is a ceiling that names the page. The way under it is taking
-   * framer-motion out of StageFieldTrace and CoherenceField.
+   * framer-motion out of CoherenceField (StageFieldTrace went on 2026-12-30).
    */
   protocolChunk: { limit: 56, target: 46 },
   /** The stylesheet, which is render-blocking and so is called out on its own. */

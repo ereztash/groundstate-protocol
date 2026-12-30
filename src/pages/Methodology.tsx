@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Reveal, RevealItem, RevealStagger } from "@/components/landing/Reveal";
 import CoherenceVisual from "@/components/experiential/CoherenceVisual";
 import StageStepper from "@/components/StageStepper";
-import StageFieldTrace from "@/components/experiential/StageFieldTrace";
 import QuantifiedProof from "@/components/QuantifiedProof";
 import ProofStrip from "@/components/ProofStrip";
 import GuaranteeBand from "@/components/GuaranteeBand";
@@ -116,8 +115,6 @@ const HE_PAGE = {
     "השיחה נמשכת שלושים דקות. אני שואל שתי שאלות. יש לכם כבר לקוחות? ויש משהו שאתם עושים אחרת, גם אם עוד לא ניסחתם אותו? אם התשובה לאחת מהן היא לא, אגיד לכם כבר בשיחה שהתהליך הזה עוד לא בשבילכם.",
   stagesOverline: "הרצף",
   stagesTitle: "ארבעה שלבים, תמיד באותו סדר",
-  stagesScroll: "גללו למטה ותראו איך זה נבנה.",
-  stagesClick: "לחצו על כל שלב כדי לראות את הפירוט שלו.",
   whyTitle: "למה אני עובד ככה",
   principles: PRINCIPLES,
   proofTitle: "הוכחה ועדויות לקוחות",
@@ -184,9 +181,8 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
 
   // `overflow-x-clip` below, not `-hidden`: `hidden` on one axis makes the
   // other compute to `auto`, which turns the root into a scroll container and
-  // silently breaks `position: sticky` inside it — which is what StageFieldTrace's
-  // figure relies on. `clip` gives the same horizontal guard without creating
-  // a scrollport.
+  // silently breaks `position: sticky` inside it. `clip` gives the same
+  // horizontal guard without creating a scrollport.
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#protocol-main" className="skip-to-content">
@@ -198,6 +194,7 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
       <main id="protocol-main">
         {/* Hero — dark. The rods glow; copper CTA pops. */}
         <section
+          id="hero" /* The consent banner waits until this scrolls away. */
           dir={dir}
           className={`relative overflow-hidden ${DARK} pt-28 pb-20 md:pt-36 md:pb-28`}
         >
@@ -257,20 +254,12 @@ const Methodology = ({ lang = "he" }: { lang?: "he" | "en" }) => {
               <h2 id="stages-title" className="cor-title mt-2 scroll-mt-20 text-foreground">
                 {t.stagesTitle}
               </h2>
-              <p className="mt-3 text-sm text-muted-foreground">{t.stagesScroll}</p>
             </Reveal>
 
-            {/* The shape first, scroll-linked; the detail second, in the
-                stepper. Both read the same four stages from stages.ts. */}
-            <StageFieldTrace
-              transformations={en ? transformationsEn : TRANSFORMATIONS}
-              stages={en ? stagesEn : undefined}
-              dir={dir}
-              className="mb-16"
-            />
-
+            {/* One run of steps (30.12). There were two in a row, a scrolled
+                drawing and then the tabs, each with a line saying how to use
+                it; the same four stages, marked twice. */}
             <Reveal delay={0.05}>
-              <p className="mb-6 text-sm text-muted-foreground">{t.stagesClick}</p>
               <StageStepper
                 exitCriteria={en ? exitCriteriaEn : EXIT_CRITERIA}
                 inputs={en ? inputsEn : INPUTS}

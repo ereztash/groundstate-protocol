@@ -1,4 +1,5 @@
 import { outreachCount } from "@/data/sprint-stages";
+import { StageGlyph } from "@/components/StageSheet";
 import SectionHead from "./SectionHead";
 
 /**
@@ -21,6 +22,8 @@ import SectionHead from "./SectionHead";
  *
  * Nothing here is a new claim: the sentence, the price and the outreaches are
  * the stage 1, 3 and 4 deliverables already specified in sprint-stages.ts.
+ * Each one stands beside its document from the offer above (30.12), so what
+ * the document is for is seen before it is read.
  */
 const Day31Section = () => (
   <section
@@ -41,13 +44,20 @@ const Day31Section = () => (
         </div>
 
         <div className="max-w-2xl space-y-6 text-2xl leading-[1.5]">
-          <p>
-            מישהו שואל במה אתם עוסקים, ויש לכם משפט אחד שאתם יכולים להגיד לו בלי להסביר קודם את כל הפילוסופיה.
-          </p>
-          <p>
-            כשהוא שואל כמה זה עולה, אתם עונים במספר שכתוב אצלכם במסמך. עד אז
-            כבר שלחתם {outreachCount} פניות לאנשים שבחרתם.
-          </p>
+          <div className="flex items-start gap-6">
+            <StageGlyph n={0} className="mt-2 h-16 shrink-0" />
+            <p>
+              מישהו שואל במה אתם עוסקים, ויש לכם משפט אחד שאתם יכולים להגיד לו בלי להסביר קודם את כל הפילוסופיה.
+            </p>
+          </div>
+          <div className="flex items-start gap-6">
+            <StageGlyph n={2} className="mt-2 h-16 shrink-0" />
+            <p>כשהוא שואל כמה זה עולה, אתם עונים במספר שכתוב אצלכם במסמך.</p>
+          </div>
+          <div className="flex items-start gap-6">
+            <StageGlyph n={3} className="mt-2 h-16 shrink-0" />
+            <p>עד אז כבר שלחתם {outreachCount} פניות לאנשים שבחרתם.</p>
+          </div>
 
           {/* Restored 2.10 after round 5 dropped it for sounding like a reflex hedge:
               see the header, this line is what keeps the scene from being a forecast.

@@ -7,7 +7,7 @@ import { useDiagnosticForm } from "./DiagnosticFormProvider";
 import SpotsLeft from "./SpotsLeft";
 import SectionHead from "./SectionHead";
 import { CorSeal } from "@/components/brand/CorMark";
-import { ArrowLeft } from "lucide-react";
+import { StageSheet } from "@/components/StageSheet";
 
 /**
  * What the reader leaves with, and what it costs. One offer.
@@ -31,6 +31,13 @@ import { ArrowLeft } from "lucide-react";
  * the expert's map. The intro carries the method's ownership principle in the
  * wording /protocol already uses, because the documents are hers, not handed
  * over (graph heuristic H18, U1).
+ */
+/**
+ * Since 2026-12-30 each week is drawn as the document it ends in
+ * (StageSheet.tsx), side by side in reading order, and four lines run from the
+ * four documents into the one priced sheet: the brand's own sign, used here as
+ * the explanation of the offer. The rows of 2.10 replaced a grid of identical
+ * cards; these are four different documents, not cards.
  */
 /** The proposal's line items: what the page already says the programme holds. */
 const LINE_ITEMS = [
@@ -74,25 +81,22 @@ const OfferSection = () => {
             positioned, and without a positioned ancestor inside the scroller
             they escape its clipping and widen the whole document (measured:
             975px on a 390px phone, which zoomed the page out). */}
-        <p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground md:hidden" aria-hidden="true">
-          ארבעה מסמכים, החליקו ביניהם
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        </p>
-        <ol tabIndex={0} aria-label="ארבעת השבועות" className="relative -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:block md:overflow-visible md:px-0 md:pb-0 ld-weeks [&::-webkit-scrollbar]:hidden">
+        <ol tabIndex={0} aria-label="ארבעת השבועות" className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {stages.map((s, i) => (
             <li
               key={s.number}
-              className="ld-plain ld-week flex w-[84%] shrink-0 snap-center flex-col p-6 sm:w-[70%] sm:p-7 md:w-auto"
+              className="flex w-[70%] shrink-0 snap-center flex-col sm:w-[45%] md:w-auto"
             >
-              <p className="text-xs font-bold text-muted-foreground">
+              <p className="mb-3 text-xs font-bold text-muted-foreground">
                 שבוע {i + 1}, {s.name}
               </p>
+              <StageSheet n={i} />
 
-              <h3 className="mt-4 font-heading text-2xl font-black leading-tight text-foreground">
+              <h3 className="mt-6 font-heading text-xl font-black leading-tight text-foreground">
                 <span className="sr-only">שבוע {i + 1}: </span>
                 {s.buyerTitle}
               </h3>
-              <p className="mt-2 leading-relaxed text-foreground">
+              <p className="mt-2 text-sm leading-relaxed text-foreground">
                 {s.deliverable}
               </p>
               {s.example && (
@@ -103,16 +107,37 @@ const OfferSection = () => {
                   {s.example.label}
                 </Link>
               )}
-
             </li>
           ))}
         </ol>
+        <p className="mt-6 text-sm text-muted-foreground">
+          השורות במסמכים הן מהעבודה עם חרות דרור.{" "}
+          <Link to="/insights/from-best-client-to-one-offer/" className="ld-link">
+            המקרה המלא
+          </Link>
+        </p>
+
+        {/* Four documents, one priced sheet. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 20"
+          preserveAspectRatio="none"
+          className="mt-6 hidden h-16 w-full text-primary lg:block"
+        >
+          <path
+            d="M12 0C12 14 50 6 50 20M37 0C37 12 50 8 50 20M63 0C63 12 50 8 50 20M88 0C88 14 50 6 50 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
 
         {/* The price as the document it is: a one-page proposal lying on the
             desk, with line items, a total, the signed guarantee as a clause,
             and a signature line. Every line item is copy the page already
             carries; nothing new is promised here. */}
-        <div id="price" className="ld-sheet ld-stack mt-8 p-6 sm:p-10 md:mt-12">
+        <div id="price" className="ld-sheet ld-stack mt-8 p-6 sm:p-10 lg:mt-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-foreground/15 pb-4">
             <h3 className="font-heading text-xl font-black text-foreground sm:text-2xl">
               הצעה: {program.name}

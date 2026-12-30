@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 
 import { Reveal } from "./Reveal";
 import SpotsLeft from "./SpotsLeft";
@@ -35,7 +34,6 @@ import {
   stageLabels,
   stepOneSchema,
   stepTwoSchema,
-  timeWindows,
   type StepOneValues,
   type StepTwoValues,
 } from "@/lib/diagnosticSchema";
@@ -70,7 +68,7 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
   const stepTwo = useForm<StepTwoValues>({
     resolver: zodResolver(stepTwoSchema),
     mode: "onTouched",
-    defaultValues: { phone: "", email: "", preferredTimes: [] },
+    defaultValues: { phone: "" },
   });
 
   // When a stage button on the page is clicked, we still capture the intent
@@ -113,10 +111,6 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
     // that is simply down: one failure is noise, the same visitor failing
     // three times is not.
     attemptRef.current += 1;
-    const timeIds = two.preferredTimes || [];
-    const timeLabels = timeIds
-      .map((id) => timeWindows.find((t) => t.id === id)?.label)
-      .filter(Boolean) as string[];
 
     // Read at submit time rather than through the provider, so a visitor who
     // completed the wizard and then converted through any other CTA still has
@@ -127,11 +121,13 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
 
     const payload: DiagnosticPayload = {
       fullName: one.fullName,
-      email: two.email && two.email.length > 0 ? two.email : "(לא מולא)",
+      // Step 2 asks for the phone alone (30.12). It said "one more field" and
+      // showed three, two of them marked optional. The sheet keeps its columns.
+      email: "(לא מולא)",
       phone: two.phone,
       stage: stageHint || "(נקבע בשיחה)",
       challenge: one.challenge,
-      preferredTimes: timeLabels.length > 0 ? timeLabels : ["(לא מולא)"],
+      preferredTimes: ["(לא מולא)"],
       source: source || "(ישיר)",
       wizardAnswers: wizardAnswers || "(לא מולא)",
       wizardOpenText: wizardOpenText || "(לא מולא)",
@@ -463,71 +459,6 @@ const DiagnosticFormSection = ({ embedded = false }: { embedded?: boolean }) => 
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
-
-                  <FormField
-                    control={stepTwo.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          <span className="field-num">05.</span>מייל (אופציונלי)
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            dir="ltr"
-                            autoComplete="email"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={stepTwo.control}
-                    name="preferredTimes"
-                    render={({ field }) => {
-                      const value = field.value || [];
-                      const toggle = (id: string, checked: boolean) => {
-                        if (checked) {
-                          field.onChange([...value, id]);
-                        } else {
-                          field.onChange(value.filter((v) => v !== id));
-                        }
-                      };
-                      return (
-                        <FormItem>
-                          <FormLabel>
-                            <span className="field-num">06.</span>חלונות זמן נוחים (אופציונלי)
-                          </FormLabel>
-                          <div className="mt-2 space-y-2">
-                            {timeWindows.map((tw) => {
-                              const checked = value.includes(tw.id);
-                              return (
-                                <label
-                                  key={tw.id}
-                                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border bg-card p-3 transition-colors hover:border-foreground/40"
-                                >
-                                  <Checkbox
-                                    checked={checked}
-                                    onCheckedChange={(c) =>
-                                      toggle(tw.id, Boolean(c))
-                                    }
-                                  />
-                                  <span className="text-sm text-foreground">
-                                    {tw.label}
-                                  </span>
-                                </label>
-                              );
-                            })}
-                          </div>
-                          <FormMessage />
-                        </FormItem>
-                      );
-                    }}
                   />
 
                   {serverError && (

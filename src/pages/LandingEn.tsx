@@ -3,12 +3,13 @@ import { CALENDLY_URL } from "@/lib/calendly";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { StageGlyph, StageSheet } from "@/components/StageSheet";
 import SectionHead from "@/components/landing/SectionHead";
 import FullQuote from "@/components/landing/FullQuote";
 import StickyMobileCTA from "@/components/landing/StickyMobileCTA";
 import { CorSeal } from "@/components/brand/CorMark";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
 import { useHomeLanguage } from "@/hooks/useHomeLanguage";
@@ -62,7 +63,7 @@ const onCta = (name: string) => () => trackCtaClick(name);
 function Hero() {
   const pub = usePublicUrl();
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative pt-24 pb-14 md:pt-32 md:pb-20">
+    <section id="hero" aria-labelledby="hero-title" className="relative pt-24 pb-14 md:pb-20">
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
         <div>
           <p className="cor-overline-he !text-base">{hero.overline}</p>
@@ -91,20 +92,27 @@ function Hero() {
             </p>
           </div>
 
-          <dl className="mt-9 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-foreground/15 pt-5 text-sm">
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-foreground/15 pt-5 text-sm">
+            <a href="#offer" className="group flex items-center gap-4 text-muted-foreground">
+              <span className="flex gap-2">
+                {[0, 1, 2, 3].map((n) => (
+                  <StageGlyph key={n} n={n} className="h-12" />
+                ))}
+              </span>
+              <span className="leading-normal">
+                <span className="block font-bold text-foreground group-hover:underline">{hero.meetingsValue}</span>
+                {hero.meetingsNote}
+              </span>
+            </a>
             {/* English runs longer than the Hebrew here, so the terms wrap
                 as whole phrases rather than breaking inside one. */}
-            <div className="flex flex-wrap items-baseline gap-x-2">
+            <dl className="flex flex-wrap items-baseline gap-x-2 leading-normal sm:max-w-64">
               <dt className="whitespace-nowrap text-muted-foreground">{hero.priceTerm}</dt>
-              <dd className="cor-price font-heading text-2xl font-black text-foreground">{PRICE.label}</dd>
+              <dd className="cor-price font-heading text-2xl font-black leading-none text-foreground">{PRICE.label}</dd>
               <dd className="whitespace-nowrap text-muted-foreground">{PRICE.installments}</dd>
               <dd className="whitespace-nowrap text-muted-foreground">{PRICE.vat}</dd>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <dt className="text-muted-foreground">{hero.meetingsTerm}</dt>
-              <dd className="font-bold text-foreground">{hero.meetingsValue}</dd>
-            </div>
-          </dl>
+            </dl>
+          </div>
         </div>
 
         <div role="group" aria-label="Guarantee and testimonial" className="ld-sheet grid gap-6 p-6 sm:p-7 md:mt-10">
@@ -199,21 +207,18 @@ function Offer() {
           <p className="cor-body-lg mt-5 text-foreground">{offer.intro}</p>
         </div>
 
-        <p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground md:hidden" aria-hidden="true">
-          {offer.swipe}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </p>
-        <ol tabIndex={0} aria-label="The four weeks" className="relative -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+        <ol tabIndex={0} aria-label="The four weeks" className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {offer.stages.map((s, i) => (
-            <li key={s.name} className="ld-plain flex w-[84%] shrink-0 snap-center flex-col p-6 sm:w-[70%] sm:p-7 md:w-auto">
-              <p className="text-xs font-bold text-muted-foreground">
+            <li key={s.name} className="flex w-[70%] shrink-0 snap-center flex-col sm:w-[45%] md:w-auto">
+              <p className="mb-3 text-xs font-bold text-muted-foreground">
                 {offer.week} {i + 1}, {s.name}
               </p>
-              <h3 className="mt-4 font-heading text-2xl font-black leading-tight text-foreground">
+              <StageSheet n={i} blank />
+              <h3 className="mt-6 font-heading text-xl font-black leading-tight text-foreground">
                 <span className="sr-only">{offer.week} {i + 1}: </span>
                 {s.title}
               </h3>
-              <p className="mt-2 leading-relaxed text-foreground">{s.deliverable}</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground">{s.deliverable}</p>
               {"example" in s && (
                 <Link
                   to={s.example.href}
@@ -305,8 +310,11 @@ function Day31() {
             </h2>
           </div>
           <div className="max-w-2xl space-y-6 text-2xl leading-[1.5]">
-            {day31.lines.map((l) => (
-              <p key={l}>{l}</p>
+            {day31.lines.map((l, i) => (
+              <div key={l} className="flex items-start gap-6">
+                <StageGlyph n={[0, 2, 3][i]} className="mt-2 h-16 shrink-0" />
+                <p>{l}</p>
+              </div>
             ))}
             <p className="border-t border-border pt-6 font-sans text-sm leading-relaxed text-muted-foreground">{day31.caveat}</p>
           </div>

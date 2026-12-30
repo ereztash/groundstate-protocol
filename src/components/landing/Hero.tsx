@@ -4,6 +4,7 @@ import { outreachCount, program } from "@/data/sprint-stages";
 import { videoTestimonial } from "@/lib/clients";
 import { LINKEDIN_FOLLOWERS, LINKEDIN_URL, whatsappUrl } from "@/lib/contact";
 import { LinkedInIcon } from "@/components/brand/SocialIcons";
+import { StageGlyph } from "@/components/StageSheet";
 import { useDiagnosticForm } from "./DiagnosticFormProvider";
 
 const portrait = `${import.meta.env.BASE_URL}portrait.webp`;
@@ -55,7 +56,7 @@ const Hero = () => {
       dir="rtl"
       id="hero"
       aria-labelledby="hero-title"
-      className="relative pt-24 pb-14 md:pt-32 md:pb-20"
+      className="relative pt-24 pb-14 md:pb-20"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
         <div>
@@ -109,28 +110,34 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* Price and shape, stated flat. */}
-          <dl className="mt-9 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-foreground/15 pt-5 text-sm">
-            <div className="flex items-baseline gap-2">
+          {/* Shape, then price: the four documents, drawn (30.12), so what the
+              month produces is seen before it is read. The strip leads to
+              them. */}
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-foreground/15 pt-5 text-sm">
+            <a href="#offer" className="group flex items-center gap-4 text-muted-foreground">
+              <span className="flex gap-2">
+                {[0, 1, 2, 3].map((n) => (
+                  <StageGlyph key={n} n={n} className="h-12" />
+                ))}
+              </span>
+              <span className="leading-normal">
+                {/* Hebrew says the number first: "4 פגישות", not "פגישות 4" (29.11). */}
+                <span className="block font-bold text-foreground group-hover:underline">4 פגישות</span>
+                אחת בשבוע
+              </span>
+            </a>
+            {/* Two lines, so the price stays on the first screen beside the
+                documents at 678 px high (30.12). */}
+            <dl className="flex flex-wrap items-baseline gap-x-2 leading-normal sm:max-w-64">
               <dt className="text-muted-foreground">כל התוכנית</dt>
-              <dd className="cor-price font-heading text-2xl font-black text-foreground">
+              <dd className="cor-price font-heading text-2xl font-black leading-none text-foreground">
                 {program.priceLabel}
               </dd>
-              <dd className="text-muted-foreground">
-                {program.installmentsLabel}
-                <span className="hidden sm:inline">, </span>
-                <span className="block sm:inline">{program.finalLabel}</span>
+              <dd className="w-full text-muted-foreground">
+                {program.installmentsLabel}, {program.finalLabel}
               </dd>
-            </div>
-            <div className="flex items-baseline gap-2">
-              {/* Hebrew says the number first: "4 פגישות", not "פגישות 4" (29.11).
-                  The label stays for screen readers only. */}
-              <dt className="sr-only">פגישות</dt>
-              <dd className="text-muted-foreground">
-                <span className="font-bold text-foreground">4 פגישות</span>, אחת בשבוע
-              </dd>
-            </div>
-          </dl>
+            </dl>
+          </div>
         </div>
 
         {/* What a stranger needs before paying someone they do not know: a
@@ -184,7 +191,7 @@ const Hero = () => {
             <div className="text-sm leading-normal">
               <p className="font-bold text-foreground">ארז טל-שיר</p>
               <p className="text-muted-foreground">
-                עובד סוציאלי טכנולוגי, יועץ עסקי לעצמאים
+                עובד סוציאלי טכנולוגי
               </p>
               <a
                 href={LINKEDIN_URL}

@@ -540,76 +540,6 @@
   color: hsl(var(--foreground) / 0.65);
 }
 
-/* Scroll-linked stage trace (StageFieldTrace.tsx). The component writes
-   --trace-p (0→1 across the section) and --n0..--n3 (per-node ignition) as
-   custom properties, so scrolling repaints without a React render and without
-   touching layout — only opacity, stroke-dashoffset and fill change.
-
-   No transitions or keyframes here on purpose: the values are driven straight
-   off scroll position, so there is nothing for the global reduced-motion rule
-   to clamp. The component instead writes every node lit when reduced motion is
-   requested, which is why the figure stays complete rather than empty. */
-.cor-trace__rail {
-  stroke: hsl(var(--foreground) / 0.14);
-  stroke-width: 1;
-  stroke-dasharray: 2 6;
-}
-.cor-trace__spine {
-  stroke: hsl(var(--primary));
-  stroke-width: 2;
-  stroke-linecap: round;
-  /* pathLength="1" normalises the dash units, so the offset is just 1 − p. */
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--trace-p, 0));
-}
-.cor-trace__tick {
-  stroke: hsl(var(--primary));
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: calc(var(--n, 0) * 0.45);
-}
-/* Copper marks the energised node and nothing else — the palette rule. */
-.cor-trace__halo {
-  fill: hsl(var(--accent));
-  opacity: calc(var(--n, 0) * 0.12);
-}
-.cor-trace__ring {
-  fill: none;
-  stroke: hsl(var(--primary));
-  stroke-width: 1.5;
-  opacity: calc(0.3 + var(--n, 0) * 0.7);
-}
-.cor-trace__core {
-  fill: hsl(var(--accent));
-  opacity: var(--n, 0);
-}
-.cor-trace__num {
-  font-family: 'Heebo', sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  font-feature-settings: 'tnum' on;
-  fill: hsl(var(--primary) / 0.5);
-}
-.cor-trace__verb {
-  font-family: 'Heebo', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  fill: hsl(var(--primary));
-  opacity: calc(0.35 + var(--n, 0) * 0.65);
-}
-
-/* Inactive panels de-emphasise their body copy only. Panel-level opacity would
-   drag the teal kicker under WCAG AA — the same reason `.about-step` dims only
-   its paragraphs. */
-.cor-trace-step {
-  transition: color 0.4s ease;
-}
-.cor-trace-step[data-dim] h3,
-.cor-trace-step[data-dim] p:not(:first-child) {
-  /* 65%, as .about-step uses: 50% measured 3.23:1 on paper, under AA. */
-  color: hsl(var(--foreground) / 0.65);
-}
-
 /* Scroll-entry reveal, driven by Reveal.tsx toggling `.is-shown` from an
    IntersectionObserver. Replaces framer-motion's `whileInView` — the same
    12px rise and fade, without an animation runtime in the landing bundle.
@@ -733,37 +663,18 @@
   border-radius: 2px;
 }
 
-/* Offer weeks on wider screens: four rows on one teal line, not a 2x2 grid of
-   cards (2.10). Phones keep the row of sheets to swipe. */
-@media (min-width: 768px) {
-  .ld-weeks {
-    border-inline-start: 2px solid hsl(var(--primary) / 0.45);
-  }
-  .ld-week {
-    display: grid;
-    grid-template-columns: 11rem 1fr;
-    column-gap: 2rem;
-    background: none;
-    border: 0;
-    border-top: 1px solid hsl(var(--border));
-    border-radius: 0;
-    padding: 1.75rem 0;
-    padding-inline-start: 2rem;
-  }
-  .ld-week:first-child {
-    border-top: 0;
-  }
-  .ld-week > :first-child {
-    grid-row: span 2;
-    padding-top: 0.4rem;
-  }
-  .ld-week > :not(:first-child) {
-    grid-column: 2;
-    margin-top: 0;
-  }
-  .ld-week > p:last-child {
-    margin-top: 0.5rem;
-  }
+/* The pile of messages (StageSheet, stage 4): four more sheets behind the
+   first one, each a step further up. */
+.ld-pile {
+  padding: 1rem 0 0 1rem;
+}
+.ld-pile > .ld-plain {
+  height: 15rem;
+  box-shadow:
+    -4px -4px 0 -1px hsl(var(--card)), -4px -4px 0 hsl(var(--foreground) / 0.25),
+    -8px -8px 0 -1px hsl(var(--card)), -8px -8px 0 hsl(var(--foreground) / 0.25),
+    -12px -12px 0 -1px hsl(var(--card)), -12px -12px 0 hsl(var(--foreground) / 0.25),
+    -16px -16px 0 -1px hsl(var(--card)), -16px -16px 0 hsl(var(--foreground) / 0.25);
 }
 
 /* A draft that did not survive: thinner stock, dashed edge, slightly lifted
@@ -840,6 +751,16 @@
   font-size: 0.875rem;
 }
 
+/* The bar's button while the page's own is on screen: same box, outline. */
+.ld-cta.ld-cta--quiet {
+  background: transparent;
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.5);
+}
+.ld-cta.ld-cta--quiet:hover {
+  background: hsl(var(--foreground) / 0.07);
+}
+
 /* The webinar strip (29.12): it starts under the fixed header, and hands the
    header's height back to the page, whose first block already clears it. */
 .cor-webinar {
@@ -892,27 +813,21 @@
 .ld-reveal[data-open] > div {
   opacity: 1;
 }
-.ld-edge,
-.ld-week {
+.ld-edge {
   position: relative;
 }
-.ld-edge::before,
-.ld-week::before {
+.ld-edge::before {
   content: "";
   position: absolute;
   background: hsl(var(--primary));
   transition: transform var(--dur-slow) var(--ease-align);
 }
-.ld-edge::before,
-.ld-week::before {
+.ld-edge::before {
   inset-block: -1px;
   inset-inline-start: -1px;
   width: 2px;
   transform: scaleY(0);
   transform-origin: top;
-}
-.ld-week::before {
-  inset-inline-start: -2px;
 }
 .ld-nav {
   text-decoration: underline;
@@ -921,8 +836,7 @@
   text-underline-offset: 0.5em;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ld-edge:hover::before,
-  .ld-week:hover::before {
+  .ld-edge:hover::before {
     transform: scaleY(1);
   }
   .ld-nav {
