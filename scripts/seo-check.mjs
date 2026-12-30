@@ -70,7 +70,7 @@ const CRITERIA = [
   ["head-once", "reach", "strong", "one <title>, one description and one canonical per page", "Google: title links, canonical"],
   ["indexable", "reach", "strong", "no sitemap page asks to stay out of the index", "Google: block indexing with noindex"],
   ["not-found", "reach", "strong", "a missing address answers 404, not 200", "Google: soft 404 errors"],
-  ["not-found-page", "reach", "medium", "404.html is there and starts the app, so an address with no page of its own still opens", "GitHub Pages: custom 404 page; the app's routes that are not prerendered"],
+  ["not-found-page", "reach", "medium", "404.html is there and starts the app, which shows its own not-found page for a missing address", "GitHub Pages: custom 404 page"],
   ["content-in-html", "reach", "strong", "the text and the h1 are in the HTML before any script runs", "Google: JavaScript SEO basics"],
   ["links-crawlable", "reach", "strong", "every link is an <a href> with a real address", "Google: make your links crawlable"],
   ["links-direct", "reach", "medium", "every internal link goes straight to the final address, with no redirect", "Google: link to the canonical URL, not a duplicate"],
@@ -545,10 +545,11 @@ for (const path of pages.keys()) {
 const gone = await get("/no-such-page-seo-check/");
 check("not-found", gone.status === 404, "/no-such-page-seo-check/", `status ${gone.status}`);
 {
-  // What a missing address shows is the app's own NotFound page, which sets
-  // its title and noindex when it runs (src/pages/NotFound.test.tsx). The file
-  // itself stays a copy of the home page: two routes that are not prerendered
-  // open through it, and a baked "page not found" would flash on them first.
+  // GitHub Pages answers a missing address with status 404 and this file. The
+  // file is a copy of the home page (deploy.yml), so what it must do is start
+  // the app: the app then shows its own NotFound page, which sets its title
+  // and noindex when it runs (src/pages/NotFound.test.tsx). A search engine
+  // goes by the 404 status either way.
   const doc = gone.body ? new JSDOM(gone.body).window.document : null;
   const starts = Boolean(doc?.getElementById("root")) && Boolean(doc?.querySelector('script[type="module"][src]'));
   check("not-found-page", starts, "404.html", doc ? "no #root or no module script" : "no 404.html");
