@@ -133,23 +133,23 @@ export function whatsappSelfUrl(sentence: string, lines: SheetLine[], pageUrl: s
 export const LINKEDIN_URL = "https://www.linkedin.com/in/erez-tal-shir/";
 
 /**
- * 9,195 followers on 2026-12-28, from his own profile page; 9,000+ on
- * 2026-12-23, as Erez reported it.
+ * 9,320 followers on 2026-12-30, from his own profile page (9,195 on
+ * 2026-12-28); 9,000+ on 2026-12-23, as Erez reported it.
  * 8,761 on 2026-12-02, read from LinkedIn's own analytics export
  * ("Total followers on 12/2/2026"); earlier: 8,500+ on 2026-11-29 as Erez
  * reported it, 7,538 on 2026-10-01. Stated as a floor so the line stays true
  * while the number grows and nobody has to remember to edit it.
  */
 export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
-  he: "מעל 9,100 עוקבים בלינקדאין",
-  en: "9,100+ followers on LinkedIn",
+  he: "מעל 9,300 עוקבים בלינקדאין",
+  en: "9,300+ followers on LinkedIn",
 };
 
 /**
  * Erez's newsletter, "השאלה השבועית": one newsletter that people get by mail or
  * through LinkedIn, so the copy says "newsletter" and names no channel (Erez,
- * 28.12). 1,124 subscribers on 2026-12-29, from the newsletter's own page (811
- * on 2026-12-28), before the people who get it by mail. A floor, as above. The page opens without a LinkedIn account.
+ * 28.12). 1,305 subscribers on 2026-12-30, from the newsletter's own page (1,124
+ * on 2026-12-29, 811 on 2026-12-28), before the people who get it by mail. A floor, as above. The page opens without a LinkedIn account.
  *
  * Each number stands where the reader has the question it answers: followers
  * beside the name at the top (who is this), subscribers where the page says who
@@ -158,4 +158,4 @@ export const LINKEDIN_FOLLOWERS: Record<Lang, string> = {
  */
 export const NEWSLETTER_URL = "https://www.linkedin.com/newsletters/7542732295082958848/";
 
-export const NEWSLETTER_SUBSCRIBERS_HE = "מעל 1,100 מנויים";
+export const NEWSLETTER_SUBSCRIBERS_HE = "מעל 1,300 מנויים";
