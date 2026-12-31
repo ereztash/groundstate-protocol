@@ -10,6 +10,12 @@ export type Insight = {
   slug: string;
   title: string;
   description: string;
+  /**
+   * A shorter cut of the title for the browser tab and the search result
+   * ("seoTitle: ..."), for a title too long to be shown whole there (31.12).
+   * The heading on the page and the share card keep the full title.
+   */
+  seoTitle?: string;
   subtitle?: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
@@ -103,6 +109,7 @@ export function load(files: Record<string, string>): Insight[] {
         slug,
         title: data.title || slug,
         description: data.description || "",
+        seoTitle: data.seoTitle || undefined,
         subtitle: data.subtitle,
         date: data.date || "",
         updated: data.updated || undefined,

@@ -1,5 +1,6 @@
 ---
 title: "Unique value proposition: what it is, and how a freelancer writes theirs"
+seoTitle: "Unique value proposition: how a freelancer writes theirs"
 description: Asked to send one sentence about what you offer, and out comes a list of everything you can do? A freelancer's unique value proposition is written in the words your clients have already said. Here is how to write it.
 date: 2026-12-02
 section: offer

@@ -1,5 +1,6 @@
 ---
 title: Starting a freelance business: what to decide after the paperwork, before the first client
+seoTitle: Starting a freelance business: what to decide after the paperwork
 description: Starting a freelance business has two parts. Registering with the tax office is a form or two. After it come four decisions that no form asks about: how you are different, what the client gets, how you set the price, and who you contact first. With one full example page.
 subtitle: Registration is a form or two. The four decisions after it are what bring a client
 date: 2026-12-09

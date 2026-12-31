@@ -1,5 +1,6 @@
 ---
 title: "Business consulting for AI automation freelancers: one offer, and how to price it"
+seoTitle: Business consulting for AI automation freelancers
 description: You build bots, automations and AI systems for businesses, and can build almost anything you are asked for? What is usually missing is one offer you can say in a sentence, and a price based on what the client gains from it.
 date: 2026-12-02
 section: offer
