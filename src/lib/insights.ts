@@ -135,6 +135,32 @@ export function articlesIn(sectionId: string, list: Insight[]): Insight[] {
 }
 
 /**
+ * The sections of /insights, in the order the page shows them. Kept here and
+ * not read from the sections' own files, so an article page does not load
+ * every section's text to learn five ids (insightSections.test.ts holds the
+ * two in step).
+ */
+export const SECTION_ORDER: readonly string[] = ["bidul", "offer", "pricing", "outreach", "howto"];
+
+/**
+ * The two articles at the foot of an article (31.12): the next two in the
+ * library's order, section after section, going round from the last to the
+ * first. An article that is in no section gets the first two.
+ *
+ * Until then every article showed the two newest. Three articles were linked
+ * from the index page alone, and the two newest were linked from all the
+ * others (scripts/seo-check.mjs, links-inbound). Going round the library, each
+ * article is reached from the two before it, and the reader is handed the
+ * next question, not the latest date.
+ */
+export function nextInLibrary(article: Insight, list: Insight[], count = 2): Insight[] {
+  const row = SECTION_ORDER.flatMap((id) => articlesIn(id, list)).filter((a) => a.listed);
+  const at = row.findIndex((a) => a.slug === article.slug);
+  const after = at < 0 ? row : [...row.slice(at + 1), ...row.slice(0, at)];
+  return after.slice(0, count);
+}
+
+/**
  * The JSON-LD of an articles index (11.12): a CollectionPage whose ItemList is
  * every article the page shows, section by section. Until then /insights/
  * carried only the site-wide nodes, so a machine reading it saw a page with no

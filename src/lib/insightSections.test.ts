@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { insights } from "@/lib/insightsHe";
+import { SECTION_ORDER, nextInLibrary } from "@/lib/insights";
 import { insightsEn } from "@/lib/insightsEn";
 import { insightSections } from "@/data/insightSections";
 import { insightSectionsEn } from "@/data/insightSectionsEn";
@@ -22,6 +23,11 @@ describe("/insights sections", () => {
   it("are the four questions, in this order, then the full examples", () => {
     // 8.12: "howto" holds the documents themselves, after the sprint's four stages.
     expect(insightSections.map((s) => s.id)).toEqual(["bidul", "offer", "pricing", "outreach", "howto"]);
+  });
+
+  it("keep the order the article pages go by in step with both pages (31.12)", () => {
+    expect(insightSections.map((s) => s.id)).toEqual([...SECTION_ORDER]);
+    expect(insightSectionsEn.map((s) => s.id)).toEqual([...SECTION_ORDER]);
   });
 
   it("list the twelve articles, each once, in the order chosen", () => {
@@ -133,5 +139,59 @@ describe("/en/insights sections", () => {
 
   it("link on only to English pages", () => {
     for (const s of insightSectionsEn) if (s.more) expect(s.more.to.startsWith("/en/")).toBe(true);
+  });
+});
+
+/**
+ * The two articles at the foot of an article (31.12). They were the two newest
+ * on every page, which left three articles linked from the index page alone.
+ */
+describe("the next two articles, at the foot of an article", () => {
+  const next = (slug: string, list = insights) =>
+    nextInLibrary(list.find((a) => a.slug === slug)!, list).map((a) => a.slug);
+
+  it("are the next two in the library's order", () => {
+    expect(next("what-is-business-differentiation")).toEqual([
+      "why-you-cannot-diagnose-yourself",
+      "impostor-syndrome-for-freelancers",
+    ]);
+    // The last of a section hands on to the next section.
+    expect(next("impostor-syndrome-for-freelancers")).toEqual([
+      "unique-value-proposition",
+      "from-best-client-to-one-offer",
+    ]);
+  });
+
+  it("go round from the last article to the first", () => {
+    expect(next("starting-a-freelance-business")).toEqual([
+      "what-is-business-differentiation",
+      "why-you-cannot-diagnose-yourself",
+    ]);
+  });
+
+  it("start from the top for an article that is in no section, and never show one left out", () => {
+    for (const slug of LEFT_OUT) {
+      expect(next(slug)).toEqual(["what-is-business-differentiation", "why-you-cannot-diagnose-yourself"]);
+    }
+    for (const list of [insights, insightsEn]) {
+      for (const a of list) {
+        const shown = nextInLibrary(a, list).map((i) => i.slug);
+        expect(shown, a.slug).toHaveLength(2);
+        expect(shown, a.slug).not.toContain(a.slug);
+        expect(shown.filter((s) => LEFT_OUT.includes(s)), a.slug).toEqual([]);
+      }
+    }
+  });
+
+  it("reach every listed article from two others, in both languages", () => {
+    for (const list of [insights, insightsEn]) {
+      const reached = new Map<string, number>();
+      for (const a of list.filter((i) => i.section)) {
+        for (const n of nextInLibrary(a, list)) reached.set(n.slug, (reached.get(n.slug) ?? 0) + 1);
+      }
+      for (const a of list.filter((i) => i.section)) {
+        expect(reached.get(a.slug) ?? 0, a.slug).toBeGreaterThanOrEqual(2);
+      }
+    }
   });
 });
