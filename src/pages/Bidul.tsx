@@ -34,7 +34,6 @@ import {
 import {
   COUNT,
   EMPTY,
-  FIRST_Q,
   KEY,
   LIMIT,
   SENTENCE,
@@ -44,6 +43,7 @@ import {
   type Route,
   type State,
 } from "@/lib/bidulSheet";
+import { LABELS, QUESTIONS, SENTENCE_Q, generalWordNote } from "@/lib/bidulQuestions";
 import { splitByGeneralWords, uniqueGeneralWords } from "@/lib/generalWords";
 import "@/components/worksheet.css";
 import "./bidul.css";
@@ -160,33 +160,6 @@ function reducer(state: State, action: Action): State {
 }
 
 /**
- * The four questions before the sentence, in the approved order of states:
- * what is said today, one client and one real thing, the act and what was
- * seen, and the other professional, asked about the client's side.
- */
-const QUESTIONS: Question[] = [
-  FIRST_Q,
-  {
-    ask: "חשבו על לקוח אחד ועל דבר אחד ששלחתם לו או עשיתם איתו. אם הייתי שואל את הלקוח הזה מה עשיתם בשבילו, מה הוא היה אומר?",
-    why: "כדאי לפתוח משהו אמיתי ששלחתם לו, הצעה, מצגת או הודעה. אם עוד אין לקוח, חשבו על מישהו שעבד איתכם באמת.",
-  },
-  {
-    ask: "איזו מילה אחת ממה שהוא היה אומר הכי נכונה? מה עשיתם באותו רגע, ומה ראיתם שגרם לכם לעשות את זה?",
-    why: "מספיק רגע אחד, גם קטן.",
-  },
-  {
-    ask: "אם איש מקצוע אחר היה מטפל באותו לקוח ובאותה בעיה, מה היה שונה אצל הלקוח?",
-    why: "כתבו את זה מהצד של הלקוח, מה היה קורה אצלו.",
-  },
-];
-
-/** The fifth question, the sentence, asked only after the four. */
-const SENTENCE_Q: Question = {
-  ask: "כתבו את זה במשפט אחד, כאילו אני לקוח שלא מאמין לזה.",
-  why: "אפשר להשתמש במילים שכבר כתבתם למעלה. אפשר גם להשאיר ריק ולחזור מחר.",
-};
-
-/**
  * The short way's one question: the fourth, with the client it is asked about
  * folded into it, since nothing before it has named one. Asked about a single
  * case, it is the form after which a sentence in the person's own words came
@@ -196,14 +169,6 @@ const ONE_Q: Question = {
   ask: "חשבו על לקוח אחד ועל דבר אחד שעשיתם בשבילו. אם איש מקצוע אחר היה מטפל באותו לקוח ובאותה בעיה, מה היה שונה אצל הלקוח?",
   why: "כתבו את זה מהצד של הלקוח, מה היה קורה אצלו. כדאי לפתוח משהו אמיתי ששלחתם לו, הצעה, מצגת או הודעה.",
 };
-
-/** The short name of each row, on the sheet and in the message that carries it. */
-const LABELS = [
-  "מה שכתוב היום",
-  "לקוח אחד ודבר אחד",
-  "מה עשיתי ומה ראיתי",
-  "מה היה שונה אצל איש מקצוע אחר",
-];
 
 /** The words on the draft in the hero. Each one is in the fixed list. */
 const DRAFT_WORDS = ["מקצועי", "יחס אישי", "איכותי", "ניסיון רב"];
@@ -430,7 +395,7 @@ const Bidul = () => {
   const note = nudge
     ? "כתבו כמה מילים, ואז נמשיך."
     : caught.length > 0
-      ? `כתבתם "${caught[0]}". גם מישהו אחר מהתחום היה כותב את זה. מה זה אומר אצלכם, בדוגמה אחת?`
+      ? generalWordNote(caught[0])
       : "";
 
   // The sentence is the reader's alone: no lead of ours in front of it. The
@@ -1311,6 +1276,17 @@ const Bidul = () => {
                   .
                 </p>
               </div>
+
+              {/* The same questions for a reader who would sooner answer them
+                  inside a chat (31.12). Here and not beside the two ways: the
+                  choice above has no way out of it, and a test keeps it so. */}
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                מעדיפים לענות בצ'אט שאתם כבר משתמשים בו?{" "}
+                <Link to="/bidul/prompt/" className="ld-link">
+                  אותן חמש שאלות, כנוסח להדבקה
+                </Link>
+                .
+              </p>
 
               <p className="mt-8 max-w-xl border-t border-foreground/15 pt-5 text-sm leading-relaxed text-muted-foreground">
                 בליווי של 30 יום אנחנו בונים יחד את המשפט, את התמחור ואת הפנייה

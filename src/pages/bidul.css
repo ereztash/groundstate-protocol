@@ -134,6 +134,39 @@
   border-radius: 2px;
 }
 
+/* ── /bidul/prompt: the five questions as a text to paste into a chat ──── */
+/* The text is shown whole, as it is copied: its own line breaks, the page's
+   own type, and no box that scrolls inside the page. */
+/* On a wide screen the words and the button stay beside the text while it
+   is read, under the fixed header. */
+@media (min-width: 768px) {
+  .bp-stick {
+    position: sticky;
+    top: 7rem;
+  }
+}
+.bp-text {
+  margin: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: hsl(var(--foreground));
+}
+/* What the text cannot promise: ruled lines, like the rows of the sheet. */
+.bp-limits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid hsl(var(--foreground) / 0.15);
+}
+.bp-limits > li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.15);
+  line-height: 1.7;
+}
+
 /* The five strokes. Each one turns into line when its question is answered,
    about its own centre, and stops there. */
 .bd-strokes line {
