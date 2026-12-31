@@ -6,6 +6,7 @@ import ProofStrip from "@/components/ProofStrip";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
 import { insightPair, insightPath, formatDate, type Insight, type InsightLang } from "@/lib/insights";
+import { israelDay } from "@/lib/israelDay";
 import { whatsappUrl } from "@/lib/contact";
 import { trackCtaClick } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
@@ -116,9 +117,15 @@ const InsightArticle = ({ lang, list }: { lang: InsightLang; list: Insight[] }) 
     headline: article.title,
     description: article.description,
     // Only emit datePublished when we actually have one — an empty string is
-    // invalid structured data. (Undated articles simply omit it.)
-    ...(article.date ? { datePublished: article.date } : {}),
-    ...(article.updated ? { dateModified: article.updated } : {}),
+    // invalid structured data. (Undated articles simply omit it.) Each date
+    // carries Israel's offset (31.12): Google asks for a time zone, and all 29
+    // articles went out with a bare day. An article that was never revised was
+    // last changed the day it was published.
+    ...(article.date ? { datePublished: israelDay(article.date) } : {}),
+    ...(article.updated || article.date ? { dateModified: israelDay(article.updated ?? article.date) } : {}),
+    // The page's share image. Google's Article rules ask for one, and no
+    // article named any (31.12).
+    image: `${SITE_ORIGIN}/og-image.png`,
     inLanguage: lang,
     // The same person as the site-wide Person node (index.html, @id #person),
     // which carries the LinkedIn profile. With a name alone, an engine sees an

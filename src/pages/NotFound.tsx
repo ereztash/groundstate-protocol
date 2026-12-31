@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import { usePageLanguage } from "@/hooks/useHomeLanguage";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 /**
  * 3.12, the whole site in English: a wrong address under /en/ answers in
@@ -11,6 +12,7 @@ import { usePageLanguage } from "@/hooks/useHomeLanguage";
  */
 const T = {
   he: {
+    tab: "הדף לא נמצא | COR-SYS",
     overline: "שגיאה 404",
     title: "הדף לא נמצא",
     body: "הקישור שגוי או שהדף הוסר. אפשר להמשיך מעמוד הבית.",
@@ -18,6 +20,7 @@ const T = {
     to: "/",
   },
   en: {
+    tab: "Page not found | COR-SYS",
     overline: "Error 404",
     title: "Page not found",
     body: "The link is wrong or the page was removed. You can continue from the home page.",
@@ -34,6 +37,10 @@ const NotFound = () => {
   const lang = langOfPath(location.pathname);
   const t = T[lang];
   usePageLanguage(lang, null);
+  // 31.12: the tab kept the home page's title, since 404.html is a copy of the
+  // home page until the app starts. The page now names itself and asks to
+  // stay out of the index.
+  useDocumentMeta({ title: t.tab, robots: "noindex" });
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);
