@@ -20,6 +20,7 @@ const BidulPrompt = lazy(() => import("./pages/BidulPrompt"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LandingEn = lazy(() => import("./pages/LandingEn"));
 const BidulEn = lazy(() => import("./pages/BidulEn"));
+const BidulPromptEn = lazy(() => import("./pages/BidulPromptEn"));
 // The English articles (2.12): content/en/insights, under the Hebrew slugs.
 const InsightsIndexEn = lazy(() => import("./pages/InsightsIndexEn"));
 const InsightArticleEn = lazy(() => import("./pages/InsightArticleEn"));
@@ -131,6 +132,7 @@ const App = () => (
         <Route path="/en/privacy" element={lazyRoute(Privacy, { lang: "en" })} />
         <Route path="/en/accessibility" element={lazyRoute(Accessibility, { lang: "en" })} />
         <Route path="/en/bidul" element={lazyRoute(BidulEn)} />
+        <Route path="/en/bidul/prompt" element={lazyRoute(BidulPromptEn)} />
         <Route path="/protocol" element={lazyRoute(Methodology)} />
         <Route path="/insights" element={lazyRoute(InsightsIndex)} />
         <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />

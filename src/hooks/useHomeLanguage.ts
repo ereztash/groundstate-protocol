@@ -25,7 +25,8 @@ export type PairedPage =
   | "about"
   | "privacy"
   | "accessibility"
-  | "bidul";
+  | "bidul"
+  | "bidul/prompt";
 
 export const pairOf = (page: PairedPage): LanguagePair =>
   page ? { he: `/${page}/`, en: `/en/${page}/` } : HOME_PAIR;

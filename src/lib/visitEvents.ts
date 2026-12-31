@@ -35,6 +35,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/calendly\.com\//i, "calendar"],
   [/^\/bidul\/prompt(?:[/?#]|$)/, "bidul-prompt"], // the questions as a text for a chat (31.12); before the page itself
   [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
+  [/^\/en\/bidul\/prompt(?:[/?#]|$)/, "bidul-prompt-en"], // the text for a chat in English (31.12); before its page
   [/^\/en\/bidul(?:[/?#]|$)/, "bidul-en"], // the same in English (3.12), counted apart
   [/^https:\/\/www\.linkedin\.com\/newsletters\//i, "newsletter"], // the weekly question on LinkedIn (28.12)
   [/^https:\/\/maapes-events\.vercel\.app\/.*[?&]src=site-top\b/i, "webinar-top"], // from the strip under the header (29.12)
@@ -61,6 +62,7 @@ const STEPS: Record<string, string> = {
   bidul_one_complete: "bidul-one-done", // the one-question sheet finished (23.12)
   bidul_home_answer: "bidul-home", // the first question answered on the home page itself (30.12)
   bidul_prompt_copy: "bidul-prompt-copy", // the questions copied as a text for a chat (31.12)
+  bidul_prompt_en_copy: "bidul-prompt-copy-en", // the English text copied; apart, so the Hebrew count stays its own
   bidul_en_complete: "bidul-done", // the same in English; the page tells them apart
   bidul_en_one_complete: "bidul-one-done",
   quote_start: "quote-start", // the quote on the example page: a first blank written (31.12)
