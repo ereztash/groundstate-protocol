@@ -33,6 +33,7 @@ const CLICKS: ReadonlyArray<[RegExp, string]> = [
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\/\d/i, "whatsapp"], // a chat with Erez
   [/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i, "whatsapp-share"], // sent on to someone else
   [/^https?:\/\/calendly\.com\//i, "calendar"],
+  [/^\/bidul\/prompt(?:[/?#]|$)/, "bidul-prompt"], // the questions as a text for a chat (31.12); before the page itself
   [/^\/bidul(?:[/?#]|$)/, "bidul"], // the five questions, from any page (30.11)
   [/^\/en\/bidul(?:[/?#]|$)/, "bidul-en"], // the same in English (3.12), counted apart
   [/^https:\/\/www\.linkedin\.com\/newsletters\//i, "newsletter"], // the weekly question on LinkedIn (28.12)
@@ -59,6 +60,7 @@ const STEPS: Record<string, string> = {
   bidul_complete: "bidul-done", // the five questions finished: who sees the send step (23.12)
   bidul_one_complete: "bidul-one-done", // the one-question sheet finished (23.12)
   bidul_home_answer: "bidul-home", // the first question answered on the home page itself (30.12)
+  bidul_prompt_copy: "bidul-prompt-copy", // the questions copied as a text for a chat (31.12)
   bidul_en_complete: "bidul-done", // the same in English; the page tells them apart
   bidul_en_one_complete: "bidul-one-done",
   quote_start: "quote-start", // the quote on the example page: a first blank written (31.12)

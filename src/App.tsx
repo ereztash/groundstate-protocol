@@ -16,6 +16,7 @@ const InsightsIndex = lazy(() => import("./pages/InsightsIndex"));
 const InsightArticle = lazy(() => import("./pages/InsightArticleHe"));
 const About = lazy(() => import("./pages/About"));
 const Bidul = lazy(() => import("./pages/Bidul"));
+const BidulPrompt = lazy(() => import("./pages/BidulPrompt"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LandingEn = lazy(() => import("./pages/LandingEn"));
 const BidulEn = lazy(() => import("./pages/BidulEn"));
@@ -135,6 +136,7 @@ const App = () => (
         <Route path="/insights/:slug" element={lazyRoute(InsightArticle)} />
         <Route path="/about" element={lazyRoute(About)} />
         <Route path="/bidul" element={lazyRoute(Bidul)} />
+        <Route path="/bidul/prompt" element={lazyRoute(BidulPrompt)} />
         <Route path="/privacy" element={lazyRoute(Privacy)} />
         <Route path="/accessibility" element={lazyRoute(Accessibility)} />
         {CASE_INTAKE_ENABLED && CaseIntake && (
