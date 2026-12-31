@@ -71,6 +71,14 @@ export const SENTENCE_LABEL = "The sentence, in your own words";
 /** The words on the draft in the hero. Each one is in the fixed list. */
 export const DRAFT_WORDS = ["professional", "personal attention", "high quality", "years of experience"];
 
+/**
+ * What the page says when it quotes a general word back. In one place since
+ * 31.12, when /en/bidul/prompt began handing the same words to a chat.
+ */
+export function generalWordNote(word: string): string {
+  return `You wrote "${word}". Someone else in your field would write that too. What does it mean in your work, in one example?`;
+}
+
 /** Shown beside every translated client line. */
 export const TRANSLATED = "Translated from Hebrew.";
 

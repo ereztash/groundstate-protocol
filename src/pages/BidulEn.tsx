@@ -33,6 +33,7 @@ import {
   SENTENCE_LABEL,
   SENTENCE_Q,
   TRANSLATED,
+  generalWordNote,
   routeExamplesEn,
   sessionMomentsEn,
   worksheetVoicesEn,
@@ -424,7 +425,7 @@ const BidulEn = () => {
   const note = nudge
     ? "Write a few words, and then we'll go on."
     : caught.length > 0
-      ? `You wrote "${caught[0]}". Someone else in your field would write that too. What does it mean in your work, in one example?`
+      ? generalWordNote(caught[0])
       : "";
 
   // The sentence is the reader's alone: no lead of ours in front of it. The
@@ -1295,6 +1296,16 @@ const BidulEn = () => {
                   .
                 </p>
               </div>
+
+              {/* The same questions for a reader who would sooner answer them
+                  inside a chat (31.12), as on the Hebrew page. */}
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Would you rather answer in the chat you already use?{" "}
+                <Link to="/en/bidul/prompt/" className="ld-link">
+                  The same five questions, as a text to paste
+                </Link>
+                .
+              </p>
 
               <p className="mt-8 max-w-xl border-t border-foreground/15 pt-6 text-sm leading-relaxed text-muted-foreground">
                 In the 30-day mentoring, we build the sentence, the pricing and the

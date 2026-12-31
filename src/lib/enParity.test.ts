@@ -13,7 +13,6 @@ const ROOT = process.cwd();
 const WAITING_ROUTES: Record<string, string> = {
   "/case-intake": "internal intake form, off in production (CASE_INTAKE_ENABLED)",
   "/guarantee-review": "internal review form, off in production (CASE_INTAKE_ENABLED)",
-  "/bidul/prompt": "the text for a chat was checked against a model in Hebrew only (31.12); the English text waits for its own check",
 };
 
 const WAITING_ARTICLES: Record<string, string> = {

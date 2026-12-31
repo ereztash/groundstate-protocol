@@ -27,6 +27,7 @@
     { "path": "/en/privacy", "files": ["src/pages/Privacy.tsx"], "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
     { "path": "/en/accessibility", "files": ["src/pages/Accessibility.tsx"], "lastmod": "2026-12-03", "changefreq": "yearly", "priority": "0.2", "llms": false },
     { "path": "/en/bidul", "files": ["src/pages/BidulEn.tsx"], "lastmod": "2026-12-03", "changefreq": "monthly", "priority": "0.8" },
+    { "path": "/en/bidul/prompt", "files": ["src/pages/BidulPromptEn.tsx", "src/lib/bidulPromptEn.ts", "src/data/en/bidul.ts"], "changefreq": "monthly", "priority": "0.7" },
     { "path": "/case-intake", "listed": false },
     { "path": "/guarantee-review", "listed": false }
   ]

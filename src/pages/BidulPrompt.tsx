@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SectionHead from "@/components/landing/SectionHead";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { otherOf, pairOf, usePageLanguage } from "@/hooks/useHomeLanguage";
 import { usePublicUrl } from "@/hooks/usePublicUrl";
 import { trackCtaClick, trackEvent } from "@/lib/analytics";
 import { BACK_TO_ASKING, SKIP, bidulPrompt } from "@/lib/bidulPrompt";
@@ -23,6 +24,9 @@ import "./bidul.css";
  *
  * The page says what the text was checked against and what it was not: four
  * conversations with Claude's models, none with the other chats.
+ *
+ * In English at /en/bidul/prompt (BidulPromptEn.tsx), with its own text and
+ * its own four conversations.
  */
 const SITE_ORIGIN = "https://corsys.co.il";
 const PATH = "/bidul/prompt";
@@ -67,6 +71,9 @@ const BidulPrompt = () => {
     ogDescription: "מדביקים בצ'אט, והוא רק שואל. בסוף יש דף אחד במילים שלכם.",
   });
 
+  const pair = pairOf("bidul/prompt");
+  usePageLanguage("he", pair);
+
   const pub = usePublicUrl();
   const [copied, setCopied] = useState<{ at: Place; ok: boolean } | null>(null);
 
@@ -106,7 +113,7 @@ const BidulPrompt = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <SiteHeader />
+      <SiteHeader otherTo={otherOf(pair, "he")} />
 
       <main id="prompt-main" dir="rtl">
         {/* First screen: who is asking, what the text does, and the one button.
@@ -279,7 +286,7 @@ const BidulPrompt = () => {
         </section>
       </main>
 
-      <SiteFooter lang="he" callLine={false} />
+      <SiteFooter lang="he" callLine={false} otherTo={otherOf(pair, "he")} />
     </div>
   );
 };
